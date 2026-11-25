@@ -24,14 +24,6 @@ KNOWN_SOURCES = [
         "limits": "Périodicité de mise à jour dépendante des dépôts Kaggle.",
     },
     {
-        "key": "kaggle_twitch",
-        "name": "Kaggle — Top games on Twitch 2016-2024 (rankirsh)",
-        "logo": "kaggle",
-        "role": "Top 200 des jeux regardés sur Twitch chaque mois depuis 2016.",
-        "license": "CC0: Public Domain",
-        "limits": "Relevés SullyGnome ; s'arrête en septembre 2024.",
-    },
-    {
         "key": "kaggle_vgsales",
         "name": "Kaggle — Video Game Sales (gregorut)",
         "logo": "kaggle",
@@ -88,28 +80,12 @@ KNOWN_SOURCES = [
         "limits": "Nécessite une authentification OAuth Twitch.",
     },
     {
-        "key": "rawg",
-        "name": "RAWG Video Games Database",
-        "logo": "rawg",
-        "role": "Notes des joueurs, Metacritic, tags complémentaires et captures.",
-        "license": "RAWG API Terms of Service",
-        "limits": "Clé API gratuite (20 000 requêtes / mois).",
-    },
-    {
         "key": "twitch",
         "name": "Twitch Helix API",
         "logo": "twitch",
         "role": "Streams actifs, nombre de spectateurs par jeu et langues de diffusion.",
         "license": "Twitch Developer Services Agreement",
-        "limits": "Relevé toutes les heures ; spectateurs comptés sur les 500 streams les plus suivis de chaque jeu.",
-    },
-    {
-        "key": "wikidata",
-        "name": "Wikidata (SPARQL)",
-        "logo": "wikidata",
-        "role": "Studios des jeux Steam et pays de chaque studio, pour la carte des studios.",
-        "license": "CC0: Public Domain",
-        "limits": "Base collaborative : des studios n'ont pas de pays renseigné.",
+        "limits": "Données très volatiles capturées en direct.",
     },
     {
         "key": "isthereanydeal",
@@ -150,22 +126,6 @@ KNOWN_SOURCES = [
         "role": "Notes de compatibilité Linux et Steam Deck (Platinum, Gold, etc.).",
         "license": "Données communautaires ProtonDB",
         "limits": "Rapports communautaires avec subjectivité possible.",
-    },
-    {
-        "key": "world_bank",
-        "name": "Banque mondiale",
-        "logo": "world_bank",
-        "role": "PIB par habitant en parité de pouvoir d'achat, population.",
-        "license": "CC BY 4.0",
-        "limits": "Le PIB par habitant n'est pas un salaire ; une valeur par an.",
-    },
-    {
-        "key": "gamerpower",
-        "name": "GamerPower",
-        "logo": "gamerpower",
-        "role": "Jeux Steam offerts en ce moment.",
-        "license": "API gratuite GamerPower",
-        "limits": "Offres saisies par GamerPower, relues au plus une fois par jour.",
     },
 ]
 

@@ -65,7 +65,6 @@ import type { GameAchievements, LeastFinishedGame } from '~/types'
 
 useHead({ title: 'Les jeux jamais finis' })
 
-const route = useRoute()
 const { appid, selectGame } = useGameFromRoute()
 
 const {
@@ -74,11 +73,7 @@ const {
   hasError: rankingError,
   refresh: refreshRanking
 } = useApiResource<LeastFinishedGame[]>('/stats/least-finished/')
-
-const targetAppid = computed(() => Number(route.query.appid) || ranking.value?.[0]?.appid || appid.value)
-const { data: details, isLoading, hasError, refresh } = useApiResource<GameAchievements>(
-  () => `/stats/achievements/${targetAppid.value}/`
-)
+const { data: details, isLoading, hasError, refresh } = useApiResource<GameAchievements>(() => `/stats/achievements/${appid.value}/`)
 
 const dropHint = computed(() => {
   const drop = details.value?.biggest_drop

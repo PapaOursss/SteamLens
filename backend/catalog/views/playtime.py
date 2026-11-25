@@ -8,7 +8,8 @@ from rest_framework.decorators import api_view
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from catalog.models import GamePlaytime, Genre
+from catalog.models import GamePlaytime
+from catalog.top_genres import top_genres
 from pricing.models import PricePoint
 
 FRANCE_ISO2 = "FR"
@@ -31,7 +32,7 @@ def _hours_by_genre(genre_ids: list[int]) -> dict[int, list[float]]:
 
 
 def _calculate_genre_medians() -> list[dict]:
-    genres = list(Genre.objects.all()[:MAX_GENRES])
+    genres = top_genres(MAX_GENRES)
     hours = _hours_by_genre([genre.id for genre in genres])
     results = []
     for genre in genres:

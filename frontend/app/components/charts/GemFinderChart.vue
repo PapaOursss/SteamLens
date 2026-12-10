@@ -80,7 +80,16 @@ const option = computed(() => {
       type: 'scatter',
       itemStyle: {
         color: genreColorMap.get(genre),
+        borderColor: COLORS.text,
+        borderWidth: 1.5,
         opacity: 0.85
+      },
+      emphasis: {
+        itemStyle: {
+          borderColor: COLORS.hot,
+          borderWidth: 2.5,
+          opacity: 1
+        }
       },
       data: genreGames.map((g) => ({
         value: [g.price_eur, g.positive_percent],

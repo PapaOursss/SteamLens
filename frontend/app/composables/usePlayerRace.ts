@@ -4,6 +4,7 @@ export interface RaceGameEntry {
   appid: number
   name: string
   players: number
+  genre?: string
 }
 
 export interface MonthlyRaceResponse {

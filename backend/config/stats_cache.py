@@ -6,7 +6,7 @@ from django.db import connection
 from django.http import HttpRequest, HttpResponse
 
 STATS_PREFIX = "/api/stats/"
-CACHE_SECONDS = 600
+CACHE_SECONDS = 3600
 OK = 200
 
 

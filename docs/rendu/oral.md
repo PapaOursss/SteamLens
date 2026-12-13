@@ -9,14 +9,14 @@ Le diaporama n'existe pas encore : le texte est découpé par partie et par inte
 | N° | Partie | Intervenant | Cible | Mots du texte parlé | Temps estimé |
 |---|---|---|---|---|---|
 | 1 | Objectifs | PapaOursss | 1:50 | 257 | 1:50 |
-| 2 | Organisation | Antoine | 1:50 | 264 | 1:53 |
+| 2 | Organisation | Antoine | 1:50 | 258 | 1:51 |
 | 3 | Architecture fonctionnelle | Nathan | 4:30 | 634 | 4:32 |
 | 4 | Démo : accueil et comparateur de prix | Léandre | 1:50 | 260 | 1:51 |
 | 5 | Démo : cartes | Dorian | 1:50 | 254 | 1:49 |
 | 6 | Démo : course des joueurs, pépites, tags | Samuel | 2:15 | 308 | 2:12 |
 | 7 | Démo : jeux similaires, mots des avis, studios | Pashtet | 2:15 | 305 | 2:11 |
 | 8 | Bilan, perspectives, enjeux sociétaux | Antoine | 1:50 | 263 | 1:53 |
-| | **Total** | | **18:10** | **2545** | **18:11** |
+| | **Total** | | **18:10** | **2539** | **18:08** |
 
 Les mots sont comptés sur le texte parlé seul (les lignes « Écran » et « Plan B » ne se disent pas). Les temps d'écran et de transition de la démo sont dans la marge de 2 minutes.
 
@@ -54,7 +54,7 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 
 ## 2. Organisation : Antoine
 
-**Texte : 264 mots, environ 1:53 à 140 mots par minute.**
+**Texte : 258 mots, environ 1:51 à 140 mots par minute.**
 
 **Écran / démo à montrer :** pas de page du site. Le dépôt : `docs/backlog/README.md` (cap, releases), `docs/backlog/done.md` (50 lignes), `GEMINI.md` (règles de code). Éventuellement `/sources` dans le site pour montrer la transparence.
 
@@ -64,13 +64,13 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 >
 > Notre outil de gestion de projet, c'est un backlog en Markdown, dans le dépôt Git, à côté du code. Un fichier par ticket. Chaque ticket a une priorité, un effort estimé et un responsable. Au total, cinquante tickets, de T-01 à T-50. Tous sont fermés : la liste des tickets terminés compte cinquante lignes.
 >
-> Trois versions prévues les regroupent : « Ça s'affiche », « Le monde entier » et « Bonus pour la soutenance ».
+> Trois versions les regroupent.
 >
 > Nous avons aussi des règles de code communes, écrites dans un fichier court. Trois cents lignes au plus par fichier. Trente lignes au plus par fonction. Jamais de travail direct sur les branches principales : une branche par sujet, des petits commits, un message court en français, puis une fusion.
 >
-> Le résultat se lit dans l'historique Git. Du seize octobre au treize décembre : trois cent soixante-deux commits sur la branche de développement.
+> L'historique Git compte trois cent soixante-deux commits, du seize octobre au treize décembre.
 >
-> Qui a fait quoi, d'après cet historique. Léandre, le tableau de bord d'accueil et le comparateur de prix. Dorian, la carte des prix par pays. Samuel, la course des joueurs et le chercheur de pépites. Pashtet, les jeux similaires, les mots des avis, Twitch et les studios. Nathan, le socle des imports, la base partagée et la connexion Steam. Moi, les cartes de genres et de pouvoir d'achat, le comparateur de jeux, une grande partie des tests, et les documents du rendu. PapaOursss a créé le dépôt.
+> Qui a fait quoi, d'après cet historique. Léandre, le tableau de bord de l'accueil, la recherche globale, le comparateur de prix entre boutiques et les notes RAWG. Dorian, la carte des prix par pays. Samuel, la course des joueurs, le streamgraph des genres et le Sankey. Pashtet, les jeux similaires, les mots des avis, les avis Steam, Twitch et les studios. Nathan, la base partagée, l'accueil en mur de jeux, les pages du nouveau design et la connexion Steam. Moi, les cartes de genres et de pouvoir d'achat, le comparateur de jeux, la performance, et les documents du rendu. PapaOursss a lancé le socle du back et du front.
 >
 > La suite de la présentation est faite par Nathan : l'architecture.
 
@@ -211,6 +211,7 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 > Ce que nous avons appris : vérifier avant d'affirmer. Nous avons relu notre fiche de trente points et corrigé ce qui était faux. Les autres apprentissages : à compléter par l'équipe.
 >
 > Merci. Nous sommes prêts pour vos questions.
+
 ---
 
 ## Questions probables

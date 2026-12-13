@@ -5,7 +5,7 @@ from pathlib import Path
 from django.core.management import call_command
 from django.test import Client, TestCase
 
-from catalog.models import Game
+from catalog.models import Game, Genre
 from ingestion.sources.steamcharts.csv_history_parser import parse_player_history_csv
 from players.models import PlayerCountSnapshot
 
@@ -38,9 +38,13 @@ class MonthlyPlayerRaceTests(TestCase):
         assert "months" in data
         assert "timeline" in data
         assert len(data["months"]) > 0
+        first_month = data["months"][0]
+        assert "genre" in data["timeline"][first_month][0]
 
     def test_api_with_real_snapshots(self) -> None:
+        action = Genre.objects.create(name="Action")
         game1 = Game.objects.create(appid=730, name="CS2")
+        game1.genres.add(action)
         game2 = Game.objects.create(appid=570, name="Dota")
 
         d1 = datetime(2021, 1, 1, tzinfo=UTC)
@@ -58,3 +62,5 @@ class MonthlyPlayerRaceTests(TestCase):
         assert data["months"] == ["2021-01", "2021-02"]
         assert len(data["timeline"]["2021-01"]) == 2
         assert data["timeline"]["2021-01"][0]["appid"] == 730
+        assert data["timeline"]["2021-01"][0]["genre"] == "Action"
+        assert data["timeline"]["2021-01"][1]["genre"] == "Autre"

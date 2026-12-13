@@ -3,6 +3,7 @@ export interface RaceGameEntry {
   appid: number | null
   name: string
   players: number
+  genre?: string
 }
 
 export interface MonthlyRaceResponse {

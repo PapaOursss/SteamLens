@@ -17,7 +17,9 @@
       </NuxtLink>
     </nav>
 
-    <GameSearch class="ml-auto w-full sm:w-72 lg:w-80" field-id="recherche-globale" @select="openGame" />
+    <GameSearch ref="searchBar" class="order-2 w-full sm:order-none sm:ml-auto sm:w-72 lg:w-80" field-id="recherche-globale" @select="openGame" />
+    <!-- Sur téléphone, le bouton de thème reste sur la ligne du logo. -->
+    <ThemeToggle class="ml-auto sm:ml-0" />
   </header>
 </template>
 
@@ -35,33 +37,47 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Jeux', to: '/games' },
   { label: 'Genres', to: '/genres' },
   { label: 'Monde', to: '/world' },
-  { label: 'Prix', to: '/pricing' },
+  { label: 'Prix', to: '/pricing', sections: ['/deals'] },
   { label: 'Tendances', to: '/hype' },
-  {
-    label: 'Labo',
-    to: '/lab',
-    sections: [
-      '/steam-deck', '/playtime', '/minigame', '/wrapped', '/regional-sales',
-      '/price-history', '/reviews', '/hardware', '/achievements', '/profile-map', '/trends',
-      '/player-race', '/sankey-pricing', '/tag-network', '/releases'
-    ]
-  }
+  { label: 'Labo', to: '/lab', sections: LAB_PATHS }
 ]
 
 const route = useRoute()
 const navigation = useTemplateRef<HTMLElement>('navigation')
+const searchBar = useTemplateRef<{ focus: () => void }>('searchBar')
+
+function isTextInput(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable
+}
+
+function handleGlobalKeydown(event: KeyboardEvent) {
+  if (event.key === '/' && !isTextInput(event.target)) {
+    event.preventDefault()
+    searchBar.value?.focus()
+  }
+}
 
 /** Sur téléphone, le menu défile : garde l'entrée de la page courante visible. */
 function revealActiveItem() {
   navigation.value?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
 }
 
-onMounted(revealActiveItem)
+onMounted(() => {
+  revealActiveItem()
+  window.addEventListener('keydown', handleGlobalKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleGlobalKeydown)
+})
+
 watch(() => route.path, () => nextTick(revealActiveItem))
 
 function isActive(item: NavItem): boolean {
   if (item.to === '/') return route.path === '/'
-  return [item.to, ...(item.sections ?? [])].some((path) => route.path.startsWith(path))
+  // `/games/730` relève de `/games`, mais `/game-map` non : le préfixe s'arrête à un `/`.
+  return [item.to, ...(item.sections ?? [])].some((path) => route.path === path || route.path.startsWith(`${path}/`))
 }
 
 function openGame(game: GameOption) {

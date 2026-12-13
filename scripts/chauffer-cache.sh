@@ -8,5 +8,7 @@ stats/treemap stats/streamgraph stats/sankey-pricing stats/release-calendar stat
 stats/gem-finder stats/game-map stats/review-words stats/review-sentiment stats/rating-comparison
 stats/genres-by-country stats/deals stats/regional-sales map/average-price-eur"
 for route in $ROUTES; do
-  curl -s -o /dev/null -w "%{time_total}s  ${route}\n" "$API/$route/"
+  # Le cache des stats distingue l'en-tête Accept : on chauffe les deux usages (navigateur, serveur Nuxt).
+  curl -s -o /dev/null -w "%{time_total}s  ${route}\n" -H "Accept: */*" "$API/$route/"
+  curl -s -o /dev/null -H "Accept: application/json, text/plain, */*" "$API/$route/"
 done

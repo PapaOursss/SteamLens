@@ -17,6 +17,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-ground font-sans text-text antialiased;
   }
@@ -28,7 +32,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid rgb(var(--hot));
+    outline: 3px solid theme('colors.hot');
     outline-offset: 2px;
   }
 }
@@ -48,11 +52,6 @@
 
   .button-quiet {
     @apply inline-flex min-h-11 items-center justify-center rounded-md bg-raised px-4 font-medium text-text hover:bg-line;
-  }
-
-  /* Menus déroulants et champs : même hauteur et même fond que la recherche. */
-  .field {
-    @apply min-h-11 rounded-md bg-deep px-3 text-text;
   }
 
   .data-table {

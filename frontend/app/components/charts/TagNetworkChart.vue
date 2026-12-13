@@ -7,8 +7,18 @@ import type { TagNetworkEdge, TagNetworkNode } from '~/types'
 import { chartBase, escapeHtml } from '~/utils/chartBase'
 import { COLORS } from '~/utils/tokens'
 
-/** Une couleur par famille, huit au plus : les familles suivantes restent neutres. */
-const COLORED_FAMILIES = 8
+const COMMUNITY_COLORS = [
+  '#FFC53D',
+  '#2E97D4',
+  '#E0628F',
+  '#50C878',
+  '#9CA0EC',
+  '#FF7F50',
+  '#20B2AA',
+  '#DDA0DD',
+  '#F4F3FF',
+  '#B8860B'
+] as const
 
 const props = withDefaults(
   defineProps<{
@@ -31,15 +41,15 @@ const maxGames = computed(() => {
 const option = computed(() => {
   const base = chartBase()
 
-  const categories = Array.from({ length: COLORED_FAMILIES + 1 }, (_, index) => ({
-    name: index < COLORED_FAMILIES ? `Famille ${index + 1}` : 'Autres familles',
-    itemStyle: { color: seriesColor(index) }
+  const categories = COMMUNITY_COLORS.map((color, idx) => ({
+    name: `Famille ${idx + 1}`,
+    itemStyle: { color }
   }))
 
   const echartsNodes = props.nodes.map((n) => {
     const sizeRatio = Math.sqrt(n.games / maxGames.value)
     const symbolSize = Math.max(10, Math.min(42, Math.round(10 + sizeRatio * 32)))
-    const catIndex = Math.min(Math.abs(n.community), COLORED_FAMILIES)
+    const catIndex = Math.abs(n.community) % COMMUNITY_COLORS.length
     return {
       id: String(n.id),
       name: n.name,

@@ -32,33 +32,8 @@
       </div>
     </DataBlock>
 
-    <DataBlock
-      v-if="game && !game.is_free"
-      title="Steam est-il le moins cher ?"
-      note="Comparatif des prix du jeu sur les boutiques PC partenaires (CheapShark, prix en USD)."
-      :is-loading="dealsLoading"
-      :has-error="dealsError"
-      :is-empty="!dealsData || !dealsData.deals.length"
-      empty-message="Aucune offre partenaire trouvée pour ce jeu."
-      @retry="refreshDeals()"
-    >
-      <template #actions>
-        <NuxtLink to="/deals" class="link">Toutes les bonnes affaires</NuxtLink>
-      </template>
-      <StoreDealsBarChart
-        v-if="dealsData && dealsData.deals.length"
-        :comparison="dealsData"
-        :label="`Comparatif des magasins pour ${game.name}`"
-      />
-    </DataBlock>
-
     <DataBlock v-if="history.length >= MINIMUM_HISTORY" title="Le prix en France, relevé après relevé">
-      <p v-if="isStable" class="text-lg">
-        Le prix n'a pas bougé : <strong class="figure">{{ formatPrice(history[0]!.value) }}</strong>
-        à chacun des {{ history.length }} relevés depuis le {{ formatDate(history[0]!.date) }}.
-      </p>
       <TimeLineChart
-        v-else
         :points="history"
         :height="280"
         :label="`Prix de ${game?.name ?? 'ce jeu'} en France au fil du temps`"
@@ -72,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GameDetail, StoreComparison } from '~/types'
+import type { GameDetail } from '~/types'
 
 const MINIMUM_HISTORY = 2
 const HISTORY_COUNTRY = 'FR'
@@ -81,12 +56,6 @@ const { appid, selectGame } = useGameFromRoute()
 
 const { data: game } = useApiResource<GameDetail>(() => `/games/${appid.value}/`)
 const { prices, points, isLoading, hasError, refresh } = useGamePriceMap(appid)
-const {
-  data: dealsData,
-  isLoading: dealsLoading,
-  hasError: dealsError,
-  refresh: refreshDeals
-} = useApiResource<StoreComparison>(() => (appid.value ? `/stats/deals/${appid.value}/` : ''))
 
 useHead({ title: () => (game.value ? `Prix de ${game.value.name}` : 'Prix') })
 
@@ -96,7 +65,6 @@ const history = computed(() =>
     .filter((point) => point.country === HISTORY_COUNTRY && point.price_eur !== null)
     .map((point) => ({ date: point.date, value: Number(point.price_eur) }))
 )
-const isStable = computed(() => new Set(history.value.map((point) => point.value)).size === 1)
 const emptyMessage = computed(() =>
   game.value?.is_free ? 'Ce jeu est gratuit : aucun prix à comparer.' : 'Pas encore de prix relevé pour ce jeu.'
 )

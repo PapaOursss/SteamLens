@@ -23,7 +23,6 @@ export const LAB_GROUPS: LabGroup[] = [
   {
     title: 'Les prix',
     sections: [
-      { title: 'Historique des prix', to: '/price-history', description: 'Chaque changement de prix, et les soldes qui reviennent chaque année.' },
       { title: "Pouvoir d'achat", to: '/purchasing-power', description: "Combien d'heures de travail coûte un jeu, pays par pays." },
       { title: 'Chercheur de pépites', to: '/gem-finder', description: 'Les jeux pas chers, très bien notés et encore méconnus.' },
       { title: 'Du prix à l’accueil', to: '/sankey-pricing', description: 'Les jeux chers sont-ils mieux notés ? Du genre au prix, puis au verdict des avis.' },
@@ -40,10 +39,8 @@ export const LAB_GROUPS: LabGroup[] = [
   {
     title: 'Le monde',
     sections: [
-      { title: 'Pays des profils', to: '/profile-map', description: "Le pays affiché sur les profils publics d'auteurs d'avis." },
       { title: 'Genres par pays', to: '/genre-map', description: 'Le genre le plus surreprésenté de chaque pays.' },
-      { title: "D'où viennent les studios", to: '/studios', description: 'Les jeux par pays du studio, et le genre que chaque pays fait plus que les autres.' },
-      { title: 'Google Trends', to: '/trends', description: "L'intérêt pour un jeu ou un genre, pays par pays, date après date." }
+      { title: "D'où viennent les studios", to: '/studios', description: 'Les jeux par pays du studio, et le genre que chaque pays fait plus que les autres.' }
     ]
   },
   {

@@ -13,7 +13,7 @@ Critères: besoin ; planification ; conception ; modularité ; enjeux ; visuels 
 | 6 | Antoine | 0:27 | planification ; modularité | Une branche par sujet, des règles courtes pour tous |
 | 7 | Antoine | 0:50 | planification | Chacun a pris sa part du site |
 | 8 | Nathan | 0:07 | conception | Une donnée traverse cinq étapes avant d'être un graphique |
-| 9 | Nathan | 0:37 | conception | Dix-sept sources sont codées, onze nourrissent la base |
+| 9 | Nathan | 0:37 | conception | Dix-sept sources sont codées, neuf remplissent la base |
 | 10 | Nathan | 0:52 | conception ; modularité | Relancer un import ne crée aucun doublon |
 | 11 | Nathan | 0:49 | conception ; enjeux | L'identifiant Steam relie toutes les données d'un jeu |
 | 12 | Nathan | 1:08 | conception ; modularité | Toutes les données passent par notre API |
@@ -26,11 +26,10 @@ Critères: besoin ; planification ; conception ; modularité ; enjeux ; visuels 
 | 19 | Dorian | 0:38 | visuels ; enjeux | Chaque pays couvert a son genre surreprésenté |
 | 20 | Dorian | 0:23 | visuels | Deux jeux proches partagent leurs tags |
 | 21 | Samuel | 0:56 | visuels ; viabilité | La course rejoue le classement depuis 2012 |
-| 22 | Samuel | 0:43 | visuels | Les pépites se logent en haut à gauche |
+| 22 | Samuel | 0:43 | visuels | Un jeu noté sur trois est une pépite |
 | 23 | Samuel | 0:36 | visuels | Les tags liés forment des familles de jeux |
 | 24 | Pashtet | 0:42 | visuels ; viabilité | Les tags suffisent à proposer dix jeux proches |
-| 25 | Pashtet | 0:58 | visuels | Les mots se lisent selon le vote de l'auteur |
-| 26 | Pashtet | 0:35 | viabilité ; enjeux | La carte des studios est un exemple, pas une mesure |
-| 27 | Antoine | 0:54 | planification ; viabilité | Sept pages ne mesurent rien encore, et le site le dit |
-| 28 | Antoine | 0:38 | enjeux | La base ne garde aucun pseudo, sans se dire conforme |
-| 29 | Antoine | 0:18 |  | Merci. Vos questions ? |
+| 25 | Pashtet | 1:05 | visuels | Les mots se lisent selon le vote de l'auteur |
+| 26 | Antoine | 0:54 | planification ; viabilité | Trois pages vides quittent le menu, quatre montrent des exemples |
+| 27 | Antoine | 0:38 | enjeux | La base ne garde aucun pseudo, sans se dire conforme |
+| 28 | Antoine | 0:18 |  | Merci. Vos questions ? |

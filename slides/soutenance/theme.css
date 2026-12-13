@@ -794,6 +794,71 @@ li {
   font: 800 34px var(--font-display);
 }
 
+.slide .sl-sources .sl-direct {
+  color: var(--accent-2);
+}
+
+.slide .sl-sources p.sl-direct,
+.slide .sl-sources p.sl-off {
+  margin: 14px 0 0;
+  font-size: 28px;
+}
+
+/* Légende redessinée sous un graphique, lisible projetée. */
+.slide .sl-legende {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slide .sl-legende.sl-ligne {
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  margin-top: 16px;
+}
+
+.slide .sl-legende li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 30px;
+}
+
+.sl-legende li::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--c);
+}
+
+/* Trois voisinages de la carte des jeux, à la couleur de leur cercle. */
+.slide .sl-voisins {
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.slide .sl-voisins li {
+  margin: 0 0 24px;
+  padding-left: 24px;
+  border-left: 10px solid var(--c);
+  color: var(--soft);
+  font-size: 30px;
+}
+
+.sl-voisins b {
+  display: block;
+  color: var(--ink);
+  font: 800 40px var(--font-display);
+}
+
 .sl-familles li::before {
   content: "";
   width: 28px;
@@ -974,4 +1039,16 @@ li {
 
 .slide.c-questions h2 {
   font-size: 140px;
+}
+
+/* Colonnes de texte centrées sans décalage : à l'impression, un bloc posé à 50 % puis remonté
+   est coupé au bas de la page avant d'être déplacé. */
+.slide .sl-droite,
+.slide.sl-reseau .c-capture-caption {
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: none;
 }

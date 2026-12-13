@@ -10,7 +10,7 @@
 
 <section class="slide c-agenda" data-layout="agenda">
   <h2>Sept voix en dix-huit minutes, la démo au milieu</h2>
-  <p class="sl-bracket" style="--x: 874px; --w: 747px">Démo en direct</p>
+  <p class="sl-bracket" style="--x: 893px; --w: 723px">Démo en direct</p>
   <ol class="c-agenda-bar">
     <li style="--min: 1.83"><b>But</b><span>PapaOursss</span></li>
     <li style="--min: 1.83"><b>Équipe</b><span>Antoine</span></li>
@@ -18,7 +18,7 @@
     <li class="demo" style="--min: 1.83"><b>Prix</b><span>Léandre</span></li>
     <li class="demo" style="--min: 1.83"><b>Cartes</b><span>Dorian</span></li>
     <li class="demo" style="--min: 2.25"><b>Joueurs</b><span>Samuel</span></li>
-    <li class="demo" style="--min: 2.25"><b>Jeux</b><span>Pashtet</span></li>
+    <li class="demo" style="--min: 1.78"><b>Jeux</b><span>Pashtet</span></li>
     <li style="--min: 1.83"><b>Bilan</b><span>Antoine</span></li>
   </ol>
   <aside class="notes"><p>Voici notre parcours.</p><p>Je vous explique pourquoi nous avons fait ce site.</p></aside>
@@ -89,15 +89,15 @@
 <section class="slide" data-layout="team" data-dense>
   <h2>Chacun a pris sa part du site</h2>
   <div class="sl-roles">
-    <p><b>Léandre</b>accueil, recherche globale, comparateur de boutiques, notes RAWG</p>
+    <p><b>Léandre</b>accueil, recherche globale, comparateur de boutiques, code des notes RAWG</p>
     <p><b>Dorian</b>carte des prix par pays</p>
     <p><b>Samuel</b>course des joueurs, évolution des genres, Sankey</p>
-    <p><b>Pashtet</b>jeux similaires, mots des avis, avis Steam, Twitch, studios</p>
+    <p><b>Pashtet</b>jeux similaires, mots des avis, avis Steam, code Twitch et studios</p>
     <p><b>Nathan</b>base partagée, accueil en mur, nouveau design, connexion Steam</p>
     <p><b>Antoine</b>cartes des genres et du pouvoir d'achat, comparateur de jeux, performance, rendu</p>
     <p><b>PapaOursss</b>socle du back et du front</p>
   </div>
-  <aside class="notes"><p>Qui a fait quoi, d'après cet historique. Léandre, le tableau de bord de l'accueil, la recherche globale, le comparateur de prix entre boutiques et les notes RAWG. Dorian, la carte des prix par pays. Samuel, la course des joueurs, le streamgraph des genres et le Sankey. Pashtet, les jeux similaires, les mots des avis, les avis Steam, Twitch et les studios. Nathan, la base partagée, l'accueil en mur de jeux, les pages du nouveau design et la connexion Steam. Moi, les cartes de genres et de pouvoir d'achat, le comparateur de jeux, la performance, et les documents du rendu. PapaOursss a lancé le socle du back et du front.</p><p>La suite de la présentation est faite par Nathan : l'architecture.</p></aside>
+  <aside class="notes"><p>Qui a fait quoi, d'après cet historique. Léandre, le tableau de bord de l'accueil, la recherche globale, le comparateur de prix entre boutiques et le code des notes RAWG, pas encore importées. Dorian, la carte des prix par pays. Samuel, la course des joueurs, le streamgraph des genres et le Sankey. Pashtet, les jeux similaires, les mots des avis, les avis Steam, et le code de Twitch et des studios. Nathan, la base partagée, l'accueil en mur de jeux, les pages du nouveau design et la connexion Steam. Moi, les cartes de genres et de pouvoir d'achat, le comparateur de jeux, la performance, et les documents du rendu. PapaOursss a lancé le socle du back et du front.</p><p>La suite de la présentation est faite par Nathan : l'architecture.</p></aside>
 </section>
 
 <section class="slide" data-layout="diagram">
@@ -114,7 +114,7 @@
 
 <section class="slide sl-archi" data-layout="diagram" data-dense>
   <div class="sl-rail"><span class="on" data-morph="e1">1 · Sources</span><span data-morph="e2">2 · Imports</span><span data-morph="e3">3 · Base</span><span data-morph="e4">4 · API</span><span data-morph="e5">5 · Site</span></div>
-  <h2>Dix-sept sources sont codées, onze nourrissent la base</h2>
+  <h2>Dix-sept sources sont codées, neuf remplissent la base</h2>
   <div class="sl-corps sl-sources">
     <div class="step">
       <h3>Steam, 6</h3>
@@ -126,10 +126,10 @@
     </div>
     <div class="step">
       <h3>Et encore 3</h3>
-      <ul><li>Kaggle : 5 jeux de données</li><li>CheapShark, à la demande : promotions</li><li>GamerPower, à la demande : jeux offerts</li></ul><p class="sl-off">En corail : rien d'importé à ce jour.</p>
+      <ul><li>Kaggle : 5 jeux de données</li><li class="sl-direct">CheapShark : promotions</li><li class="sl-direct">GamerPower : jeux offerts</li></ul><p class="sl-direct">En lavande : lu en direct, rien de stocké.</p><p class="sl-off">En corail : rien d'importé à ce jour.</p>
     </div>
   </div>
-  <aside class="notes"><p>Première étape, les sources. Le code contient un client ou un import pour dix-sept sources, en comptant Kaggle pour une seule, alors qu'il apporte cinq jeux de données. Côté Steam : l'API officielle, la boutique, les avis, l'enquête matériel, SteamSpy et SteamCharts. Côté autres : IGDB, RAWG, Twitch, IsThereAnyDeal, Wikidata, la Banque mondiale, Google Trends et les taux de change de la Banque centrale européenne. Deux autres sont appelées à la demande : CheapShark pour les promotions, GamerPower pour les jeux offerts. Six n'ont rien apporté à ce jour.</p></aside>
+  <aside class="notes"><p>Première étape, les sources. Le code contient un client ou un import pour dix-sept sources, en comptant Kaggle pour une seule, alors qu'il apporte cinq jeux de données. Côté Steam : l'API officielle, la boutique, les avis, l'enquête matériel, SteamSpy et SteamCharts. Côté autres : IGDB, RAWG, Twitch, IsThereAnyDeal, Wikidata, la Banque mondiale, Google Trends et les taux de change de la Banque centrale européenne. Deux autres sont lues en direct, sans rien stocker : CheapShark pour les promotions, GamerPower pour les jeux offerts. Six n'ont rien apporté à ce jour. Neuf remplissent donc la base.</p></aside>
 </section>
 
 <section class="slide sl-archi" data-layout="diagram" data-dense>
@@ -273,7 +273,10 @@ frontend/app/
 <section class="slide sl-cote" data-layout="sl-cote">
   <h2>Chaque pays couvert a son genre surreprésenté</h2>
   <div class="sl-cote-corps">
-    <img class="c-shot" src="img/genres.png" alt="Carte du genre le plus surreprésenté par pays">
+    <div>
+      <img class="c-shot" src="img/genres.png" alt="Carte du genre le plus surreprésenté par pays">
+      <ul class="sl-legende"><li style="--c: #3987e5">Action</li><li style="--c: #d95926">Aventure</li><li style="--c: #199e70">Accès anticipé</li><li style="--c: #c98500">Gratuit</li><li style="--c: #d55181">Massivement multijoueur</li><li style="--c: #0ca30c">RPG</li><li style="--c: #9085e9">Course</li><li style="--c: #e66767">Simulation</li></ul>
+    </div>
     <div class="sl-france step">
       <h3>En France</h3>
       <p><span>Simulation <b>×1,25</b></span><i style="--v: 100%"></i></p>
@@ -286,36 +289,39 @@ frontend/app/
   <aside class="notes"><p>Deuxième carte, les genres. Pour chaque pays, on affiche le genre le plus surreprésenté par rapport à la moyenne mondiale, et non le genre le plus joué : sinon, ce serait « Action » partout. Attention, c'est une approximation, et la page l'explique. Le pays est déduit de la langue des avis, et non de la localisation du joueur. Par exemple, le chinois simplifié est rattaché à la Chine seule. Je clique sur la France : on voit ses genres les plus marqués. Chaque genre a sa teinte, reprise dans la légende.</p></aside>
 </section>
 
-<section class="slide c-capture" data-layout="capture">
-  <img class="c-shot" src="img/carte-jeux.png" alt="Nuage de 3 000 jeux, Team Fortress 2 repéré">
-  <div class="c-capture-caption">
+<section class="slide sl-inverse" data-layout="sl-inverse">
+  <img class="c-shot" style="--w: 1120px" src="img/voisinages.svg" alt="3 000 jeux placés selon leurs tags, trois voisinages entourés">
+  <div class="sl-droite" style="--t: 590px">
     <h2>Deux jeux proches partagent leurs tags</h2>
-    <p>3 000 jeux. Les axes n'ont pas d'unité : seule la distance compte. Une couleur par tag principal.</p>
+    <ul class="sl-voisins"><li style="--c: #ffc53d"><b>Assetto Corsa</b>rFactor 2, iRacing, RaceRoom</li><li style="--c: #ff8a7a"><b>Stardew Valley</b>Coral Island, Fields of Mistria</li><li style="--c: #ffffff"><b>Team Fortress 2</b>Apex Legends, Paladins</li></ul>
+    <p>3 000 jeux : seule la distance compte.</p>
   </div>
-  <aside class="notes"><p>Troisième carte, la carte des jeux. Trois mille jeux sont placés selon leurs tags : plus deux jeux sont proches, plus leurs tags se ressemblent. La couleur donne le tag principal. Ici, je repère Team Fortress 2. Les axes n'ont pas d'unité : seule la proximité compte.</p><p>Samuel enchaîne avec les joueurs et les pépites.</p></aside>
+  <aside class="notes"><p>Troisième carte, les jeux : trois mille, placés selon leurs tags. Près d'Assetto Corsa, des simulations de course. Près de Stardew Valley, des jeux de ferme. Près de Team Fortress 2, des jeux de tir. Les axes n'ont pas d'unité.</p><p>Samuel enchaîne avec les joueurs et les pépites.</p></aside>
 </section>
 
 <section class="slide sl-plein" data-layout="sl-plein">
   <h2>La course rejoue le classement depuis 2012</h2>
-  <img class="c-shot" src="img/course.png" alt="Classement des jeux les plus joués en novembre 2024, Counter-Strike en tête">
-  <p class="sl-sous" style="margin-top: 24px">L'historique ne porte que sur 562 jeux, reconstitué par nos relevés et SteamCharts.</p>
+  <img class="c-shot" style="--w: 1560px" src="img/course.png" alt="Classement des jeux les plus joués en novembre 2024, Counter-Strike en tête">
+  <ul class="sl-legende sl-ligne"><li style="--c: #3987e5">Action</li><li style="--c: #199e70">Animation et modélisation</li><li style="--c: #0ca30c">Indépendant</li></ul>
+  <p class="sl-sous" style="margin-top: 20px">Ici, novembre 2024. L'historique ne porte que sur 562 jeux, par nos relevés et SteamCharts.</p>
   <aside class="notes"><p>Je vous montre trois vues sur la popularité et les relations entre jeux.</p><p>D'abord, la course des jeux les plus joués. C'est un classement en barres horizontales, mois par mois, depuis 2012. Je lance la lecture animée. Regardez les barres : elles changent de place quand un jeu en dépasse un autre. Les couleurs suivent le genre. Le passé vient de SteamCharts, le présent de nos relevés toutes les heures. L'animation sert à la soutenance, mais l'information est aussi dans l'onglet « Rangs », en courbes croisées, qui montre les changements de place sans animation. Limite à dire : l'historique de joueurs ne porte que sur cinq cent soixante-deux jeux. Steam ne fournit pas cet historique : nous le reconstituons par des relevés réguliers et par SteamCharts.</p></aside>
 </section>
 
 <section class="slide sl-inverse" data-layout="sl-inverse">
-  <img class="c-shot" style="--w: 1360px" src="img/pepites.png" alt="Nuage prix contre avis positifs, les pépites en jaune en haut à gauche">
-  <div class="sl-droite" style="--t: 360px">
-    <h2>Les pépites se logent en haut à gauche</h2>
-    <p>Bien notées, peu chères, peu connues, avec au moins 50 avis.</p>
+  <img class="c-shot" style="--w: 1220px" src="img/pepites.png" alt="Nuage prix contre avis positifs, les pépites en jaune en haut à gauche">
+  <div class="sl-droite" style="--t: 500px">
+    <h2>Un jeu noté sur trois est une pépite</h2>
+    <p><b class="hot">10 826</b> sur 30 816 : 15 € au plus, 85 % d'avis positifs, 500 000 propriétaires au plus.</p>
+    <p class="muted">La page en affiche 600.</p>
   </div>
-  <aside class="notes"><p>Ensuite, le chercheur de pépites. En abscisse, le prix. En ordonnée, la part d'avis positifs. Chaque rond est un jeu. Plus il est haut, mieux il est noté ; plus il est à gauche, moins il coûte. Les pépites, bien notées, peu chères et peu connues, sont en jaune. Seuls les jeux ayant au moins cinquante avis sont pris en compte, pour éviter qu'un jeu avec trois avis flatteurs paraisse excellent. Un développeur indépendant peut s'y situer. Une pépite est un repère, pas un verdict : c'est un filtre sur le prix, les avis et les propriétaires estimés.</p></aside>
+  <aside class="notes"><p>Ensuite, le chercheur de pépites : le prix en abscisse, la part d'avis positifs en ordonnée. Une pépite, en jaune, coûte quinze euros au plus, a quatre-vingt-cinq pour cent d'avis positifs et reste peu connue. Nous ne jugeons que les jeux d'au moins cinquante avis. Il y en a plus de dix mille, un sur trois ; la page en affiche six cents. C'est un repère, pas un verdict.</p></aside>
 </section>
 
-<section class="slide c-capture" data-layout="capture">
-  <img class="c-shot" style="left: 700px; width: 1040px" src="img/tags.png" alt="Graphe des 150 tags les plus fréquents, colorés par famille">
+<section class="slide c-capture sl-reseau" data-layout="capture">
+  <img class="c-shot" style="left: 760px; width: 1080px" src="img/tags.png" alt="Graphe des 150 tags, une couleur et un nom par famille">
   <div class="c-capture-caption" style="width: 460px">
     <h2>Les tags liés forment des familles de jeux</h2>
-    <ul class="sl-familles"><li style="--c: #199e70">Détente, casse-tête</li><li style="--c: #d95926">Horreur</li><li style="--c: #c98500">Récit, anime</li><li style="--c: #d55181">2D, pixel</li><li style="--c: #0ca30c">Stratégie</li><li style="--c: #e66767">Simulation</li></ul>
+    <ul class="sl-familles"><li style="--c: #3987e5">Action, aventure</li><li style="--c: #d95926">Horreur</li><li style="--c: #199e70">Détente, casse-tête</li><li style="--c: #c98500">Récit, anime</li><li style="--c: #d55181">2D, pixel</li><li style="--c: #0ca30c">Stratégie</li><li style="--c: #9085e9">RPG, fantasy</li><li style="--c: #e66767">Simulation</li><li style="--c: #6a70d6">Tir, multijoueur</li></ul>
     <p>150 tags : des relations, pas des quantités.</p>
   </div>
   <aside class="notes"><p>Enfin, le réseau des tags. Cent cinquante tags, reliés quand ils vont ensemble sur les mêmes jeux. Les couleurs sont des groupes de tags qui forment une famille, détectés par une méthode de communautés. On peut déplacer et zoomer pour explorer une famille de tags. Ce graphe montre des relations, pas des quantités. Nous nous sommes limités à cent cinquante tags : au-delà de quelques centaines de nœuds, un graphe de ce type devient illisible.</p><p>Pashtet vous présente la dernière série de pages.</p></aside>
@@ -331,7 +337,7 @@ frontend/app/
     <p class="sl-fleche step" data-step="1">→</p>
     <p class="step" data-step="1"><b>90 000 jeux</b>recalculés chaque semaine, sans modèle génératif</p>
   </div>
-  <aside class="notes"><p>Je termine la démonstration avec trois pages, dont une est une illustration, et je vous le dirai.</p><p>Première page, la fiche de PAYDAY 2, et le bloc « Si vous aimez ce jeu… ». On y voit dix jeux proches, cliquables, avec un pourcentage de ressemblance et les tags qu'ils ont en commun. Le calcul est simple : chaque jeu est décrit par ses tags, pondérés par le nombre de votes, puis nous cherchons les dix voisins les plus proches. Ce sont des mathématiques classiques, pas un modèle génératif. C'est recalculé chaque semaine, pour quatre-vingt-dix mille jeux.</p></aside>
+  <aside class="notes"><p>Je termine la démonstration avec deux pages.</p><p>Première page, la fiche de PAYDAY 2, et le bloc « Si vous aimez ce jeu… ». On y voit dix jeux proches, cliquables, avec un pourcentage de ressemblance et les tags qu'ils ont en commun. Le calcul est simple : chaque jeu est décrit par ses tags, pondérés par le nombre de votes, puis nous cherchons les dix voisins les plus proches. Ce sont des mathématiques classiques, pas un modèle génératif. C'est recalculé chaque semaine, pour quatre-vingt-dix mille jeux.</p></aside>
 </section>
 
 <section class="slide sl-inverse" data-layout="sl-inverse">
@@ -340,32 +346,26 @@ frontend/app/
     <h2>Les mots se lisent selon le vote de l'auteur</h2>
     <p>Half-Life : <b class="hot">40 extraits</b> seulement, à lire avec prudence. Pas de score de sentiment.</p>
   </div>
-  <aside class="notes"><p>Deuxième page, les mots des avis, avec Half-Life. D'un côté, les mots des avis recommandés. De l'autre, ceux des avis déconseillés. La taille d'un mot suit sa fréquence : son aire suit le nombre d'avis. Les mots vides sont retirés par langue. Nous n'affichons pas un score de sentiment : le sens est simplement le vote de l'auteur, positif ou négatif. Précision importante : pour ce jeu, nous n'avons que quarante extraits d'avis, vingt de chaque côté. C'est un petit échantillon, donc à lire avec prudence. Sans jeu choisi, la page agrège tous les jeux. Les textes sont stockés sans nom d'auteur, et la page ne montre que des fréquences de mots. Un nuage de mots dit de quoi on parle, pas ce qu'on en pense : c'est pourquoi les deux côtés sont séparés.</p></aside>
-</section>
-
-<section class="slide sl-plein" data-layout="sl-plein">
-  <h2>La carte des studios est un exemple, pas une mesure</h2>
-  <img class="c-shot" style="--w: 1370px" src="img/studios.png" alt="La page Studios avec son bandeau Données d'exemple">
-  <aside class="notes"><p>Troisième page, les studios. Là, je dois être clair : le bandeau le dit, ce sont des données d'exemple. Le code est écrit : il part de l'identifiant Steam, cherche le développeur sur Wikidata, puis son pays. Il est planifié chaque semaine. Mais cet import n'a pas tourné pour la base de la soutenance. Ce que vous voyez est une illustration de ce que la carte donnera, pas une mesure.</p><p>Je repasse la parole à Antoine pour le bilan.</p></aside>
+  <aside class="notes"><p>Deuxième page, les mots des avis, avec Half-Life. D'un côté, les mots des avis recommandés. De l'autre, ceux des avis déconseillés. La taille d'un mot suit sa fréquence : son aire suit le nombre d'avis. Les mots vides sont retirés par langue. Nous n'affichons pas un score de sentiment : le sens est simplement le vote de l'auteur, positif ou négatif. Précision importante : pour ce jeu, nous n'avons que quarante extraits d'avis, vingt de chaque côté. C'est un petit échantillon, donc à lire avec prudence. Sans jeu choisi, la page agrège tous les jeux. Les textes sont stockés sans nom d'auteur, et la page ne montre que des fréquences de mots. Un nuage de mots dit de quoi on parle, pas ce qu'on en pense : c'est pourquoi les deux côtés sont séparés.</p><p>La carte des studios existe aussi, mais en données d'exemple : nous ne la montrons pas. Je repasse la parole à Antoine pour le bilan.</p></aside>
 </section>
 
 <section class="slide" data-layout="outlook" data-dense>
-  <h2>Sept pages ne mesurent rien encore, et le site le dit</h2>
+  <h2>Trois pages vides quittent le menu, quatre montrent des exemples</h2>
   <div class="sl-bilan">
     <div style="--tone: var(--accent-2)">
       <h3>Livré</h3>
-      <ul><li>50 tickets fermés</li><li>28 pages au menu</li><li>17 sources</li><li>377 tests côté serveur</li><li>une page Sources</li></ul>
+      <ul><li>50 tickets fermés</li><li>25 pages au menu</li><li>17 sources</li><li>377 tests côté serveur</li><li>une page Sources</li></ul>
     </div>
     <div class="step" style="--tone: var(--accent-3)">
       <h3>Ne marche pas</h3>
-      <ul><li>3 pages vides ou cassées<small>historique des prix, pays des profils, Google Trends</small></li><li>4 en données d'exemple<small>studios, Twitch contre Steam, classement Twitch, résumé de l'année</small></li></ul>
+      <ul><li>3 pages retirées du menu<small>historique des prix, pays des profils, Google Trends</small></li><li>4 en données d'exemple<small>studios, Twitch contre Steam, classement Twitch, résumé de l'année</small></li><li>des blocs encore vides<small>genres, jeux jamais finis, fiches de jeu</small></li></ul>
     </div>
     <div class="step" style="--tone: var(--accent)">
       <h3>La suite</h3>
-      <ul><li>lancer les imports manquants</li><li>accélérer le premier appel</li><li>réparer ou retirer les pages sans données</li><li>un seuil minimal par pays</li></ul>
+      <ul><li>lancer les imports manquants</li><li>accélérer le premier appel</li><li>remettre les trois pages, une fois remplies</li><li>un seuil minimal par pays</li></ul>
     </div>
   </div>
-  <aside class="notes"><p>Pour finir : le bilan, les suites, et les enjeux de société.</p><p>Le bilan. Cinquante tickets fermés. Vingt-huit pages reliées au menu. Du code pour dix-sept sources. Trois cent soixante-dix-sept tests côté serveur. Et une page Sources qui dit d'où vient chaque chiffre.</p><p>Mais voici ce qui ne marche pas. Trois pages sont vides ou cassées : l'historique des prix, les pays des profils et Google Trends. Quatre affichent des données d'exemple : les studios, Twitch contre Steam, le classement Twitch et le résumé de l'année. L'import existe, mais n'a pas tourné pour la base de la soutenance.</p><p>Les perspectives. Faire tourner les imports manquants. Accélérer le premier appel. Réparer ou retirer les pages sans données. Et ajouter un seuil minimal d'exposition des comptes par pays, qui n'existe pas aujourd'hui.</p></aside>
+  <aside class="notes"><p>Pour finir : le bilan, les suites, et les enjeux de société.</p><p>Le bilan. Cinquante tickets fermés. Vingt-cinq pages reliées au menu. Du code pour dix-sept sources. Trois cent soixante-dix-sept tests côté serveur. Et une page Sources qui dit d'où vient chaque chiffre.</p><p>Mais voici ce qui ne marche pas. Trois pages n'avaient rien à montrer : l'historique des prix, les pays des profils et Google Trends. Nous les avons retirées du menu. Quatre affichent des données d'exemple : les studios, Twitch contre Steam, le classement Twitch et le résumé de l'année. L'import existe, mais n'a pas tourné pour la base de la soutenance. Et quelques blocs restent vides, sur les genres, les jeux jamais finis et les fiches.</p><p>Les perspectives. Faire tourner les imports manquants. Accélérer le premier appel. Remettre les trois pages une fois leurs données importées. Et ajouter un seuil minimal d'exposition des comptes par pays, qui n'existe pas aujourd'hui.</p></aside>
 </section>
 
 <section class="slide" data-layout="sl-enjeux" data-dense>

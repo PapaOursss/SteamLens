@@ -22,7 +22,7 @@ Les temps « ressentis » sont ceux d'un chargement à chaud (navigation jusqu'�
 | `/tag-network` | Graphe de force des 150 tags | OK | `/tag-network` | 1,5 s |
 | `/genres` | Genres et tags (graphiques) | Dégradé : un bloc « l'import IGDB n'a pas tourné » (sunburst vide) | `/genres` | 1,4 s |
 | `/games/<appid>` | Fiche jeu : joueurs, ADN, « Si vous aimez ce jeu… » (jeux similaires), prix, carte | OK ; bloc historique de prix vide pour tous les jeux | `/games/218620` (PAYDAY 2 : 10 jeux similaires, ADN rempli) | 2,9 s |
-| `/review-words` | Nuages de mots des avis positifs / négatifs | OK ; seulement 20 avis par jeu, vide pour 730 | `/review-words` (tous les jeux, 5 000 avis par côté) ou `?appid=70` (Half-Life) | 1,6 s |
+| `/review-words` | Nuages de mots des avis positifs / négatifs | OK ; 40 avis au plus par jeu (20 positifs, 20 négatifs ; exactement 40 pour 70), vide pour 730 | `/review-words` (tous les jeux, 5 000 avis par côté) ou `?appid=70` (Half-Life) | 1,6 s |
 | `/studios` | voir plus haut | Dégradé | | |
 
 ## Autres pages (menu principal et labo)

@@ -28,7 +28,7 @@ Chaque mot du cap correspond à une famille de vues : *ce qui se joue* (joueurs 
 
 - **Consigne du cours** : créer des tableaux de bord à partir de données multimodales, avec des visuels intelligibles, lisibles et ergonomiques, un choix d'architecture fonctionnelle et un plan de conception.
 - **Données gratuites uniquement** : le projet s'appuie sur des API ouvertes et des jeux de données Kaggle ; certaines sources demandent une clé gratuite.
-- **Aucune donnée personnelle** : pas de SteamID ni de pseudo, seulement des comptes par jeu, pays, langue ou date (règle d'or de `docs/backlog/sources.md`).
+- **Pas de donnée personnelle conservée** : aucune table ne stocke de SteamID ni de pseudo, seulement des comptes par jeu, pays, langue ou date (règle d'or de `docs/backlog/sources.md`). Deux nuances : l'import des pays des profils lit des SteamID d'auteurs d'avis en mémoire sans les écrire, et une connexion « Se connecter avec Steam » existe côté serveur (SteamID dans un cookie de session signé), sans page du front qui l'appelle.
 - **Le front ne parle qu'au backend**, jamais aux API des sources : le backend importe, met en cache et sert des agrégats.
 - **Pile imposée par l'équipe** : Django et Django REST Framework, Nuxt 4, Tailwind, ECharts ; fichiers de 300 lignes au plus (`GEMINI.md`).
 - **Équipe de 7**, calendrier court (soutenance le 15/12/2026) : la démo doit tourner sur une base locale de 542 Mo.
@@ -134,7 +134,7 @@ Deux écarts avec les documents sont à signaler honnêtement. La liste de `docs
 
 ## La base de données
 
-SQLite (`backend/db.sqlite3`), cinq applications Django, une clé commune : l'**appid Steam**. Le modèle est détaillé au chapitre suivant. SQLite a été choisi pour sa simplicité de démarrage (`docs/backlog/sources.md` prévoit PostgreSQL « si ça rame », pas nécessaire à ce jour). Contrepartie mesurée dans `demo_verif.md` : le premier appel des requêtes lourdes est lent (de 3 à 27 s à froid pour les plus longues) ; un script de chauffe (`scripts/chauffer-cache.sh`) est lancé avant la démonstration.
+SQLite (`backend/db.sqlite3`), cinq applications Django de données (plus `accounts`, la connexion Steam, qui n'a pas de table de données), une clé commune : l'**appid Steam**. Le modèle est détaillé au chapitre suivant. SQLite a été choisi pour sa simplicité de démarrage (`docs/backlog/sources.md` prévoit PostgreSQL « si ça rame », pas nécessaire à ce jour). Contrepartie mesurée dans `demo_verif.md` : le premier appel des requêtes lourdes est lent (de 3 à 27 s à froid pour les plus longues) ; un script de chauffe (`scripts/chauffer-cache.sh`) est lancé avant la démonstration.
 
 ## L'API
 
@@ -173,7 +173,7 @@ Le schéma (en fin de chapitre, sur une page en paysage) montre les tables princ
 - `GameTag` : unique (jeu, tag). `PricePoint` : unique (jeu, pays, date, source). `PriceChange` : unique (jeu, pays, date du changement). `PlayerCountSnapshot` : unique (jeu, instant, source). `RankingEntry` : unique (classement, date, rang). `ReviewSummary` : unique (jeu, langue, date). `SimilarGame` : unique (jeu, rang). `CountryIndicator` : unique (pays, indicateur).
 - Les noms de genre, de tag, de thème, de mode et d'entreprise sont uniques.
 - Ces contraintes sont ce qui rend les imports idempotents.
-- Tous les comptes sont agrégés : aucune table ne contient d'auteur, de SteamID ou de pseudo.
+- Tous les comptes sont agrégés : aucune table de données ne contient d'auteur, de SteamID ou de pseudo (les extraits d'avis sont stockés sans auteur).
 
 ## Volumes de la base locale (base locale du 13/12/2026)
 

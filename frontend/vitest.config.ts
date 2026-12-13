@@ -4,8 +4,8 @@ export default defineVitestConfig({
   test: {
     environment: 'nuxt',
     include: ['tests/**/*.test.ts'],
+    setupFiles: ['tests/setup.ts'],
     env: { TZ: 'Europe/Paris' },
-    restoreMocks: true,
-    unstubGlobals: true
+    restoreMocks: true
   }
 })

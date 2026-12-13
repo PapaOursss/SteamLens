@@ -56,11 +56,6 @@ class PricesTests(unittest.TestCase):
         client.prices(range(120), "us")
         self.assertEqual([len(call["appids"].split(",")) for call in fetcher.calls], [50, 50, 20])
 
-    def test_asks_each_country_once(self) -> None:
-        client, fetcher = client_returning({}, {})
-        list(client.prices_in_every_country([730], ["fr", "jp"]))
-        self.assertEqual([call["cc"] for call in fetcher.calls], ["fr", "jp"])
-
 
 class ReleaseDateTests(unittest.TestCase):
     def test_reads_english_dates(self) -> None:

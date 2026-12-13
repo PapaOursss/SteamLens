@@ -3,7 +3,6 @@ from itertools import batched
 from typing import Any
 
 from ingestion.sources.json_fetcher import JsonFetcher, cached_fetcher
-from ingestion.sources.steam_store.price_countries import PRICE_COUNTRY_CODES
 from ingestion.sources.steam_store.store_app_details import StoreAppDetails
 from ingestion.sources.steam_store.store_price import StorePrice
 
@@ -46,13 +45,6 @@ class SteamStoreClient:
             )
             found.extend(_prices_from_payload(payload, batch, country_code))
         return found
-
-    def prices_in_every_country(
-        self, appids: Iterable[int], country_codes: Iterable[str] = PRICE_COUNTRY_CODES
-    ) -> Iterator[StorePrice]:
-        appid_list = list(appids)
-        for country_code in country_codes:
-            yield from self.prices(appid_list, country_code)
 
     def _request(self, **params: str) -> Any:
         return self._fetch_json(API_URL, params)

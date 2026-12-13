@@ -1,5 +1,4 @@
 import logging
-from collections.abc import Iterator
 from typing import Any
 
 from ingestion.sources.json_fetcher import JsonFetcher, cached_fetcher
@@ -29,12 +28,6 @@ class SteamSpyClient:
         """Une page de 1 000 jeux ; une page vide signifie qu'on a tout lu."""
         payload = self._fetch_all_pages_json(API_URL, {"request": "all", "page": str(page)})
         return _games_from_mapping(payload)
-
-    def iter_all_games(self, first_page: int = 0) -> Iterator[SteamSpyGame]:
-        page = first_page
-        while games := self.all_games_page(page):
-            yield from games
-            page += 1
 
     def app_details(self, appid: int) -> SteamSpyGame:
         payload = self._fetch_json(API_URL, {"request": "appdetails", "appid": str(appid)})

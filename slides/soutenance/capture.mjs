@@ -22,7 +22,6 @@ const SHOTS = [
   ['boutiques', '/pricing?appid=218620', { title: 'Steam est-il le moins cher', width: 1100 }],
   ['prix-moyen', '/world', { title: 'Prix moyen par pays', width: 1280 }],
   ['genres', '/genre-map', { title: 'Genre le plus surreprésenté', width: 1280 }],
-  ['carte-jeux', '/game-map?appid=440', { title: 'Le catalogue en un nuage', width: 1280 }],
   ['course', '/player-race', { title: 'Course au fil des mois', width: 900, slider: 0.86 }],
   ['pepites', '/gem-finder', { title: 'Prix et avis positifs', width: 820 }],
   ['tags', '/tag-network', { title: 'Familles et associations', width: 1100, wait: 12000, oneNamePerFamily: true }],

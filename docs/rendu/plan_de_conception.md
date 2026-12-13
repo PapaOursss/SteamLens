@@ -88,7 +88,7 @@ L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (
 | Fonctionnalité | Page (route) | État |
 |----------------------------------------------|---------------------------|---------------------------|
 | Ratio d'avis positifs par langue et par semaine, review bombings | Labo (`/reviews`) | OK |
-| Mots les plus fréquents des avis positifs et négatifs | Labo (`/review-words`) | OK ; 20 avis par jeu seulement, vide pour le jeu 730 |
+| Mots les plus fréquents des avis positifs et négatifs | Labo (`/review-words`) | OK ; 40 avis au plus par jeu (20 de chaque côté), vide pour le jeu 730 |
 
 ## Joueurs et tendances
 
@@ -336,7 +336,7 @@ Ces deux captures illustrent les choix d'ergonomie ci-dessus : mêmes rôles de 
 ## Limites
 
 - **Données vides ou d'exemple dans la base locale** : l'historique de prix (IsThereAnyDeal), les pays des profils, Google Trends, les relevés Twitch, le sunburst IGDB, les pays des studios (Wikidata) et le classement des jeux jamais finis n'ont pas de données réelles ; les pages concernées sont signalées sur le site par la mention « Données d'exemple » ou un message d'absence. L'import de ces sources est écrit et planifié, mais il n'a pas tourné pour la base de la soutenance (`demo_verif.md`).
-- **Couverture inégale** : les prix portent sur 141 304 jeux mais les relevés de joueurs sur 562 jeux, et les extraits d'avis (nuages de mots) sur 8 358 jeux avec 20 avis par jeu au plus.
+- **Couverture inégale** : les prix portent sur 141 304 jeux mais les relevés de joueurs sur 562 jeux, et les extraits d'avis (nuages de mots) sur 8 358 jeux avec 40 avis par jeu au plus.
 - **Biais de Steam et des sources** : les propriétaires de SteamSpy sont des fourchettes estimées par sondage d'inventaires ; Steam ne fournit pas d'historique de joueurs (reconstitué par relevés réguliers et par SteamCharts) ; l'enquête matériel est facultative ; les ventes régionales de vgsales (VGChartz) s'arrêtent en 2016 et incluent les consoles ; le top Twitch s'arrête en septembre 2024 ; la page `/sources` rappelle ces limites. Les cartes par pays reposent sur des échantillons dont les tailles diffèrent d'un pays à l'autre.
 - **Dépendance au réseau** : `/deals` et le comparatif de boutiques appellent CheapShark ; sans réseau, ils sont vides.
 - **Performance à froid** : la lecture initiale d'une base de 542 Mo rend les premières requêtes lourdes lentes (jusqu'à 27 s) ; un script de chauffe du cache est lancé avant la démonstration.

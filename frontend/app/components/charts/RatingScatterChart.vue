@@ -1,23 +1,20 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" />
+  <ChartFrame :option="option" :height="CHART_HEIGHT" :label="label" />
 </template>
 
 <script setup lang="ts">
 import type { RatingPoint } from '~/types'
 
-const props = withDefaults(
-  defineProps<{
-    points: RatingPoint[]
-    height?: number
-    label: string
-  }>(),
-  { height: 450 }
-)
+const props = defineProps<{
+  points: RatingPoint[]
+  label: string
+}>()
 
 const AXIS_MIN = 40
 const PERCENT = 100
 const POINT_SIZE = 9
 const POINT_OPACITY = 0.75
+const CHART_HEIGHT = 450
 
 function tooltipText(params: { data: [number, number, RatingPoint] }): string {
   const item = params.data[2]

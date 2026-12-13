@@ -1,5 +1,5 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" />
+  <ChartFrame :option="option" :height="height" label="Diagramme Sankey : Genre vers Tranche de prix vers Accueil" />
 </template>
 
 <script setup lang="ts">
@@ -26,11 +26,9 @@ const props = withDefaults(
     nodes: SankeyNode[]
     links: SankeyLink[]
     height?: number
-    label?: string
   }>(),
   {
-    height: 560,
-    label: 'Diagramme Sankey : Genre vers Tranche de prix vers Accueil'
+    height: 560
   }
 )
 

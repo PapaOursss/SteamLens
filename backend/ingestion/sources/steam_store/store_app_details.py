@@ -12,7 +12,6 @@ class StoreAppDetails:
 
     appid: int
     name: str
-    app_type: str
     is_free: bool
     short_description: str
     header_image: str
@@ -24,9 +23,7 @@ class StoreAppDetails:
     screenshot_urls: list[str] = field(default_factory=list)
     minimum_requirements_html: str = ""
     metacritic_score: int | None = None
-    release_date_text: str = ""
     release_date: date | None = None
-    coming_soon: bool = False
     price: StorePrice | None = None
 
     @classmethod
@@ -37,7 +34,6 @@ class StoreAppDetails:
         return cls(
             appid=appid,
             name=data.get("name") or "",
-            app_type=data.get("type") or "",
             is_free=bool(data.get("is_free")),
             short_description=data.get("short_description") or "",
             header_image=data.get("header_image") or "",
@@ -51,9 +47,7 @@ class StoreAppDetails:
             screenshot_urls=[shot["path_full"] for shot in data.get("screenshots") or []],
             minimum_requirements_html=_minimum_requirements(data.get("pc_requirements")),
             metacritic_score=(data.get("metacritic") or {}).get("score"),
-            release_date_text=release.get("date") or "",
             release_date=parse_release_date(release.get("date") or ""),
-            coming_soon=bool(release.get("coming_soon")),
             price=(
                 StorePrice.from_price_overview(appid, country_code, price_overview)
                 if price_overview

@@ -3,12 +3,6 @@ export interface GenreStat {
   games: number
 }
 
-export interface TagStat {
-  name: string
-  games: number
-  votes: number
-}
-
 export interface TopPlayedGame {
   appid: number
   name: string

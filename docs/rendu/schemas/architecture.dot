@@ -1,0 +1,101 @@
+// Flux SteamLens : sources -> imports -> base -> API -> graphiques.
+// Régénérer : voir ../construire_plan.sh (dot -Tsvg / -Tpng).
+digraph architecture {
+  graph [rankdir=TB, bgcolor="#12154A", pad=0.3, nodesep=0.25, ranksep=0.6, splines=spline,
+         fontname="DejaVu Sans", fontsize=26, fontcolor="#F4F3FF", labelloc=t,
+         label="SteamLens : du fournisseur de données au graphique"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20,
+         fontcolor="#F4F3FF", color="#6A70D6", fillcolor="#2A2F8F", penwidth=2, margin="0.18,0.1"];
+  edge  [color="#C5C7F2", penwidth=2.4, arrowsize=1.2, fontname="DejaVu Sans", fontsize=18, fontcolor="#FFC53D"];
+
+  steam [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#3987E5" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#2A2F8F">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">Steam (sans ou avec clé)</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT">Steam Web API : joueurs, succès</TD></TR>
+    <TR><TD ALIGN="LEFT">Steam Store API : fiches, prix par pays</TD></TR>
+    <TR><TD ALIGN="LEFT">Avis Steam (ajaxappreviews)</TD></TR>
+    <TR><TD ALIGN="LEFT">Enquête matériel Steam</TD></TR>
+    <TR><TD ALIGN="LEFT">SteamSpy : propriétaires, tags</TD></TR>
+    <TR><TD ALIGN="LEFT">SteamCharts : joueurs depuis 2012</TD></TR>
+    </TABLE>>];
+  kaggle [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#D95926" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#2A2F8F">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">Kaggle (5 jeux de données)</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT">Steam Games Complete, fronkongames</TD></TR>
+    <TR><TD ALIGN="LEFT">Avis (andrewmvd), ventes (vgsales)</TD></TR>
+    <TR><TD ALIGN="LEFT">Top Twitch 2016-2024 (rankirsh)</TD></TR>
+    </TABLE>>];
+  autres [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#199E70" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#2A2F8F">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">Autres sources gratuites</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT">IGDB, RAWG, Twitch Helix (clé)</TD></TR>
+    <TR><TD ALIGN="LEFT">IsThereAnyDeal (clé) : prix passés</TD></TR>
+    <TR><TD ALIGN="LEFT">Wikidata : pays des studios</TD></TR>
+    <TR><TD ALIGN="LEFT">Banque mondiale : PIB par habitant</TD></TR>
+    <TR><TD ALIGN="LEFT">Google Trends, Frankfurter (taux BCE)</TD></TR>
+    </TABLE>>];
+  direct [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#C98500" STYLE="dashed" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#2A2F8F">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">Appelées par l'API (cache disque)</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT">CheapShark : promos, boutiques</TD></TR>
+    <TR><TD ALIGN="LEFT">GamerPower : jeux offerts</TD></TR>
+    </TABLE>>];
+
+  imports [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#FFC53D" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#1B1F6B">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">Imports : manage.py &lt;commande&gt;</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>chaque heure</B> snapshot_players, snapshot_twitch</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>chaque nuit</B> import_steamspy</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>chaque jour</B> import_steam_store, import_reviews</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>chaque semaine</B> import_igdb, import_itad_history,</TD></TR>
+    <TR><TD ALIGN="LEFT">   import_wikidata_studios, import_google_trends,</TD></TR>
+    <TR><TD ALIGN="LEFT">   import_achievements, compute_similar_games</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>chaque mois</B> import_world_bank, import_hardware_survey,</TD></TR>
+    <TR><TD ALIGN="LEFT">   import_steamcharts_history</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>à la main</B> import_kaggle_* (5), import_rawg</TD></TR>
+    <TR><TD ALIGN="LEFT"> </TD></TR>
+    <TR><TD ALIGN="LEFT">Planificateur : run_scheduler (conteneur worker)</TD></TR>
+    <TR><TD ALIGN="LEFT">GameWriter : paquets de 500, sans doublon,</TD></TR>
+    <TR><TD ALIGN="LEFT">la donnée la plus récente gagne</TD></TR>
+    <TR><TD ALIGN="LEFT">Suivi : une ligne ImportRun par import</TD></TR>
+    </TABLE>>];
+
+  base [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#0CA30C" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#1B1F6B">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">Base SQLite (db.sqlite3)</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT">appid Steam = clé de chaque jeu</TD></TR>
+    <TR><TD ALIGN="LEFT">catalog : jeux, genres, tags, avis</TD></TR>
+    <TR><TD ALIGN="LEFT">pricing : prix par pays</TD></TR>
+    <TR><TD ALIGN="LEFT">players : joueurs, classements</TD></TR>
+    <TR><TD ALIGN="LEFT">geography : pays, indicateurs</TD></TR>
+    <TR><TD ALIGN="LEFT">ingestion : ImportRun</TD></TR>
+    <TR><TD ALIGN="LEFT"> </TD></TR>
+    <TR><TD ALIGN="LEFT">precompute_stats : treemap, réseau</TD></TR>
+    <TR><TD ALIGN="LEFT">des tags, streamgraph (data/precomputed)</TD></TR>
+    </TABLE>>];
+
+  api [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#9085E9" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#1B1F6B">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">API Django REST Framework</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT">/api/stats/… agrégats (cache 1 h,</TD></TR>
+    <TR><TD ALIGN="LEFT">vidé à chaque écriture en base)</TD></TR>
+    <TR><TD ALIGN="LEFT">/api/games/…  /api/map/…</TD></TR>
+    <TR><TD ALIGN="LEFT">/api/sources/  /api/docs/</TD></TR>
+    </TABLE>>];
+
+  front [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="2" COLOR="#FFC53D" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#1B1F6B">
+    <TR><TD><B><FONT COLOR="#FFC53D" POINT-SIZE="22">Nuxt 4 : pages et composables</FONT></B></TD></TR>
+    <TR><TD ALIGN="LEFT">useApiResource → graphiques ECharts</TD></TR>
+    <TR><TD ALIGN="LEFT">cartes, mosaïque, radar, sankey,</TD></TR>
+    <TR><TD ALIGN="LEFT">nuage, réseau, courbes, calendrier</TD></TR>
+    <TR><TD ALIGN="LEFT">couleurs : utils/palettes.ts</TD></TR>
+    </TABLE>>];
+
+  steam -> imports; kaggle -> imports; autres -> imports;
+  imports -> base [label="écrit"];
+  base -> api [label="lit"];
+  api -> front [label=" JSON"];
+  direct -> api [style=dashed, color="#C98500"];
+  {rank=same; direct; api; front;}
+}

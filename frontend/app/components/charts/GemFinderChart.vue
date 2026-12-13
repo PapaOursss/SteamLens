@@ -89,14 +89,16 @@ const option = computed(() => ({
     {
       name: 'Autres jeux',
       type: 'scatter',
-      itemStyle: { color: COLORS.line, opacity: OTHER_OPACITY },
+      itemStyle: { color: COLORS.line, opacity: OTHER_OPACITY, borderColor: COLORS.text, borderWidth: 1 },
+      emphasis: { itemStyle: { borderColor: COLORS.hot, borderWidth: 2, opacity: 1 } },
       data: points(props.games.filter((game) => !game.is_gem)),
       markArea: gemZone.value
     },
     {
       name: 'Pépites',
       type: 'scatter',
-      itemStyle: { color: COLORS.hot, opacity: GEM_OPACITY, borderColor: COLORS.deep, borderWidth: 1 },
+      itemStyle: { color: COLORS.hot, opacity: GEM_OPACITY, borderColor: COLORS.text, borderWidth: 1.5 },
+      emphasis: { itemStyle: { borderColor: COLORS.text, borderWidth: 2.5, opacity: 1 } },
       data: points(props.games.filter((game) => game.is_gem))
     }
   ]

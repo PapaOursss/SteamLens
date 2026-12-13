@@ -1,6 +1,6 @@
 # Vérification de la fiche des enjeux sociétaux
 
-Fiche vérifiée : `docs/rendu/fiche_enjeux_societaux.docx` (original conservé dans `fiche_enjeux_societaux.avant.docx`).
+Fiche vérifiée : `docs/rendu/fiche_enjeux_societaux.docx`.
 Code lu sur `develop` (commit `9d81de7`). Base locale lue en lecture seule (`backend/db.sqlite3`, 13/12/2026).
 Verdicts : VRAI, FAUX, NUANCÉ, NON VÉRIFIABLE. Les chemins sont relatifs à la racine du dépôt.
 

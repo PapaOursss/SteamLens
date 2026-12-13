@@ -1,6 +1,7 @@
 export * from './api'
 export * from './game'
 export * from './stats'
+export * from './hierarchies'
 export * from './sources'
 export * from './dashboard'
 export * from './ui'

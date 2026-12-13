@@ -21,9 +21,15 @@ def test_release_calendar_fallback_when_empty(client: Client) -> None:
 
 @pytest.mark.django_db
 def test_release_calendar_with_games(client: Client) -> None:
-    Game.objects.create(appid=3001, name="Game A", release_date=datetime.date(2025, 10, 16))  # Jeudi
-    Game.objects.create(appid=3002, name="Game B", release_date=datetime.date(2025, 10, 16))  # Jeudi
-    Game.objects.create(appid=3003, name="Game C", release_date=datetime.date(2025, 5, 2))    # Vendredi
+    Game.objects.create(
+        appid=3001, name="Game A", release_date=datetime.date(2025, 10, 16)
+    )  # Jeudi
+    Game.objects.create(
+        appid=3002, name="Game B", release_date=datetime.date(2025, 10, 16)
+    )  # Jeudi
+    Game.objects.create(
+        appid=3003, name="Game C", release_date=datetime.date(2025, 5, 2)
+    )  # Vendredi
 
     response = client.get("/api/stats/release-calendar/?year=2025")
     assert response.status_code == 200

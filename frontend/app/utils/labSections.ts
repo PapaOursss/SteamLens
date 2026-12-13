@@ -17,8 +17,6 @@ export const LAB_GROUPS: LabGroup[] = [
       { title: 'Course des jeux', to: '/player-race', description: "L'évolution des jeux les plus joués mois par mois depuis 2012." },
       { title: 'Durée de vie', to: '/playtime', description: 'Le temps de jeu médian par genre, et ce que coûte une heure de jeu.' },
       { title: 'Les jeux jamais finis', to: '/achievements', description: "Où les joueurs décrochent, d'après leurs succès." },
-      { title: 'Matériel des joueurs', to: '/hardware', description: "L'enquête de Steam mois après mois : langues, systèmes, cartes graphiques." },
-      { title: 'Steam Deck', to: '/steam-deck', description: 'Ce qui tourne sous Linux, genre par genre, selon ProtonDB.' },
       { title: 'Twitch', to: '/twitch', description: 'Les jeux les plus regardés, la langue des streams, et la course depuis 2016.' }
     ]
   },

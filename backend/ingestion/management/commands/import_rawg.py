@@ -17,7 +17,9 @@ class Command(BaseCommand):
     help = "Importe RAWG (notes, Metacritic, tags, temps de jeu, captures) pour les jeux les plus possédés."
 
     def add_arguments(self, parser: ArgumentParser) -> None:
-        parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="Nombre de jeux à enrichir")
+        parser.add_argument(
+            "--limit", type=int, default=DEFAULT_LIMIT, help="Nombre de jeux à enrichir"
+        )
         parser.add_argument("--appid", type=int, help="Appid Steam unique à enrichir")
 
     def handle(self, *args: object, **options: object) -> None:
@@ -28,7 +30,9 @@ class Command(BaseCommand):
                 return
 
             client = RawgClient(keys["RAWG_API_KEY"])
-            appids = [options["appid"]] if options.get("appid") else most_owned_appids(options["limit"])
+            appids = (
+                [options["appid"]] if options.get("appid") else most_owned_appids(options["limit"])
+            )
 
             games = Game.objects.filter(appid__in=appids)
             saved_count = 0

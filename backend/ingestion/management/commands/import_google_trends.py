@@ -64,7 +64,9 @@ class Command(BaseCommand):
             else:
                 self._import_from_api(report, limit, snapshot_date)
 
-        self.stdout.write(f"Google Trends : {report.rows} enregistrés, {len(report.errors)} erreurs.")
+        self.stdout.write(
+            f"Google Trends : {report.rows} enregistrés, {len(report.errors)} erreurs."
+        )
 
     def _import_from_csv(
         self, report: ImportReport, csv_path: str, appid: int | None, snapshot_date: date

@@ -57,12 +57,18 @@ def _save_playtime(game: Game, rawg_data: dict[str, Any]) -> None:
 
 def _save_tags(game: Game, rawg_data: dict[str, Any]) -> None:
     rawg_tags = rawg_data.get("tags") or []
-    tag_names = {t.get("name") for t in rawg_tags if t.get("name") and t.get("language") in ("eng", None)}
+    tag_names = {
+        t.get("name") for t in rawg_tags if t.get("name") and t.get("language") in ("eng", None)
+    }
     if not tag_names:
         return
     ids = ensure_named(Tag, tag_names)
     through = Game.tags.through
     through.objects.bulk_create(
-        [through(game_id=game.appid, tag_id=ids[name], votes=1) for name in tag_names if name in ids],
+        [
+            through(game_id=game.appid, tag_id=ids[name], votes=1)
+            for name in tag_names
+            if name in ids
+        ],
         ignore_conflicts=True,
     )

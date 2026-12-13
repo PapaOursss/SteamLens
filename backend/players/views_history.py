@@ -31,12 +31,36 @@ def _mock_timeline() -> dict:
     """Données de secours réalistes si la base n'a pas encore été peuplée."""
     months = ["2018-01", "2019-01", "2020-01", "2021-01", "2022-01", "2023-01", "2024-01"]
     games_sample = [
-        {"appid": 730, "name": "Counter-Strike 2", "genre": "Action", "base": 600000, "grow": 80000},
+        {
+            "appid": 730,
+            "name": "Counter-Strike 2",
+            "genre": "Action",
+            "base": 600000,
+            "grow": 80000,
+        },
         {"appid": 570, "name": "Dota 2", "genre": "Stratégie", "base": 550000, "grow": 10000},
-        {"appid": 578080, "name": "PUBG: BATTLEGROUNDS", "genre": "Action", "base": 1200000, "grow": -100000},
-        {"appid": 271590, "name": "Grand Theft Auto V", "genre": "Aventure", "base": 120000, "grow": 25000},
+        {
+            "appid": 578080,
+            "name": "PUBG: BATTLEGROUNDS",
+            "genre": "Action",
+            "base": 1200000,
+            "grow": -100000,
+        },
+        {
+            "appid": 271590,
+            "name": "Grand Theft Auto V",
+            "genre": "Aventure",
+            "base": 120000,
+            "grow": 25000,
+        },
         {"appid": 252490, "name": "Rust", "genre": "Survie", "base": 50000, "grow": 18000},
-        {"appid": 413150, "name": "Stardew Valley", "genre": "Simulation", "base": 30000, "grow": 10000},
+        {
+            "appid": 413150,
+            "name": "Stardew Valley",
+            "genre": "Simulation",
+            "base": 30000,
+            "grow": 10000,
+        },
         {"appid": 105600, "name": "Terraria", "genre": "Aventure", "base": 40000, "grow": 12000},
         {"appid": 1086940, "name": "Baldur's Gate 3", "genre": "RPG", "base": 0, "grow": 80000},
         {"appid": 1245620, "name": "ELDEN RING", "genre": "RPG", "base": 0, "grow": 95000},
@@ -48,7 +72,9 @@ def _mock_timeline() -> dict:
         entries = []
         for g in games_sample:
             p = max(5000, g["base"] + g["grow"] * idx)
-            entries.append({"appid": g["appid"], "name": g["name"], "genre": g["genre"], "players": p})
+            entries.append(
+                {"appid": g["appid"], "name": g["name"], "genre": g["genre"], "players": p}
+            )
         entries.sort(key=lambda x: x["players"], reverse=True)
         timeline_data[month] = entries[:TOP_N_DEFAULT]
 

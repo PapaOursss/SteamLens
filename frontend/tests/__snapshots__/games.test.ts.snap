@@ -1,0 +1,137 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`la fiche d’un jeu > montre le jeu, ses chiffres et ses voisins 1`] = `
+[
+  [
+    {
+      "areaStyle": {
+        "color": "#FFC53D",
+        "opacity": 0.1,
+      },
+      "data": [
+        [
+          "2024-01-01",
+          150,
+        ],
+        [
+          "2025-02-01",
+          40,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#FFC53D",
+      },
+      "lineStyle": {
+        "color": "#FFC53D",
+        "width": 2,
+      },
+      "sampling": "lttb",
+      "showSymbol": false,
+      "type": "line",
+    },
+  ],
+  [
+    {
+      "areaStyle": {
+        "color": "#FFC53D",
+        "opacity": 0.25,
+      },
+      "data": [
+        {
+          "name": "Radar de l'ADN de Portal",
+          "value": [
+            90,
+            10,
+            0,
+          ],
+        },
+      ],
+      "itemStyle": {
+        "color": "#FFC53D",
+      },
+      "lineStyle": {
+        "color": "#FFC53D",
+        "width": 2,
+      },
+      "symbolSize": 8,
+      "type": "radar",
+    },
+  ],
+  [
+    {
+      "data": [
+        [
+          "2024-01-01T00:00:00Z",
+          9.75,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#C5C7F2",
+      },
+      "lineStyle": {
+        "color": "#C5C7F2",
+        "type": "dashed",
+        "width": 2,
+      },
+      "name": "Prix hors promo",
+      "showSymbol": false,
+      "step": "end",
+      "type": "line",
+    },
+    {
+      "data": [
+        [
+          "2024-01-01T00:00:00Z",
+          9.75,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#FFC53D",
+      },
+      "lineStyle": {
+        "color": "#FFC53D",
+        "type": "solid",
+        "width": 2,
+      },
+      "name": "Prix payé",
+      "showSymbol": false,
+      "step": "end",
+      "type": "line",
+    },
+  ],
+  [
+    {
+      "bottom": 0,
+      "data": [
+        {
+          "name": "FRA",
+          "value": 9.99,
+        },
+      ],
+      "emphasis": {
+        "itemStyle": {
+          "areaColor": "#FFC53D",
+        },
+        "label": {
+          "show": false,
+        },
+      },
+      "itemStyle": {
+        "areaColor": "#12154A",
+        "borderColor": "#1B1F6B",
+        "borderWidth": 0.5,
+      },
+      "left": 0,
+      "map": "world",
+      "nameProperty": "iso3",
+      "right": 0,
+      "roam": false,
+      "select": {
+        "disabled": true,
+      },
+      "top": 0,
+      "type": "map",
+    },
+  ],
+]
+`;

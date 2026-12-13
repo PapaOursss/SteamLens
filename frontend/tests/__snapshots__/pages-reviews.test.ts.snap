@@ -1,0 +1,534 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`les pages sur les avis et les succès > Avis affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 32,
+      "left": 56,
+      "right": 16,
+      "top": 16,
+    },
+    "series": [
+      {
+        "data": [
+          {
+            "itemStyle": {
+              "color": "#FFC53D",
+            },
+            "symbol": "none",
+            "symbolSize": 12,
+            "value": [
+              "2025-01-06",
+              80,
+            ],
+          },
+          {
+            "itemStyle": {
+              "color": "#FFC53D",
+            },
+            "symbol": "circle",
+            "symbolSize": 12,
+            "value": [
+              "2025-01-13",
+              20,
+            ],
+          },
+        ],
+        "itemStyle": {
+          "color": "#C5C7F2",
+        },
+        "lineStyle": {
+          "color": "#C5C7F2",
+          "width": 2,
+        },
+        "showAllSymbol": true,
+        "type": "line",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "hideOverlap": true,
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "show": false,
+      },
+      "type": "time",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": "{value} %",
+      },
+      "axisLine": {
+        "show": false,
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "max": 100,
+      "min": 0,
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 56,
+      "left": 56,
+      "right": 24,
+      "top": 24,
+    },
+    "series": [
+      {
+        "data": [
+          [
+            40,
+            40,
+          ],
+          [
+            100,
+            100,
+          ],
+        ],
+        "lineStyle": {
+          "color": "#C5C7F2",
+          "type": "dashed",
+          "width": 1,
+        },
+        "name": "Accord parfait",
+        "silent": true,
+        "symbol": "none",
+        "tooltip": {
+          "show": false,
+        },
+        "type": "line",
+      },
+      {
+        "data": [
+          [
+            90,
+            98,
+            {
+              "appid": 400,
+              "name": "Portal",
+              "press_score": 90,
+              "rawg_rating": null,
+              "steam_score": 98,
+            },
+          ],
+        ],
+        "itemStyle": {
+          "borderColor": "#12154A",
+          "borderWidth": 1,
+          "color": "#FFC53D",
+          "opacity": 0.75,
+        },
+        "name": "Jeux",
+        "symbolSize": 9,
+        "type": "scatter",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "max": 100,
+      "min": 40,
+      "name": "Note Metacritic (presse)",
+      "nameGap": 32,
+      "nameLocation": "middle",
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": "{value} %",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "max": 100,
+      "min": 40,
+      "name": "Avis positifs sur Steam",
+      "nameGap": 40,
+      "nameLocation": "middle",
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les avis et les succès > Avis affiche ses données > texte 1`] = `"LaboAvis et review bombings Le ratio d'avis positifs par langue et semaine par semaine, et ses chutes brutales. Seuls des comptes sont gardés : ni auteur ni SteamID. PortalSource : boutique Steam. En jaune, les semaines de review bombing.Un autre jeuAucun jeu à ce nom.Par semainePar langueFrançais90 %Anglais80 %Review bombings repérésSemaines où le ratio positif chute d'au moins 20 points sous les 4 précédentes.JeuSemaine duAvantPendantPortal13 janvier 202580 %20 %Presse et joueursComparaison entre la note Metacritic (presse) et la part d'avis positifs sur Steam. La ligne pointillée marque l'accord parfait."`;
+
+exports[`les pages sur les avis et les succès > Avis dit que l’API ne répond pas 1`] = `"LaboAvis et review bombings Le ratio d'avis positifs par langue et semaine par semaine, et ses chutes brutales. Seuls des comptes sont gardés : ni auteur ni SteamID. Un jeuSource : boutique Steam. En jaune, les semaines de review bombing.Un autre jeuAucun jeu à ce nom.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerReview bombings repérésSemaines où le ratio positif chute d'au moins 20 points sous les 4 précédentes.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerPresse et joueursComparaison entre la note Metacritic (presse) et la part d'avis positifs sur Steam. La ligne pointillée marque l'accord parfait.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les avis et les succès > Chercheur de pépites affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 48,
+      "left": 56,
+      "right": 24,
+      "top": 48,
+    },
+    "legend": {
+      "data": [
+        "Pépites",
+        "Autres jeux",
+      ],
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "top": 0,
+    },
+    "series": [
+      {
+        "data": [
+          {
+            "game": {
+              "appid": 2,
+              "genre": "RPG",
+              "header_image": "",
+              "is_gem": false,
+              "name": "Géant",
+              "owners": 9000000,
+              "positive_percent": 70,
+              "price_eur": 0,
+              "year": null,
+            },
+            "symbolSize": 18,
+            "value": [
+              0,
+              70,
+            ],
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "borderColor": "#FFC53D",
+            "borderWidth": 2,
+            "opacity": 1,
+          },
+        },
+        "itemStyle": {
+          "borderColor": "#F4F3FF",
+          "borderWidth": 1,
+          "color": "#6A70D6",
+          "opacity": 0.45,
+        },
+        "markArea": {
+          "data": [
+            [
+              {
+                "coord": [
+                  0,
+                  90,
+                ],
+              },
+              {
+                "coord": [
+                  10,
+                  100,
+                ],
+              },
+            ],
+          ],
+          "itemStyle": {
+            "color": "#FFC53D",
+            "opacity": 0.12,
+          },
+          "label": {
+            "show": false,
+          },
+          "silent": true,
+        },
+        "name": "Autres jeux",
+        "type": "scatter",
+      },
+      {
+        "data": [
+          {
+            "game": {
+              "appid": 1,
+              "genre": "Action",
+              "header_image": "",
+              "is_gem": true,
+              "name": "Pépite",
+              "owners": 20000,
+              "positive_percent": 96,
+              "price_eur": 5,
+              "year": 2020,
+            },
+            "symbolSize": 9,
+            "value": [
+              5,
+              96,
+            ],
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "borderColor": "#F4F3FF",
+            "borderWidth": 2.5,
+            "opacity": 1,
+          },
+        },
+        "itemStyle": {
+          "borderColor": "#F4F3FF",
+          "borderWidth": 1.5,
+          "color": "#FFC53D",
+          "opacity": 0.9,
+        },
+        "name": "Pépites",
+        "type": "scatter",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "name": "Prix",
+      "nameGap": 30,
+      "nameLocation": "middle",
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": "{value} %",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "max": 100,
+      "min": 0,
+      "name": "Avis positifs",
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les avis et les succès > Chercheur de pépites affiche ses données > texte 1`] = `"LaboChercheur de pépites Des jeux très bien notés, peu chers et encore méconnus. Cliquez sur un point pour le voir en détail. Données d'exemple. Les prix et les avis n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures. Genre Tous les genresActionRPG Année de sortie Toutes les années20202024 Seulement les pépites Prix et avis positifsPépite : 10,00 € au plus, 90 % d'avis positifs au moins, 500 k possesseurs au plus. Prix français, sinon américain converti en euros. Taille du point : possesseurs estimés."`;
+
+exports[`les pages sur les avis et les succès > Chercheur de pépites dit que l’API ne répond pas 1`] = `"LaboChercheur de pépites Des jeux très bien notés, peu chers et encore méconnus. Cliquez sur un point pour le voir en détail. Genre Tous les genres Année de sortie Toutes les années Seulement les pépites Prix et avis positifsPrix français, sinon américain converti en euros. Taille du point : possesseurs estimés.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les avis et les succès > Jeux jamais finis affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 32,
+      "left": 56,
+      "right": 16,
+      "top": 16,
+    },
+    "series": [
+      {
+        "areaStyle": {
+          "color": "#C5C7F2",
+          "opacity": 0.1,
+        },
+        "data": [
+          {
+            "itemStyle": {
+              "color": "#C5C7F2",
+            },
+            "symbolSize": 4,
+            "value": 90,
+          },
+          {
+            "itemStyle": {
+              "color": "#FFC53D",
+            },
+            "symbolSize": 12,
+            "value": 42.5,
+          },
+        ],
+        "lineStyle": {
+          "color": "#C5C7F2",
+          "width": 2,
+        },
+        "symbol": "circle",
+        "type": "line",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        1,
+        2,
+      ],
+      "splitLine": {
+        "show": false,
+      },
+      "type": "category",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": "{value} %",
+      },
+      "axisLine": {
+        "show": false,
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "max": 100,
+      "min": 0,
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les avis et les succès > Jeux jamais finis affiche ses données > texte 1`] = `"LaboLes jeux que personne ne finit La part des joueurs qui débloquent chaque succès montre où ils lâchent ; le succès de fin d'histoire donne le taux de fin. Courbe d'abandon : PortalSuccès du plus courant au plus rare. En jaune, la fin de l'histoire.Un autre jeuAucun jeu à ce nom.Taux de fin42,5 %Plus gros décrochage30 pointsEntre « Début » et « Milieu »Les plus faibles taux de finPart des joueurs qui ont le succès de fin d'histoire. Source : Steam Web API.JeuTaux de finSuccès médianSuccèsPortal4,5 %20 %15"`;
+
+exports[`les pages sur les avis et les succès > Jeux jamais finis dit que l’API ne répond pas 1`] = `"LaboLes jeux que personne ne finit La part des joueurs qui débloquent chaque succès montre où ils lâchent ; le succès de fin d'histoire donne le taux de fin. Courbe d'abandonSuccès du plus courant au plus rare. En jaune, la fin de l'histoire.Un autre jeuAucun jeu à ce nom.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerLes plus faibles taux de finPart des joueurs qui ont le succès de fin d'histoire. Source : Steam Web API.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les avis et les succès > Mots des avis affiche ses données > graphiques 1`] = `[]`;
+
+exports[`les pages sur les avis et les succès > Mots des avis affiche ses données > texte 1`] = `"LaboLes mots des avis Ce que les joueurs écrivent quand ils recommandent un jeu, et quand ils le déconseillent. Plus un mot est grand, plus il revient dans les avis. Tous les jeux suivisExtraits d'avis de la boutique Steam et du jeu de données Kaggle (texte seul, sans auteur). Mots vides retirés ; un mot compte une fois par avis.AnglaisFrançaisUn jeuAucun jeu à ce nom.👍 Recommandé · 120 avisfun (10 avis)great (40 avis)👎 Déconseillé · 3 avisAucun avis de ce côté."`;
+
+exports[`les pages sur les avis et les succès > Mots des avis dit que l’API ne répond pas 1`] = `"LaboLes mots des avis Ce que les joueurs écrivent quand ils recommandent un jeu, et quand ils le déconseillent. Plus un mot est grand, plus il revient dans les avis. Tous les jeux suivisExtraits d'avis de la boutique Steam et du jeu de données Kaggle (texte seul, sans auteur). Mots vides retirés ; un mot compte une fois par avis.AnglaisFrançaisUn jeuAucun jeu à ce nom.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;

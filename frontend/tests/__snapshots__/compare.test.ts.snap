@@ -1,0 +1,300 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`comparer des jeux > superpose les jeux de l’adresse, quatre au plus 1`] = `
+[
+  [
+    {
+      "data": [
+        {
+          "areaStyle": {
+            "color": "#3987E5",
+            "opacity": 0.1,
+          },
+          "itemStyle": {
+            "color": "#3987E5",
+          },
+          "lineStyle": {
+            "color": "#3987E5",
+            "type": "solid",
+            "width": 2,
+          },
+          "name": "Jeu 1",
+          "value": [
+            90,
+            0,
+            10,
+            0,
+            0,
+            0,
+          ],
+        },
+        {
+          "areaStyle": {
+            "color": "#D95926",
+            "opacity": 0.1,
+          },
+          "itemStyle": {
+            "color": "#D95926",
+          },
+          "lineStyle": {
+            "color": "#D95926",
+            "type": "dashed",
+            "width": 2,
+          },
+          "name": "Jeu 2",
+          "value": [
+            90,
+            0,
+            10,
+            0,
+            0,
+            0,
+          ],
+        },
+        {
+          "areaStyle": {
+            "color": "#199E70",
+            "opacity": 0.1,
+          },
+          "itemStyle": {
+            "color": "#199E70",
+          },
+          "lineStyle": {
+            "color": "#199E70",
+            "type": "dotted",
+            "width": 2,
+          },
+          "name": "Jeu 3",
+          "value": [
+            90,
+            0,
+            10,
+            0,
+            0,
+            0,
+          ],
+        },
+        {
+          "areaStyle": {
+            "color": "#C98500",
+            "opacity": 0.1,
+          },
+          "itemStyle": {
+            "color": "#C98500",
+          },
+          "lineStyle": {
+            "color": "#C98500",
+            "type": [
+              10,
+              4,
+              2,
+              4,
+            ],
+            "width": 2,
+          },
+          "name": "Jeu 4",
+          "value": [
+            90,
+            0,
+            10,
+            0,
+            0,
+            0,
+          ],
+        },
+      ],
+      "type": "radar",
+    },
+  ],
+  [
+    {
+      "data": [
+        [
+          "2024-01-01",
+          150,
+        ],
+        [
+          "2025-02-01",
+          40,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#3987E5",
+      },
+      "lineStyle": {
+        "color": "#3987E5",
+        "type": "solid",
+        "width": 2,
+      },
+      "name": "Jeu 1",
+      "showSymbol": false,
+      "step": false,
+      "type": "line",
+    },
+    {
+      "data": [
+        [
+          "2024-01-01",
+          150,
+        ],
+        [
+          "2025-02-01",
+          40,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#D95926",
+      },
+      "lineStyle": {
+        "color": "#D95926",
+        "type": "dashed",
+        "width": 2,
+      },
+      "name": "Jeu 2",
+      "showSymbol": false,
+      "step": false,
+      "type": "line",
+    },
+    {
+      "data": [
+        [
+          "2024-01-01",
+          150,
+        ],
+        [
+          "2025-02-01",
+          40,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#199E70",
+      },
+      "lineStyle": {
+        "color": "#199E70",
+        "type": "dotted",
+        "width": 2,
+      },
+      "name": "Jeu 3",
+      "showSymbol": false,
+      "step": false,
+      "type": "line",
+    },
+    {
+      "data": [
+        [
+          "2024-01-01",
+          150,
+        ],
+        [
+          "2025-02-01",
+          40,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#C98500",
+      },
+      "lineStyle": {
+        "color": "#C98500",
+        "type": [
+          10,
+          4,
+          2,
+          4,
+        ],
+        "width": 2,
+      },
+      "name": "Jeu 4",
+      "showSymbol": false,
+      "step": false,
+      "type": "line",
+    },
+  ],
+  [
+    {
+      "data": [
+        [
+          "2024-01-01T00:00:00Z",
+          9.75,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#3987E5",
+      },
+      "lineStyle": {
+        "color": "#3987E5",
+        "type": "solid",
+        "width": 2,
+      },
+      "name": "Jeu 1",
+      "showSymbol": true,
+      "step": "end",
+      "type": "line",
+    },
+    {
+      "data": [
+        [
+          "2024-01-01T00:00:00Z",
+          9.75,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#D95926",
+      },
+      "lineStyle": {
+        "color": "#D95926",
+        "type": "dashed",
+        "width": 2,
+      },
+      "name": "Jeu 2",
+      "showSymbol": true,
+      "step": "end",
+      "type": "line",
+    },
+    {
+      "data": [
+        [
+          "2024-01-01T00:00:00Z",
+          9.75,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#199E70",
+      },
+      "lineStyle": {
+        "color": "#199E70",
+        "type": "dotted",
+        "width": 2,
+      },
+      "name": "Jeu 3",
+      "showSymbol": true,
+      "step": "end",
+      "type": "line",
+    },
+    {
+      "data": [
+        [
+          "2024-01-01T00:00:00Z",
+          9.75,
+        ],
+      ],
+      "itemStyle": {
+        "color": "#C98500",
+      },
+      "lineStyle": {
+        "color": "#C98500",
+        "type": [
+          10,
+          4,
+          2,
+          4,
+        ],
+        "width": 2,
+      },
+      "name": "Jeu 4",
+      "showSymbol": true,
+      "step": "end",
+      "type": "line",
+    },
+  ],
+]
+`;

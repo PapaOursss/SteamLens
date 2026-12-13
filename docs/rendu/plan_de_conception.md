@@ -2,6 +2,7 @@
 title: "SteamLens : plan de conception"
 subtitle: "APP IDU S7 : Analyse et visualisation de données, Polytech, 2026-2027"
 lang: fr-FR
+toc-title: "Table des matières"
 ---
 
 # Le besoin
@@ -43,7 +44,7 @@ L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (
 ## Accueil, jeux et fiche d'un jeu
 
 | Fonctionnalité | Page (route) | État |
-|---|---|---|
+|----------------------------------------------|---------------------------|---------------------------|
 | Accueil : mosaïque des jeux dont la surface suit le nombre de joueurs, chiffres clés, courbe du n°1, jeux offerts, pépite du jour, carte du prix moyen | Ce qui se joue (`/`) | OK |
 | Liste paginée des jeux, recherche par nom, filtre par genre | Jeux (`/games`) | OK (144 256 jeux) |
 | Fiche d'un jeu : faits, joueurs connectés, ADN (radar), jeux similaires, prix en France et dans le monde, historique de prix | `/games/<appid>` | OK ; historique de prix **vide** pour tous les jeux |
@@ -53,7 +54,7 @@ L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (
 ## Prix
 
 | Fonctionnalité | Page (route) | État |
-|---|---|---|
+|----------------------------------------------|---------------------------|---------------------------|
 | Prix d'un jeu par pays (carte), comparatif des boutiques (CheapShark), joueurs | Prix (`/pricing?appid=<appid>`) | OK (comparatif : réseau requis) |
 | Meilleures affaires du moment | Prix (`/deals`) | OK (réseau requis) |
 | Prix moyen par pays | Monde (`/world`) | OK |
@@ -66,7 +67,7 @@ L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (
 ## Monde
 
 | Fonctionnalité | Page (route) | État |
-|---|---|---|
+|----------------------------------------------|---------------------------|---------------------------|
 | Genre le plus surreprésenté de chaque pays | Labo (`/genre-map`) | OK (approximation expliquée sur la page) |
 | Jeux par pays du studio | Labo (`/studios`) | **Exemple** : l'import Wikidata n'a pas tourné |
 | Pays déclarés des profils d'auteurs d'avis | Labo (`/profile-map`) | **Cassée** : tables vides |
@@ -75,7 +76,7 @@ L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (
 ## Genres et catalogue
 
 | Fonctionnalité | Page (route) | État |
-|---|---|---|
+|----------------------------------------------|---------------------------|---------------------------|
 | Treemap genres et tags, évolution des genres par année de sortie | Genres (`/genres`) | OK ; le bloc « genres IGDB » (sunburst) est **vide** |
 | Réseau des tags (150 tags) | Labo (`/tag-network`) | OK |
 | Carte des jeux : 3 000 jeux placés par proximité de tags | Labo (`/game-map`) | OK |
@@ -85,14 +86,14 @@ L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (
 ## Avis
 
 | Fonctionnalité | Page (route) | État |
-|---|---|---|
+|----------------------------------------------|---------------------------|---------------------------|
 | Ratio d'avis positifs par langue et par semaine, review bombings | Labo (`/reviews`) | OK |
 | Mots les plus fréquents des avis positifs et négatifs | Labo (`/review-words`) | OK ; 20 avis par jeu seulement, vide pour le jeu 730 |
 
 ## Joueurs et tendances
 
 | Fonctionnalité | Page (route) | État |
-|---|---|---|
+|----------------------------------------------|---------------------------|---------------------------|
 | Course des jeux les plus joués, mois par mois depuis 2012 | Labo (`/player-race`) | OK |
 | Durée de vie : temps de jeu médian par genre, prix de l'heure | Labo (`/playtime`) | OK |
 | Jeux jamais finis (succès) | Labo (`/achievements`) | **Dégradée** : classement vide, la courbe d'un jeu s'affiche |
@@ -103,18 +104,18 @@ L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (
 
 La page **Sources et méthode** (`/sources`, lien du pied de page) liste les sources, leur licence, leurs limites et la date du dernier import. C'est la réponse directe à l'engagement du brief : « chaque chiffre dit sa source et sa date, une donnée absente est dite absente ».
 
-En résumé, sur les 31 pages reliées : la plupart affichent des données réelles ; `/studios`, `/hype`, `/twitch` et `/wrapped` affichent des **données d'exemple** annoncées comme telles ; `/price-history`, `/profile-map` et `/trends` sont **vides** dans la base locale ; `/achievements` et `/genres` sont partiellement vides. Ces pages sont conservées parce que leur code est fonctionnel : elles se rempliront quand les imports concernés auront tourné.
+Les pages en « données d'exemple » ou vides sont conservées parce que leur code est fonctionnel : elles se rempliront quand les imports concernés auront tourné.
 
 # L'architecture fonctionnelle
 
-![Flux des données, des sources aux graphiques](schemas/architecture.png){width=95%}
+![Flux des données, des sources aux graphiques](schemas/architecture.png){width=72%}
 
 ## Les sources de données
 
 Le code contient un client ou un import pour **17 sources** (dossier `backend/ingestion/sources/`, commandes de `backend/ingestion/management/commands/`, clients du dossier `backend/pricing/`).
 
 | Famille | Sources | Ce qu'on en tire |
-|---|---|---|
+|--------------|--------------------------------------|------------------------------------------------|
 | Steam | Steam Web API, Steam Store API, avis du Store, enquête matériel et logiciels, SteamSpy, SteamCharts | joueurs en direct et succès ; fiches et prix par pays ; avis par langue ; matériel des joueurs ; propriétaires estimés, tags, top 100 ; historique des joueurs depuis 2012 |
 | Kaggle (5 jeux de données) | Steam Games Complete, fronkongames, avis (andrewmvd), ventes (vgsales), top Twitch (rankirsh) | catalogue initial, jeux récents, avis, ventes régionales, jeux regardés |
 | Autres | IGDB, RAWG, Twitch Helix, IsThereAnyDeal, Wikidata, Banque mondiale, Google Trends, Frankfurter (taux BCE) | genres et thèmes, notes, streams, historique de prix, pays des studios, PIB par habitant, intérêt de recherche, conversion en euros |
@@ -153,14 +154,13 @@ Nuxt 4 (Vue 3, TypeScript), Tailwind et ECharts via `vue-echarts`. Une page par 
 
 # Le modèle de données
 
-![Modèle de données simplifié](schemas/modele-donnees.png){width=100%}
 
-Le schéma montre les tables principales ; il est vérifié contre les modèles de `backend/*/models/`. L'appid Steam (clé primaire de `Game`) relie toutes les sources : IGDB, RAWG et IsThereAnyDeal ont leur propre identifiant, rangé dans `Game` (`igdb_id` et `rawg_id` uniques, `itad_id`).
+Le schéma (en fin de chapitre, sur une page en paysage) montre les tables principales ; il est vérifié contre les modèles de `backend/*/models/`. L'appid Steam (clé primaire de `Game`) relie toutes les sources : IGDB, RAWG et IsThereAnyDeal ont leur propre identifiant, rangé dans `Game` (`igdb_id` et `rawg_id` uniques, `itad_id`).
 
 ## Contenu des cinq applications
 
 | App | Rôle | Modèles principaux |
-|---|---|---|
+|--------------|--------------------|------------------------------------------------------------------|
 | `catalog` | le jeu et ce qui le décrit | `Game`, `Genre`, `Tag`, `GameTag` (votes), `Company`, `Theme`, `GameMode`, `Platform`, `PlayerPerspective`, `ReviewSummary`, `ReviewWeek`, `ReviewExcerpt`, `AchievementStat`, `GamePlaytime`, `IgdbPopularity`, `ProtonReport`, `SimilarGame`, `GameMapPoint` |
 | `pricing` | les prix | `PricePoint` (prix d'un jeu dans un pays à une date, avec conversion en euros), `PriceChange` (changements de prix d'après IsThereAnyDeal) |
 | `players` | les joueurs et l'audience | `PlayerCountSnapshot`, `RankingEntry`, `HardwareShare`, `TwitchCategory`, `TwitchTopSnapshot`, `TwitchStreamSnapshot`, `TwitchLanguageDay`, `TwitchMonth` |
@@ -178,7 +178,7 @@ Le schéma montre les tables principales ; il est vérifié contre les modèles 
 ## Volumes de la base locale (base locale du 13/12/2026)
 
 | Donnée | Nombre |
-|---|---|
+|---------------------------------------------|-------------------------------------------------------|
 | Jeux (`catalog_game`) | 144 256 |
 | Tags / genres | 472 / 36 |
 | Liens jeu-tag | 1 261 069 |
@@ -194,6 +194,16 @@ Le schéma montre les tables principales ; il est vérifié contre les modèles 
 ## Écarts entre `docs/donnees.md` et les modèles réels
 
 Le document est globalement fidèle ; il est en retard sur trois points : (1) les modèles `GamePlaytime` (temps de jeu médian, 22 978 lignes locales) et `ProtonReport` (compatibilité Linux, 994 lignes) n'y figurent ni dans le schéma ni dans le tableau des applications ; (2) le schéma de `Game` omet les champs `header_image` et `rawg_rating` ; (3) il ne dit pas que `NamedEntity` est la base commune des petites listes (genre, tag, thème, mode, plateforme, point de vue). Nous avons corrigé ces points dans ce plan ; la mise à jour de `docs/donnees.md` reste à faire.
+
+```{=openxml}
+<w:p><w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="964" w:right="1020" w:bottom="964" w:left="1020" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:pPr></w:p>
+```
+
+![Modèle de données simplifié](schemas/modele-donnees.png){width=24.5cm}
+
+```{=openxml}
+<w:p><w:pPr><w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="964" w:right="1020" w:bottom="964" w:left="1020" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:pPr></w:p>
+```
 
 # Choix des visuels
 
@@ -227,75 +237,73 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 ### Mosaïque proportionnelle (accueil)
 
-![Accueil : la mosaïque des jeux](captures/01-accueil.png){width=90%}
+![Accueil : la mosaïque des jeux](captures/01-accueil.png){width=9cm}
 
 *Question* : quels jeux se jouent le plus en ce moment, et dans quelle proportion ? *Pourquoi* : la surface de chaque jaquette est proportionnelle au nombre de joueurs connectés (algorithme de « squarified treemap », `utils/squarify.ts`, mosaïque en HTML et non ECharts). Le brief en fait l'unique audace de l'interface : le jury voit en dix secondes les écarts d'échelle, et l'image du jeu remplace l'étiquette textuelle (reconnaissable d'un coup d'œil). Notre lecture : une aire se compare moins précisément qu'une longueur ; la mosaïque sert donc à donner l'ordre de grandeur, et le nombre exact est écrit sur chaque tuile.
 
 ### Treemap des genres et tags
 
-![Genres et tags](captures/13-genres.png){width=90%}
+![Genres et tags](captures/13-genres.png){width=9cm}
 
 *Question* : quelle part du catalogue occupe chaque genre, et quels tags le composent ? *Pourquoi* : une hiérarchie (genre puis tags) dont on compare les poids se lit bien en treemap ; un clic zoome sur un genre (`nodeClick: 'zoomToNode'`). Le sélecteur de mesure choisit ce que suit la surface. Le bloc voisin, un streamgraph (`themeRiver`), montre l'évolution des genres par année de sortie : une forme continue convient à un « depuis quand ».
 
 ### Barres animées (« bar chart race ») et classement
 
-![Course des jeux les plus joués](captures/10-course-joueurs.png){width=90%}
+![Course des jeux les plus joués](captures/10-course-joueurs.png){width=9cm}
 
 *Question* : quels jeux dominent, et comment l'ordre change-t-il mois par mois depuis 2012 ? *Pourquoi* : les barres horizontales ordonnées sont la forme la plus lisible pour un classement ; l'animation ajoute la dimension du temps, avec un bouton « Lecture animée ». Une seconde vue, « Rangs », en courbes croisées (`BumpChart`), montre les changements de place. Notre lecture : l'animation est utile en soutenance, mais n'est jamais la seule voie d'accès à l'information.
 
 ### Carte choroplèthe
 
-![Prix moyen d'un jeu par pays](captures/06-carte-prix-monde.png){width=90%}
-
-![Genres par pays](captures/07-carte-genres.png){width=90%}
-
-![Jeux par pays du studio](captures/08-carte-studios.png){width=90%}
+| Prix moyen par pays | Genres par pays | Studios (exemple) |
+|--------------------|--------------------|--------------------|
+| ![](captures/06-carte-prix-monde.png){width=5.2cm} | ![](captures/07-carte-genres.png){width=5.2cm} | ![](captures/08-carte-studios.png){width=5.2cm} |
 
 *Questions* : où un jeu coûte-t-il le plus cher (`/world`, `/pricing`, fiche) ? quel genre domine dans chaque pays (`/genre-map`) ? d'où viennent les studios (`/studios`) ? combien d'heures de travail coûte un jeu (`/purchasing-power`) ? *Pourquoi* : la question est géographique, la carte est la forme naturelle. Une seule couleur à cinq pas (palette séquentielle) pour une grandeur, une légende en dégradé avec une case « pas de donnée » (`ScaleLegend`), et des pays sans valeur distincts des pays à faible valeur. Les contours viennent d'un fichier local (`world-110m.json`) : pas de dépendance externe. Pour les genres par pays (catégorie, pas grandeur), seules les trois premières teintes catégorielles servent, parce qu'elles restent distinguables deux à deux. Notre lecture : une carte sur-représente les grands pays par leur surface ; l'infobulle et la liste en regard donnent la valeur exacte.
 
 ### Nuage de points
 
-![Carte des jeux](captures/09-carte-jeux.png){width=90%}
-
-![Chercheur de pépites](captures/11-pepites.png){width=90%}
+| Carte des jeux (t-SNE) | Chercheur de pépites |
+|--------------------|--------------------|
+| ![](captures/09-carte-jeux.png){width=7.8cm} | ![](captures/11-pepites.png){width=7.8cm} |
 
 *Questions* : quels jeux sont bien notés, peu chers et méconnus (`/gem-finder`, prix en abscisse, part d'avis positifs en ordonnée, pépites en jaune) ? quels jeux se ressemblent (`/game-map`, 3 000 jeux placés par une projection t-SNE de leurs tags, couleur par tag principal) ? *Pourquoi* : le nuage est la forme qui fait apparaître des corrélations, des groupes et des cas à part ; l'accent jaune, rare, désigne les pépites sans légende lourde. Limite assumée : les axes de la carte des jeux n'ont pas d'unité, seule la proximité compte.
 
 ### Graphe de force
 
-![Réseau des tags](captures/12-reseau-tags.png){width=90%}
+![Réseau des tags](captures/12-reseau-tags.png){width=9cm}
 
 *Question* : quels tags vont ensemble, et quelles familles forment-ils ? *Pourquoi* : des relations (tag et tag) et non des quantités ; le graphe montre les groupes et les ponts entre familles. Le déplacement et le zoom sont activés. Notre lecture : un graphe de force devient illisible au-delà de quelques centaines de nœuds, d'où la limite à 150 tags.
 
 ### Radar (ADN du jeu) et comparaison
 
-![Fiche d'un jeu](captures/02-fiche-jeu.png){width=90%}
-
-![Comparateur de jeux](captures/05-comparateur-jeux.png){width=90%}
+| Fiche d'un jeu (ADN) | Comparateur de jeux |
+|--------------------|--------------------|
+| ![](captures/02-fiche-jeu.png){width=7.8cm} | ![](captures/05-comparateur-jeux.png){width=7.8cm} |
 
 *Question* : comment un jeu se situe-t-il sur six dimensions à la fois (note, popularité, prix, durée de vie, buzz Twitch, rareté des succès) ? *Pourquoi* : le radar donne une silhouette reconnaissable, et la superposition de 2 à 4 jeux dans le comparateur fait voir les différences d'un coup. Chaque axe est un rang de 0 à 100 parmi les jeux suivis, ce qui rend les axes comparables entre eux. Notre lecture : un radar se lit mal pour des valeurs précises ; c'est pourquoi un tableau (axe, rang, mesure brute) l'accompagne, et un axe sans donnée affiche « Pas de donnée ».
 
 ### Jeux similaires
 
-![Jeux similaires](captures/03-jeux-similaires.png){width=90%}
+![Jeux similaires](captures/03-jeux-similaires.png){width=9cm}
 
 *Question* : si j'aime ce jeu, à quoi d'autre puis-je jouer ? *Pourquoi* : une rangée de jaquettes cliquables (10 voisins calculés par ressemblance de tags) plutôt qu'un graphique : la tâche est de choisir un jeu, pas de lire un chiffre.
 
 ### Sankey
 
-![Du genre au prix, jusqu'à l'accueil](captures/16-prix-vers-accueil.png){width=90%}
+![Du genre au prix, jusqu'à l'accueil](captures/16-prix-vers-accueil.png){width=9cm}
 
 *Question* : les jeux chers sont-ils mieux accueillis, et dans quels genres ? *Pourquoi* : un parcours en trois étapes (genre, tranche de prix, accueil des avis) est un flux ; la largeur des liens montre les volumes qui passent d'une catégorie à l'autre.
 
 ### Courbes et comparaison de prix
 
-![Comparateur de prix](captures/04-comparateur-prix.png){width=90%}
+![Comparateur de prix](captures/04-comparateur-prix.png){width=9cm}
 
 *Questions* : combien de joueurs connectés, au fil du temps (fiche, accueil, comparateur) ? comment évolue un prix (`PriceStepChart`) ? comment varie le ratio d'avis positifs par semaine (review bombings) ? quelle courbe d'abandon des succès ? *Pourquoi* : l'évolution dans le temps d'une grandeur se lit en courbe ; le prix, qui change par paliers, est tracé en escalier. Pour le comparatif des boutiques (CheapShark), des barres horizontales classent les offres, forme la plus simple pour comparer des prix d'un même jeu.
 
 ### Nuage de mots
 
-![Les mots des avis](captures/14-mots-avis.png){width=90%}
+![Les mots des avis](captures/14-mots-avis.png){width=9cm}
 
 *Question* : de quoi parlent les avis positifs et négatifs d'un jeu ? *Pourquoi* : le texte brut est illisible en masse. La taille d'un mot suit la racine carrée de sa fréquence, de sorte que l'aire du mot suit le nombre d'avis ; les mots sont rangés par ordre alphabétique pour mêler grands et petits. C'est une liste HTML, donc lisible par un lecteur d'écran, avec l'effectif en infobulle. Limite : un nuage de mots dit de quoi on parle, pas ce qu'on en pense ; les deux côtés sont donc présentés séparément.
 
@@ -305,21 +313,21 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 ### Pouvoir d'achat
 
-![Pouvoir d'achat](captures/17-pouvoir-achat.png){width=90%}
+![Pouvoir d'achat](captures/17-pouvoir-achat.png){width=9cm}
 
 *Question* : un prix identique pèse-t-il autant partout ? *Pourquoi* : la carte compare le prix en heures de travail (prix × 2 080 heures par an ÷ PIB par habitant en parité de pouvoir d'achat, `pricing/purchasing_power.py`), ce qui corrige l'effet du niveau de vie ; elle repose sur les indicateurs de la Banque mondiale.
 
 ### Thème clair et téléphone
 
-![Accueil en thème clair](captures/20-accueil-clair.png){width=60%}
-
-![Accueil sur téléphone](captures/21-accueil-telephone.png){width=35%}
+| Accueil, thème clair | Accueil, téléphone |
+|------------------------------|------------------------------|
+| ![](captures/20-accueil-clair.png){width=7.8cm} | ![](captures/21-accueil-telephone.png){width=3.6cm} |
 
 Ces deux captures illustrent les choix d'ergonomie ci-dessus : mêmes rôles de couleur dans les deux thèmes, mosaïque recomposée en vertical sur téléphone.
 
 ### Page des sources
 
-![Sources et méthode](captures/18-sources.png){width=90%}
+![Sources et méthode](captures/18-sources.png){width=9cm}
 
 *Question* : d'où viennent les chiffres, et à quel moment ? *Pourquoi* : une page dédiée, liée du pied de page, avec licence, limite et date du dernier import de chaque source, pour que l'utilisateur juge de la fiabilité.
 

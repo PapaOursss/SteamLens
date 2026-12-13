@@ -1,0 +1,818 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`les pages sur le catalogue et le monde > Carte des jeux affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 8,
+      "left": 8,
+      "right": 8,
+      "top": 40,
+    },
+    "legend": {
+      "pageIconColor": "#C5C7F2",
+      "pageTextStyle": {
+        "color": "#C5C7F2",
+      },
+      "textStyle": {
+        "color": "#C5C7F2",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "top": 0,
+      "type": "scroll",
+    },
+    "series": [
+      {
+        "data": [
+          {
+            "point": {
+              "appid": 400,
+              "family": "Action",
+              "name": "Portal",
+              "owners": 1000000,
+              "x": 1,
+              "y": 2,
+            },
+            "symbolSize": 12,
+            "value": [
+              1,
+              2,
+            ],
+          },
+        ],
+        "emphasis": {
+          "focus": "series",
+        },
+        "itemStyle": {
+          "borderColor": "#12154A",
+          "borderWidth": 1,
+          "color": "#3987E5",
+          "opacity": 0.75,
+        },
+        "name": "Action",
+        "type": "scatter",
+      },
+      {
+        "data": [
+          {
+            "point": {
+              "appid": 2,
+              "family": "RPG",
+              "name": "Autre",
+              "owners": null,
+              "x": -1,
+              "y": 0,
+            },
+            "symbolSize": 6,
+            "value": [
+              -1,
+              0,
+            ],
+          },
+        ],
+        "emphasis": {
+          "focus": "series",
+        },
+        "itemStyle": {
+          "borderColor": "#12154A",
+          "borderWidth": 1,
+          "color": "#D95926",
+          "opacity": 0.75,
+        },
+        "name": "RPG",
+        "type": "scatter",
+      },
+      {
+        "data": [
+          {
+            "name": "Portal",
+            "point": {
+              "appid": 400,
+              "family": "Action",
+              "name": "Portal",
+              "owners": 1000000,
+              "x": 1,
+              "y": 2,
+            },
+            "symbolSize": 20,
+            "value": [
+              1,
+              2,
+            ],
+          },
+        ],
+        "itemStyle": {
+          "borderColor": "#12154A",
+          "borderWidth": 2,
+          "color": "#F4F3FF",
+        },
+        "label": {
+          "color": "#F4F3FF",
+          "fontWeight": "bold",
+          "formatter": "{b}",
+          "position": "top",
+          "show": true,
+        },
+        "name": "Ce jeu",
+        "type": "scatter",
+        "z": 10,
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "xAxis": {
+      "scale": true,
+      "show": false,
+      "type": "value",
+    },
+    "yAxis": {
+      "scale": true,
+      "show": false,
+      "type": "value",
+    },
+  },
+]
+`;
+
+exports[`les pages sur le catalogue et le monde > Carte des jeux affiche ses données > texte 1`] = `"LaboLa carte des jeux Chaque point est un jeu, placé selon ses tags : deux jeux proches sur la carte se ressemblent. La couleur donne le tag principal, la taille le nombre de propriétaires. Le catalogue en un nuageLes jeux les plus possédés, projetés en 2D par t-SNE à partir de leurs tags pondérés (SteamSpy). Les axes n'ont pas d'unité : seules les distances comptent. Cliquer un point ouvre sa fiche.Situer un jeuAucun jeu à ce nom."`;
+
+exports[`les pages sur le catalogue et le monde > Carte des jeux dit que l’API ne répond pas 1`] = `"LaboLa carte des jeux Chaque point est un jeu, placé selon ses tags : deux jeux proches sur la carte se ressemblent. La couleur donne le tag principal, la taille le nombre de propriétaires. Le catalogue en un nuageLes jeux les plus possédés, projetés en 2D par t-SNE à partir de leurs tags pondérés (SteamSpy). Les axes n'ont pas d'unité : seules les distances comptent. Cliquer un point ouvre sa fiche.Situer un jeuAucun jeu à ce nom.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur le catalogue et le monde > Genres affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 36,
+        "breadcrumb": {
+          "bottom": 0,
+          "emphasis": {
+            "itemStyle": {
+              "color": "#6A70D6",
+            },
+          },
+          "itemStyle": {
+            "borderColor": "#1B1F6B",
+            "color": "#2A2F8F",
+            "textStyle": {
+              "color": "#F4F3FF",
+            },
+          },
+          "left": 0,
+        },
+        "data": [
+          {
+            "children": [
+              {
+                "games": 40,
+                "itemStyle": {
+                  "color": "#12154A",
+                },
+                "label": {
+                  "color": "#C5C7F2",
+                },
+                "name": "FPS",
+                "owners": 2000,
+                "score": 0,
+                "value": 40,
+              },
+            ],
+            "games": 100,
+            "itemStyle": {
+              "color": "#2A2F8F",
+            },
+            "name": "Action",
+            "owners": 5000,
+            "score": 75,
+          },
+        ],
+        "itemStyle": {
+          "borderColor": "#1B1F6B",
+          "borderWidth": 1,
+          "gapWidth": 2,
+        },
+        "label": {
+          "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+          "fontSize": 13,
+        },
+        "left": 0,
+        "levels": [
+          {
+            "itemStyle": {
+              "borderColor": "#1B1F6B",
+              "borderWidth": 2,
+              "gapWidth": 2,
+            },
+          },
+          {
+            "colorSaturation": null,
+            "itemStyle": {
+              "borderColorSaturation": null,
+              "gapWidth": 1,
+            },
+          },
+        ],
+        "name": "Tous les genres",
+        "nodeClick": "zoomToNode",
+        "right": 0,
+        "roam": false,
+        "top": 0,
+        "type": "treemap",
+        "upperLabel": {
+          "color": "#F4F3FF",
+          "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+          "fontWeight": 600,
+          "height": 28,
+          "show": true,
+        },
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+    },
+  },
+  {
+    "animation": true,
+    "color": [
+      "#3987E5",
+      "#D95926",
+      "#199E70",
+      "#C98500",
+      "#D55181",
+      "#0CA30C",
+      "#9085E9",
+      "#E66767",
+    ],
+    "legend": {
+      "data": [
+        "Action",
+        "RPG",
+      ],
+      "textStyle": {
+        "color": "#C5C7F2",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "top": 0,
+    },
+    "series": [
+      {
+        "data": [
+          [
+            "2024/01/01",
+            10,
+            "Action",
+          ],
+          [
+            "2025/01/01",
+            20,
+            "Action",
+          ],
+          [
+            "2024/01/01",
+            5,
+            "RPG",
+          ],
+          [
+            "2025/01/01",
+            6,
+            "RPG",
+          ],
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "borderColor": "#F4F3FF",
+            "borderWidth": 1,
+          },
+        },
+        "label": {
+          "show": false,
+        },
+        "type": "themeRiver",
+      },
+    ],
+    "singleAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisPointer": {
+        "animation": true,
+        "label": {
+          "formatter": [Function],
+          "show": true,
+        },
+      },
+      "axisTick": {},
+      "bottom": 50,
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+          "type": "dashed",
+        },
+        "show": true,
+      },
+      "top": 50,
+      "type": "time",
+    },
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+  },
+  {
+    "animation": true,
+    "series": [
+      {
+        "data": [
+          {
+            "children": [
+              {
+                "children": undefined,
+                "games": 1,
+                "name": "Horreur",
+                "owners": 10,
+                "value": 1,
+              },
+            ],
+            "games": 3,
+            "name": "Action",
+            "owners": 30,
+            "value": 3,
+          },
+        ],
+        "levels": [
+          {},
+          {
+            "itemStyle": {
+              "borderColor": "#1B1F6B",
+              "borderWidth": 2,
+              "color": "#F4F3FF",
+            },
+            "label": {
+              "color": "#12154A",
+              "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+              "minAngle": 8,
+            },
+          },
+          {
+            "itemStyle": {
+              "borderColor": "#1B1F6B",
+              "borderWidth": 2,
+              "color": "#9CA0EC",
+            },
+            "label": {
+              "color": "#12154A",
+              "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+              "minAngle": 8,
+            },
+          },
+          {
+            "itemStyle": {
+              "borderColor": "#1B1F6B",
+              "borderWidth": 2,
+              "color": "#6A71C6",
+            },
+            "label": {
+              "color": "#F4F3FF",
+              "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+              "minAngle": 8,
+            },
+          },
+        ],
+        "radius": [
+          "12%",
+          "96%",
+        ],
+        "sort": null,
+        "type": "sunburst",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+    },
+  },
+]
+`;
+
+exports[`les pages sur le catalogue et le monde > Genres affiche ses données > texte 1`] = `"Ce que Steam met dans ses jeux Chaque genre et ses tags les plus courants. Touchez un genre pour l'ouvrir en grand. Nombre de jeuxPossesseursGenres et tagsSteamSpy (possesseurs estimés, tags) et Metacritic (notes).Note moyenne Moins de 70 70 à 72 73 à 74 75 à 76 77 et plus Pas de noteÉvolution des genres par année de sortieSorties par genre et par année, jusqu'à la dernière année complète, et les moments clés de Steam.2024 · Steam Deck OLEDUne description.Genres, thèmes et modes selon IGDBDu centre vers le bord : genre, thème, mode de jeu."`;
+
+exports[`les pages sur le catalogue et le monde > Genres dit que l’API ne répond pas 1`] = `"Ce que Steam met dans ses jeux Chaque genre et ses tags les plus courants. Touchez un genre pour l'ouvrir en grand. Nombre de jeuxPossesseursGenres et tagsSteamSpy (possesseurs estimés, tags) et Metacritic (notes).Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerÉvolution des genres par année de sortieSorties par genre et par année, jusqu'à la dernière année complète, et les moments clés de Steam.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerGenres, thèmes et modes selon IGDBDu centre vers le bord : genre, thème, mode de jeu.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur le catalogue et le monde > Genres par pays affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 0,
+        "data": [
+          {
+            "itemStyle": {
+              "areaColor": "#3987E5",
+            },
+            "name": "FRA",
+            "value": 1200,
+          },
+          {
+            "itemStyle": {
+              "areaColor": "#D95926",
+            },
+            "name": "JPN",
+            "value": 300,
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "areaColor": "#FFC53D",
+          },
+          "label": {
+            "show": false,
+          },
+        },
+        "itemStyle": {
+          "areaColor": "#12154A",
+          "borderColor": "#1B1F6B",
+          "borderWidth": 0.5,
+        },
+        "left": 0,
+        "map": "world",
+        "nameProperty": "iso3",
+        "right": 0,
+        "roam": false,
+        "select": {
+          "disabled": true,
+        },
+        "top": 0,
+        "type": "map",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+  },
+]
+`;
+
+exports[`les pages sur le catalogue et le monde > Genres par pays affiche ses données > texte 1`] = `"LaboÀ quoi joue-t-on, selon le pays ? Le genre le plus surreprésenté de chaque pays par rapport à la moyenne mondiale. Cliquez un pays pour voir ses dix genres. Genre le plus surreprésentéAvis Steam par langue, reportés sur les pays qui parlent cette langue.ActionRPGFranceEnviron 1 200 avis rattachés. Langues : Français.PaysFranceJaponAction× 1,26 · 40 %Comment c'est calculé, et pourquoi c'est approximatifSteam ne publie pas le pays de ses joueurs. Nous comptons les avis par langue et les rattachons aux pays qui la parlent.L'indice compare la part d'un genre dans le pays à sa part mondiale : 1 veut dire « comme partout », 2 « deux fois plus ».Deux pays de même langue ont donc la même couleur : l'Argentine et l'Espagne ne se distinguent pas. Beaucoup de joueurs écrivent aussi en anglais. Les langues des streams Twitch ne sont pas encore prises en compte."`;
+
+exports[`les pages sur le catalogue et le monde > Genres par pays dit que l’API ne répond pas 1`] = `"LaboÀ quoi joue-t-on, selon le pays ? Le genre le plus surreprésenté de chaque pays par rapport à la moyenne mondiale. Cliquez un pays pour voir ses dix genres. Genre le plus surreprésentéAvis Steam par langue, reportés sur les pays qui parlent cette langue.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerComment c'est calculé, et pourquoi c'est approximatifSteam ne publie pas le pays de ses joueurs. Nous comptons les avis par langue et les rattachons aux pays qui la parlent.L'indice compare la part d'un genre dans le pays à sa part mondiale : 1 veut dire « comme partout », 2 « deux fois plus ».Deux pays de même langue ont donc la même couleur : l'Argentine et l'Espagne ne se distinguent pas. Beaucoup de joueurs écrivent aussi en anglais. Les langues des streams Twitch ne sont pas encore prises en compte."`;
+
+exports[`les pages sur le catalogue et le monde > Pays des profils affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 0,
+        "data": [
+          {
+            "name": "FRA",
+            "value": 100,
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "areaColor": "#FFC53D",
+          },
+          "label": {
+            "show": false,
+          },
+        },
+        "itemStyle": {
+          "areaColor": "#12154A",
+          "borderColor": "#1B1F6B",
+          "borderWidth": 0.5,
+        },
+        "left": 0,
+        "map": "world",
+        "nameProperty": "iso3",
+        "right": 0,
+        "roam": false,
+        "select": {
+          "disabled": true,
+        },
+        "top": 0,
+        "type": "map",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 100,
+      "min": 100,
+      "show": false,
+    },
+  },
+]
+`;
+
+exports[`les pages sur le catalogue et le monde > Pays des profils affiche ses données > texte 1`] = `"LaboLes pays déclarés des profils Le pays affiché, quand il l'est, sur les profils publics des auteurs d'avis récents. Aucun SteamID ni pseudo n'est enregistré : seulement des comptes par pays. Profils lus1 5001 mars 2025Jeux échantillonnés20Sans pays déclaré60 %900 profilsPays hors carte3Profils par pays déclaréSource : Steam Web API. Un échantillon, pas la population de Steam.100 profils100 profils Pas de relevéPays les plus représentésFrance100 · 17 %Pays dominant par genreGenrePays dominantPartProfilsActionFrance25 %80"`;
+
+exports[`les pages sur le catalogue et le monde > Pays des profils dit que l’API ne répond pas 1`] = `"LaboLes pays déclarés des profils Le pays affiché, quand il l'est, sur les profils publics des auteurs d'avis récents. Aucun SteamID ni pseudo n'est enregistré : seulement des comptes par pays. Profils par pays déclaréSource : Steam Web API. Un échantillon, pas la population de Steam.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur le catalogue et le monde > Réseau des tags affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "categories": [
+          {
+            "itemStyle": {
+              "color": "#3987E5",
+            },
+            "name": "Famille 1",
+          },
+          {
+            "itemStyle": {
+              "color": "#D95926",
+            },
+            "name": "Famille 2",
+          },
+          {
+            "itemStyle": {
+              "color": "#199E70",
+            },
+            "name": "Famille 3",
+          },
+          {
+            "itemStyle": {
+              "color": "#C98500",
+            },
+            "name": "Famille 4",
+          },
+          {
+            "itemStyle": {
+              "color": "#D55181",
+            },
+            "name": "Famille 5",
+          },
+          {
+            "itemStyle": {
+              "color": "#0CA30C",
+            },
+            "name": "Famille 6",
+          },
+          {
+            "itemStyle": {
+              "color": "#9085E9",
+            },
+            "name": "Famille 7",
+          },
+          {
+            "itemStyle": {
+              "color": "#E66767",
+            },
+            "name": "Famille 8",
+          },
+          {
+            "itemStyle": {
+              "color": "#6A70D6",
+            },
+            "name": "Autres familles",
+          },
+        ],
+        "data": [
+          {
+            "category": 0,
+            "id": "1",
+            "label": {
+              "color": "#F4F3FF",
+              "fontSize": 11,
+              "show": true,
+            },
+            "name": "FPS",
+            "symbolSize": 42,
+            "value": 30,
+          },
+          {
+            "category": 1,
+            "id": "2",
+            "label": {
+              "color": "#F4F3FF",
+              "fontSize": 11,
+              "show": true,
+            },
+            "name": "Coop",
+            "symbolSize": 28,
+            "value": 10,
+          },
+        ],
+        "emphasis": {
+          "focus": "adjacency",
+          "lineStyle": {
+            "opacity": 0.9,
+            "width": 4,
+          },
+        },
+        "force": {
+          "edgeLength": [
+            30,
+            110,
+          ],
+          "friction": 0.6,
+          "gravity": 0.3,
+          "repulsion": 90,
+        },
+        "label": {
+          "position": "right",
+        },
+        "layout": "force",
+        "links": [
+          {
+            "lineStyle": {
+              "color": "#6A70D6",
+              "curveness": 0.1,
+              "opacity": 0.45,
+              "width": 2,
+            },
+            "source": "1",
+            "target": "2",
+            "value": 5,
+          },
+        ],
+        "roam": true,
+        "type": "graph",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+    },
+  },
+]
+`;
+
+exports[`les pages sur le catalogue et le monde > Réseau des tags affiche ses données > texte 1`] = `"LaboRéseau des tags Les tags qui apparaissent ensemble sur les jeux Steam. Les liens indiquent une forte co-occurrence, et les couleurs regroupent les familles de tags. Familles et associations de tagsGraphe de forces limité aux 150 tags les plus fréquents. Glissez les nœuds pour explorer les connexions. Les communautés de tags (familles) sont détectées par proximité thématique sur les jeux communs."`;
+
+exports[`les pages sur le catalogue et le monde > Réseau des tags dit que l’API ne répond pas 1`] = `"LaboRéseau des tags Les tags qui apparaissent ensemble sur les jeux Steam. Les liens indiquent une forte co-occurrence, et les couleurs regroupent les familles de tags. Familles et associations de tagsGraphe de forces limité aux 150 tags les plus fréquents.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer Glissez les nœuds pour explorer les connexions. Les communautés de tags (familles) sont détectées par proximité thématique sur les jeux communs."`;
+
+exports[`les pages sur le catalogue et le monde > Studios affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 0,
+        "data": [
+          {
+            "name": "USA",
+            "value": 40,
+          },
+          {
+            "name": "FRA",
+            "value": 2,
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "areaColor": "#FFC53D",
+          },
+          "label": {
+            "show": false,
+          },
+        },
+        "itemStyle": {
+          "areaColor": "#12154A",
+          "borderColor": "#1B1F6B",
+          "borderWidth": 0.5,
+        },
+        "left": 0,
+        "map": "world",
+        "nameProperty": "iso3",
+        "right": 0,
+        "roam": false,
+        "select": {
+          "disabled": true,
+        },
+        "top": 0,
+        "type": "map",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 40,
+      "min": 2,
+      "show": false,
+    },
+  },
+]
+`;
+
+exports[`les pages sur le catalogue et le monde > Studios affiche ses données > texte 1`] = `"LaboD'où viennent les studios ? Les jeux Steam les plus possédés, rangés par pays du studio qui les a développés, et le genre que chaque pays fait plus que les autres. Données d'exemple. L'import Wikidata n'a pas encore tourné : ces chiffres illustrent la page, ce ne sont pas des mesures. Jeux par pays du studioPays des studios selon Wikidata, complété par IGDB. Un jeu fait par deux studios de pays différents compte dans les deux pays.2 jeux40 jeux Pas de relevéLe genre de prédilection de chaque paysLe genre le plus surreprésenté par rapport à l'ensemble des pays (×2 = deux fois plus fréquent qu'ailleurs), pour les pays d'au moins 5 jeux.PaysJeuxStudiosGenre de prédilectionStudios principauxÉtats-Unis4012Action ×1,4ValveFrance21Trop peu de jeux"`;
+
+exports[`les pages sur le catalogue et le monde > Studios dit que l’API ne répond pas 1`] = `"LaboD'où viennent les studios ? Les jeux Steam les plus possédés, rangés par pays du studio qui les a développés, et le genre que chaque pays fait plus que les autres. Jeux par pays du studioPays des studios selon Wikidata, complété par IGDB. Un jeu fait par deux studios de pays différents compte dans les deux pays.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerLe genre de prédilection de chaque paysLe genre le plus surreprésenté par rapport à l'ensemble des pays (×2 = deux fois plus fréquent qu'ailleurs), pour les pays d'au moins 5 jeux.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;

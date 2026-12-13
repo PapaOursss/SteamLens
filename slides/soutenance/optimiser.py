@@ -16,14 +16,13 @@ CROPS = {
     "prix-pays": ("prix-pays", (30, 240, 2530, 1560), 2000),
     "boutiques": ("boutiques", (20, 320, 2180, 1290), 2000),
     "prix-moyen": ("prix-moyen", (30, 240, 2530, 1560), 1800),
-    "genres": ("genres", (0, 230, 2560, 1565), 1600),
+    "genres": ("genres", (0, 240, 2560, 1475), 1600),
     "carte-jeux": ("carte-jeux", (60, 420, 2200, 1590), 2000),
-    "course": ("course", (20, 360, 2530, 1400), 2000),
-    "pepites": ("pepites", (20, 290, 2540, 1290), 2000),
-    "tags": ("tags", (450, 250, 1730, 1470), 1200),
+    "course": ("course", (48, 545, 1580, 1095), 2000),
+    "pepites": ("pepites", (30, 280, 1610, 1280), 2000),
+    "tags": ("tags", (480, 300, 1750, 1450), 1270),
     "similaires": ("similaires", (20, 270, 2540, 775), 2100),
     "mots": ("mots", (30, 400, 2530, 2420), 1300),
-    "studios": ("studios", (0, 640, 2560, 2260), 2000),
 }
 
 for name, (source, box, width) in CROPS.items():

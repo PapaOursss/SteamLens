@@ -23,18 +23,18 @@ const SHOTS = [
   ['prix-moyen', '/world', { title: 'Prix moyen par pays', width: 1280 }],
   ['genres', '/genre-map', { title: 'Genre le plus surreprésenté', width: 1280 }],
   ['carte-jeux', '/game-map?appid=440', { title: 'Le catalogue en un nuage', width: 1280 }],
-  ['course', '/player-race', { title: 'Course au fil des mois', width: 1280, slider: 0.86 }],
-  ['pepites', '/gem-finder', { title: 'Prix et avis positifs', width: 1280 }],
-  ['tags', '/tag-network', { title: 'Familles et associations', width: 1100, wait: 12000, mute: true }],
+  ['course', '/player-race', { title: 'Course au fil des mois', width: 900, slider: 0.86 }],
+  ['pepites', '/gem-finder', { title: 'Prix et avis positifs', width: 820 }],
+  ['tags', '/tag-network', { title: 'Familles et associations', width: 1100, wait: 12000, oneNamePerFamily: true }],
   ['similaires', '/games/218620', { title: 'Si vous aimez ce jeu', width: 1280 }],
   ['mots', '/review-words?appid=70', { title: 'Half-Life', width: 1280 }],
-  ['studios', '/studios', { width: 1280, height: 1150 }],
   ['joueurs', '/games/218620', { title: 'Joueurs connectés depuis', width: 1280 }],
   ['sources', '/sources', { width: 1280, height: 800 }],
   ['france', '/genre-map', { title: '^France$', width: 900 }],
   ['rangs', '/player-race', { title: 'Course au fil des mois|Rangs|rang', width: 1280, click: 'Rangs' }],
 ]
 
+const NAMED_TAGS = ['Adventure', 'Horror', 'Puzzle', 'Anime', '2D', 'Strategy', 'RPG', 'Simulation', 'Shooter', 'Multiplayer']
 const only = process.argv.slice(2)
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] })
 for (const [name, url, o] of SHOTS) {
@@ -44,13 +44,20 @@ for (const [name, url, o] of SHOTS) {
     deviceScaleFactor: 2,
   })
   const page = await context.newPage()
-  // Réseau des tags : sans les noms, illisibles projetés ; la diapo nomme les familles à côté.
-  if (o.mute) {
+  // Réseau des tags : un seul nom par famille, en grand, pour rester lisible projeté.
+  if (o.oneNamePerFamily) {
     await page.route('**/stats/tag-network/**', async (route) => {
       const response = await route.fetch()
       const data = await response.json()
-      const nodes = data.nodes.map((n) => ({ ...n, name: '' }))
+      const nodes = data.nodes.map((n) => ({ ...n, name: NAMED_TAGS.includes(n.name) ? n.name : '' }))
       await route.fulfill({ response, json: { ...data, nodes } })
+    })
+    await page.route(/TagNetworkChart\.vue/, async (route) => {
+      const response = await route.fetch()
+      const body = (await response.text())
+        .replace('symbolSize > 18', 'true')
+        .replace('fontSize: 11', 'fontSize: 19, fontWeight: 800, textBorderColor: "#12154a", textBorderWidth: 6')
+      await route.fulfill({ response, body })
     })
   }
   await page.goto(BASE + url, { waitUntil: 'networkidle', timeout: 90000 }).catch(() => {})

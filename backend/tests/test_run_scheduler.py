@@ -18,7 +18,7 @@ def test_list_prints_the_schedule_without_starting() -> None:
         "0 2 * * *    import_steamspy (T-08)",
         "5 * * * *    snapshot_players (T-09)",
     ]
-    assert len(lines) == len(SCHEDULE) == 15
+    assert len(lines) == len(SCHEDULE)
 
 
 def test_start_registers_every_import_and_stops_on_interrupt() -> None:
@@ -27,6 +27,6 @@ def test_start_registers_every_import_and_stops_on_interrupt() -> None:
         scheduler.return_value.start.side_effect = KeyboardInterrupt
         call_command("run_scheduler", stdout=out)
     scheduler.assert_called_once_with(timezone="Europe/Paris")
-    assert scheduler.return_value.add_job.call_count == 15
+    assert scheduler.return_value.add_job.call_count == len(SCHEDULE)
     scheduler.return_value.shutdown.assert_called_once()
-    assert out.getvalue() == "Planificateur lancé : 15 imports planifiés.\n"
+    assert out.getvalue() == f"Planificateur lancé : {len(SCHEDULE)} imports planifiés.\n"

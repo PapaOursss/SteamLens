@@ -41,7 +41,7 @@ Steam, où, à quel prix et depuis quand — à partir d'au moins dix sources de
   turning their own first name into their login; never someone else's (only the owner hands a
   ticket over).
 - **Releases**: the `## Releases` section at the top places every open ticket in a planned
-  release (`/kiln:backlog plan`); numbers are planned, not promised, until the candidate is cut.
+  release (`/repo:backlog plan`); numbers are planned, not promised, until the candidate is cut.
 - **Closing a ticket**: remove it from its section and add a line at the top of the "Done"
   log: `- **YYYY-MM-DD** · T-NN · Title — what was done (branch) · opened YYYY-MM-DD`.
 - **Details in archived audits**: when a ticket quotes lines of `docs/_archive/`, the original

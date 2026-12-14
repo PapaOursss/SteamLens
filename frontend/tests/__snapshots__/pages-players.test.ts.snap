@@ -1,0 +1,667 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`les pages sur les joueurs et les sorties > Course des jeux affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "graphic": [
+      {
+        "bottom": 40,
+        "right": 80,
+        "style": {
+          "fill": "#2A2F8F",
+          "font": "800 48px "Bricolage Grotesque", system-ui, sans-serif",
+          "text": "janvier 2024",
+        },
+        "type": "text",
+        "z": 100,
+      },
+    ],
+    "grid": {
+      "bottom": 20,
+      "left": 160,
+      "right": 60,
+      "top": 20,
+    },
+    "series": [
+      {
+        "animationDuration": 300,
+        "animationDurationUpdate": 800,
+        "animationEasing": "linear",
+        "animationEasingUpdate": "linear",
+        "data": [
+          {
+            "genre": undefined,
+            "itemStyle": {
+              "borderRadius": [
+                0,
+                4,
+                4,
+                0,
+              ],
+              "color": "#D95926",
+            },
+            "name": "Dota 2",
+            "value": 700,
+          },
+          {
+            "genre": undefined,
+            "itemStyle": {
+              "borderRadius": [
+                0,
+                4,
+                4,
+                0,
+              ],
+              "color": "#3987E5",
+            },
+            "name": "Counter-Strike",
+            "value": 900,
+          },
+        ],
+        "label": {
+          "color": "#F4F3FF",
+          "formatter": [Function],
+          "position": "right",
+          "show": true,
+          "valueAnimation": true,
+        },
+        "type": "bar",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#F4F3FF",
+        "fontSize": 12,
+        "overflow": "truncate",
+        "width": 140,
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        "Dota 2",
+        "Counter-Strike",
+      ],
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "category",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les joueurs et les sorties > Course des jeux affiche ses données > texte 1`] = `"LaboCourse des jeux les plus joués L'évolution des jeux les plus fréquentés sur Steam mois par mois depuis 2012 : le mois en barres, ou le rang de chaque jeu dans le temps. Données d'exemple. Les relevés de joueurs n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures. Course au fil des moisMois par moisRangsLecture animéeMois : janvier 2024 Données issues des relevés historiques SteamCharts et snapshots de joueurs connectés Steam."`;
+
+exports[`les pages sur les joueurs et les sorties > Course des jeux dit que l’API ne répond pas 1`] = `"LaboCourse des jeux les plus joués L'évolution des jeux les plus fréquentés sur Steam mois par mois depuis 2012 : le mois en barres, ou le rang de chaque jeu dans le temps. Course au fil des moisMois par moisRangsCes données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer Données issues des relevés historiques SteamCharts et snapshots de joueurs connectés Steam."`;
+
+exports[`les pages sur les joueurs et les sorties > Durée de vie affiche ses données > graphiques 1`] = `[]`;
+
+exports[`les pages sur les joueurs et les sorties > Durée de vie affiche ses données > texte 1`] = `"LaboCombien de temps, pour quel prix Le temps qu'on passe vraiment sur chaque genre, et les jeux dont l'heure revient le moins cher. Temps de jeu médian par genreRPG40,5 hAction12 hL'heure de jeu la moins chèrePrix du dernier relevé divisé par le temps de jeu médian.JeuTemps médianPrixCoût de l'heurePortal8 h4,00 €0,50 €"`;
+
+exports[`les pages sur les joueurs et les sorties > Durée de vie dit que l’API ne répond pas 1`] = `"LaboCombien de temps, pour quel prix Le temps qu'on passe vraiment sur chaque genre, et les jeux dont l'heure revient le moins cher. Temps de jeu médian par genreCes données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerL'heure de jeu la moins chèrePrix du dernier relevé divisé par le temps de jeu médian.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les joueurs et les sorties > Google Trends affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 0,
+        "data": [
+          {
+            "name": "FR",
+            "value": 50,
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "areaColor": "#FFC53D",
+          },
+          "label": {
+            "show": false,
+          },
+        },
+        "itemStyle": {
+          "areaColor": "#12154A",
+          "borderColor": "#1B1F6B",
+          "borderWidth": 0.5,
+        },
+        "left": 0,
+        "map": "world",
+        "nameProperty": "iso3",
+        "right": 0,
+        "roam": false,
+        "select": {
+          "disabled": true,
+        },
+        "top": 0,
+        "type": "map",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 100,
+      "min": 0,
+      "show": false,
+    },
+  },
+]
+`;
+
+exports[`les pages sur les joueurs et les sorties > Google Trends affiche ses données > texte 1`] = `"LaboL'intérêt à travers le monde L'intérêt relatif pour un jeu ou un genre selon Google Trends, de 0 à 100. Il mesure la popularité des recherches web, pas les ventes. Pays par pays, date après dateJeuGenreJeuAucun jeu à ce nom.LectureDate : 1 janvier 20250 / 100100 / 100 Pas de relevéFR50 / 100 L'API non officielle de Google Trends limite vite les requêtes : les résultats sont gardés en cache et peuvent être complétés par des exports CSV."`;
+
+exports[`les pages sur les joueurs et les sorties > Google Trends dit que l’API ne répond pas 1`] = `"LaboL'intérêt à travers le monde L'intérêt relatif pour un jeu ou un genre selon Google Trends, de 0 à 100. Il mesure la popularité des recherches web, pas les ventes. Pays par pays, date après dateJeuGenreJeuAucun jeu à ce nom.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer L'API non officielle de Google Trends limite vite les requêtes : les résultats sont gardés en cache et peuvent être complétés par des exports CSV."`;
+
+exports[`les pages sur les joueurs et les sorties > Matériel affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 32,
+      "left": 56,
+      "right": 16,
+      "top": 16,
+    },
+    "series": [
+      {
+        "areaStyle": {
+          "color": "#FFC53D",
+          "opacity": 0.1,
+        },
+        "data": [
+          [
+            "2025-01-01",
+            2.5,
+          ],
+          [
+            "2025-02-01",
+            2.7,
+          ],
+        ],
+        "itemStyle": {
+          "color": "#FFC53D",
+        },
+        "lineStyle": {
+          "color": "#FFC53D",
+          "width": 2,
+        },
+        "sampling": "lttb",
+        "showSymbol": false,
+        "type": "line",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "minInterval": 86400000,
+      "splitLine": {
+        "show": false,
+      },
+      "type": "time",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "show": false,
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les joueurs et les sorties > Matériel affiche ses données > texte 1`] = `"LaboQui sont les joueurs Steam ? L'enquête matériel et logiciels de Steam, mois après mois : langues, systèmes, cartes graphiques, mémoire et casques VR. Windows 1150 %2025-02Part des joueurs interrogésLes éléments les plus répandus au dernier mois connu. Chaque courbe a sa propre échelle.LanguesSystèmesCartes graphiquesMémoireCasques VRFrançais2,7 %"`;
+
+exports[`les pages sur les joueurs et les sorties > Matériel dit que l’API ne répond pas 1`] = `"LaboQui sont les joueurs Steam ? L'enquête matériel et logiciels de Steam, mois après mois : langues, systèmes, cartes graphiques, mémoire et casques VR. Part des joueurs interrogésLes éléments les plus répandus au dernier mois connu. Chaque courbe a sa propre échelle.LanguesSystèmesCartes graphiquesMémoireCasques VRCes données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les joueurs et les sorties > Sorties affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "backgroundColor": "#12154A",
+      "borderWidth": 0,
+      "bottom": 40,
+      "left": 80,
+      "right": 24,
+      "show": true,
+      "top": 20,
+    },
+    "series": [
+      {
+        "data": [
+          [
+            0,
+            3,
+            12,
+          ],
+        ],
+        "itemStyle": {
+          "borderColor": "#1B1F6B",
+          "borderWidth": 2,
+        },
+        "type": "heatmap",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 12,
+      "min": 0,
+      "show": false,
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        "Jan",
+        "Fév",
+      ],
+      "splitLine": {
+        "show": false,
+      },
+      "type": "category",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        "Lun",
+        "Mar",
+        "Mer",
+        "Jeu",
+        "Ven",
+        "Sam",
+        "Dim",
+      ],
+      "splitLine": {
+        "show": false,
+      },
+      "type": "category",
+    },
+  },
+  {
+    "animation": true,
+    "calendar": {
+      "cellSize": [
+        "auto",
+        18,
+      ],
+      "dayLabel": {
+        "color": "#C5C7F2",
+        "firstDay": 1,
+        "nameMap": "FR",
+      },
+      "itemStyle": {
+        "borderColor": "#1B1F6B",
+        "borderWidth": 2,
+        "color": "#12154A",
+      },
+      "left": 40,
+      "monthLabel": {
+        "color": "#C5C7F2",
+        "nameMap": "FR",
+      },
+      "range": 2025,
+      "right": 30,
+      "splitLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+          "width": 1,
+        },
+      },
+      "top": 30,
+      "yearLabel": {
+        "show": false,
+      },
+    },
+    "series": [
+      {
+        "coordinateSystem": "calendar",
+        "data": [
+          [
+            "2025-03-06",
+            4,
+          ],
+        ],
+        "type": "heatmap",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 4,
+      "min": 0,
+      "show": false,
+    },
+  },
+]
+`;
+
+exports[`les pages sur les joueurs et les sorties > Sorties affiche ses données > texte 1`] = `"LaboCalendrier des sorties Tout le monde sort-il son jeu le jeudi ? Retrouvez la répartition des dates de sortie par jour de la semaine et par mois, ainsi que le calendrier annuel détaillé façon contributions GitHub. Données d'exemple. Les jeux datés n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures. Jour de la semaine × mois de l'annéeConcentration des sorties selon le moment de la semaine et la saison.012 Aucune sortieCalendrier quotidien des sorties (2025)Une case par jour de l'année, de l'absence de sortie aux pics majeurs.2024202504 Aucune sortie"`;
+
+exports[`les pages sur les joueurs et les sorties > Sorties dit que l’API ne répond pas 1`] = `"LaboCalendrier des sorties Tout le monde sort-il son jeu le jeudi ? Retrouvez la répartition des dates de sortie par jour de la semaine et par mois, ainsi que le calendrier annuel détaillé façon contributions GitHub. Jour de la semaine × mois de l'annéeConcentration des sorties selon le moment de la semaine et la saison.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerCalendrier quotidien des sorties (2026)Une case par jour de l'année, de l'absence de sortie aux pics majeurs.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les joueurs et les sorties > Sources affiche ses données > graphiques 1`] = `[]`;
+
+exports[`les pages sur les joueurs et les sorties > Sources affiche ses données > texte 1`] = `"D'où viennent les chiffres Chaque source, ce qu'on en tire, ses limites et son dernier import enregistré. Le chemin d'une donnée1. CollecteOn lit.Les 3 sourcesTwitchLibreSpectateurs. Peu.Dernier import en échecSteamLibreJeux. Aucune.Importée le 1 mars 2025 à 11:00, 1 234 lignesIGDBLibreGenres. Aucune.Aucun import enregistré sur cette baseLes limitesUne limite."`;
+
+exports[`les pages sur les joueurs et les sorties > Sources dit que l’API ne répond pas 1`] = `"D'où viennent les chiffres Chaque source, ce qu'on en tire, ses limites et son dernier import enregistré. Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les joueurs et les sorties > Steam Deck affiche ses données > graphiques 1`] = `[]`;
+
+exports[`les pages sur les joueurs et les sorties > Steam Deck affiche ses données > texte 1`] = `"LaboCe qui tourne sous Linux La compatibilité des jeux avec Proton, donc avec le Steam Deck, d'après les rapports de ProtonDB. Les niveaux, genre par genreProtonDB. Platine : marche sans réglage. Injouable : ne marche pas. Platine Or Argent Bronze InjouableAction7 jeuxLe détail en tableauGenrePlatineOrArgentBronzeInjouableAction32101"`;
+
+exports[`les pages sur les joueurs et les sorties > Steam Deck dit que l’API ne répond pas 1`] = `"LaboCe qui tourne sous Linux La compatibilité des jeux avec Proton, donc avec le Steam Deck, d'après les rapports de ProtonDB. Les niveaux, genre par genreProtonDB. Platine : marche sans réglage. Injouable : ne marche pas.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les joueurs et les sorties > Tendances affiche ses données > graphiques 1`] = `[]`;
+
+exports[`les pages sur les joueurs et les sorties > Tendances affiche ses données > texte 1`] = `"Regardés ou joués ? Les spectateurs Twitch face aux joueurs Steam. Le chiffre à droite donne le nombre de spectateurs par joueur. Données d'exemple. L'import Twitch n'a pas encore tourné : ces lignes illustrent la page, ce ne sont pas des mesures. Plus regardés que jouésBeaucoup de spectateurs pour peu de joueurs.Vu5 000 spectateurs, 100 joueurs ×50Joués en silenceDes communautés actives que le streaming ignore.Joué10 spectateurs, 4 000 joueurs ×0"`;
+
+exports[`les pages sur les joueurs et les sorties > Tendances dit que l’API ne répond pas 1`] = `"Regardés ou joués ? Les spectateurs Twitch face aux joueurs Steam. Le chiffre à droite donne le nombre de spectateurs par joueur. Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les joueurs et les sorties > Twitch affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "graphic": [
+      {
+        "bottom": 40,
+        "right": 80,
+        "style": {
+          "fill": "#2A2F8F",
+          "font": "800 48px "Bricolage Grotesque", system-ui, sans-serif",
+          "text": "janvier 2024",
+        },
+        "type": "text",
+        "z": 100,
+      },
+    ],
+    "grid": {
+      "bottom": 20,
+      "left": 160,
+      "right": 60,
+      "top": 20,
+    },
+    "series": [
+      {
+        "animationDuration": 300,
+        "animationDurationUpdate": 800,
+        "animationEasing": "linear",
+        "animationEasingUpdate": "linear",
+        "data": [
+          {
+            "genre": undefined,
+            "itemStyle": {
+              "borderRadius": [
+                0,
+                4,
+                4,
+                0,
+              ],
+              "color": "#FFC53D",
+            },
+            "name": "Dota 2",
+            "value": 700,
+          },
+          {
+            "genre": undefined,
+            "itemStyle": {
+              "borderRadius": [
+                0,
+                4,
+                4,
+                0,
+              ],
+              "color": "#FFC53D",
+            },
+            "name": "Counter-Strike",
+            "value": 900,
+          },
+        ],
+        "label": {
+          "color": "#F4F3FF",
+          "formatter": [Function],
+          "position": "right",
+          "show": true,
+          "valueAnimation": true,
+        },
+        "type": "bar",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#F4F3FF",
+        "fontSize": 12,
+        "overflow": "truncate",
+        "width": 140,
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        "Dota 2",
+        "Counter-Strike",
+      ],
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "category",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les joueurs et les sorties > Twitch affiche ses données > texte 1`] = `"LaboCe qui se regarde sur Twitch Les jeux les plus regardés en ce moment, la langue de ceux qui les diffusent, et la course des jeux regardés depuis 2016. Données d'exemple. Le relevé Twitch n'a pas encore tourné : ces chiffres illustrent la page, ce ne sont pas des mesures. En ce momentRelevé du 1 mars 2025 à 11:00. Un clic mène à la fiche du jeu quand il est sur Steam.1. Portal12 k spectateurs · 300 streams2. Just Chatting900 spectateurs · 40 streamsLa langue des streamsPart des heures regardées sur sept jours, toutes catégories du top confondues. Elle nourrira la carte des genres par pays.Français12,5 %Autres langues3 %Données d'exemple. L'historique Kaggle n'est pas encore importé : cette course illustre la page, ce ne sont pas des mesures. La course depuis 2016Spectateurs moyens de chaque mois, top 15 (relevés SullyGnome, de janvier 2016 à septembre 2024).Lecture animéeMois : janvier 2024"`;
+
+exports[`les pages sur les joueurs et les sorties > Twitch dit que l’API ne répond pas 1`] = `"LaboCe qui se regarde sur Twitch Les jeux les plus regardés en ce moment, la langue de ceux qui les diffusent, et la course des jeux regardés depuis 2016. En ce momentUn clic mène à la fiche du jeu quand il est sur Steam.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerLa langue des streamsPart des heures regardées sur sept jours, toutes catégories du top confondues. Elle nourrira la carte des genres par pays.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerLa course depuis 2016Spectateurs moyens de chaque mois, top 15 (relevés SullyGnome, de janvier 2016 à septembre 2024).Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les joueurs et les sorties > Wrapped affiche ses données > graphiques 1`] = `[]`;
+
+exports[`les pages sur les joueurs et les sorties > Wrapped affiche ses données > texte 1`] = `"LaboL'année 2025 sur Steam Quelques records de l'année. Les cases marquées « exemple » ne sont pas encore calculées. Portal Le jeu de l'année : pic à 120 000 joueurs La plus forte remise −90 %AutreÀ 1,99 € au plus bas.Le genre qui monte exemple+12 %RPGPorté par Portal.Le flop exempleRatéUne raison.Le pays le plus cher exemple+18,5 %SuisseLe franc."`;
+
+exports[`les pages sur les joueurs et les sorties > Wrapped dit que l’API ne répond pas 1`] = `"LaboSteam Wrapped Quelques records de l'année. Les cases marquées « exemple » ne sont pas encore calculées. Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;

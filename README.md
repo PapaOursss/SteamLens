@@ -13,7 +13,7 @@ Backend Django (Python, géré par uv), frontend Nuxt + Tailwind.
   curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
 
-- [kiln](https://github.com/antoine-tena/kiln) (facultatif) : outillage qui installe et lance le
+- [ion-repo](https://github.com/antoine-tena/ion-repo) (facultatif) : outillage qui installe et lance le
   projet en une commande.
 
 ## Télécharger le projet
@@ -28,7 +28,6 @@ cd SteamLens
 ```bash
 cd backend
 uv sync          # crée .venv et installe les dépendances (Python compris)
-uv run backend   # lance le point d'entrée du backend
 ```
 
 Le serveur Django :
@@ -48,13 +47,12 @@ Les imports planifiés tournent avec `uv run python manage.py run_scheduler`
 `uv run` utilise toujours l'environnement du projet : pas besoin d'activer le `.venv`.
 Pour ajouter une dépendance : `uv add <paquet>`.
 
-## Lancer avec kiln
+## Lancer avec ion-repo
 
 ```bash
-kiln install    # prépare le poste après le clone (dépendances, outils, hooks)
-kiln dev        # lance le projet en local (backend et frontend)
-kiln check      # lance les contrôles (tests, lint, typage)
+ion repo install   # prépare le poste après le clone (dépendances, outils, hooks)
+ion repo dev       # lance le projet en local (backend et frontend)
+ion repo check     # lance les contrôles (tests, lint, typage)
 ```
 
-`kiln dev --containers` lance toute la pile dans podman. `kiln doctor` diagnostique le poste
-et donne les correctifs.
+`ion repo doctor` diagnostique le poste et donne les correctifs.

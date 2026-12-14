@@ -4,12 +4,12 @@ Everything left to do on SteamLens: one file per ticket in [tickets/](tickets/),
 release in [releases/](releases/). Started on **2026-10-21**. How to write a ticket:
 [how-to.md](how-to.md); data sources and technical choices: [sources.md](sources.md); closed
 tickets: [done.md](done.md); turned down: [rejected.md](rejected.md); what only a human can do:
-[urgent.md](urgent.md). **Nothing else is open.**
+[urgent.md](urgent.md). **Open: T-51.**
 
 North star: **SteamLens montre, sur une carte et des graphiques interactifs, ce qui se joue sur
 Steam, où, à quel prix et depuis quand — à partir d'au moins dix sources de données gratuites.**
 
-**Next free: T-51.**
+**Next free: T-52.**
 
 ## Releases
 

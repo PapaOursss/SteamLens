@@ -27,7 +27,9 @@ class GoogleTrendsImportTests(TestCase):
     def test_parse_trends_csv(self) -> None:
         content = FIXTURE_CSV.read_text(encoding="utf-8")
         mapping = {"France": "FR", "États-Unis": "US"}
-        records = parse_trends_csv(content, appid=self.game.appid, snapshot_date=self.today, country_code_map=mapping)
+        records = parse_trends_csv(
+            content, appid=self.game.appid, snapshot_date=self.today, country_code_map=mapping
+        )
 
         assert len(records) == 2
         rec_fr = next(r for r in records if r.iso2 == "FR")

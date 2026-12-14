@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     "rest_framework",
+    "accounts",
     "catalog",
     "geography",
     "players",
@@ -135,9 +136,8 @@ MAILERS = {
 # API REST : pagination, filtres et schéma OpenAPI pour toutes les vues.
 REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
-    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "DEFAULT_PAGINATION_CLASS": "config.pagination.PageSizePagination",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "PAGE_SIZE": 50,
 }
 
 SPECTACULAR_SETTINGS = {
@@ -156,5 +156,14 @@ PRECOMPUTED_DIR = BASE_DIR / "data" / "precomputed"
 RAW_DATA_DIR = BASE_DIR / "data" / "raw"
 HTTP_CACHE_TTL_SECONDS = env.int("HTTP_CACHE_TTL_SECONDS", default=HOURS_PER_DAY * SECONDS_PER_HOUR)
 
-# Le front Nuxt tourne sur le port 3000 en développement.
-CORS_ALLOWED_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
+# Origines du front autorisées à appeler l'API (Nuxt tourne sur le port 3000 en développement).
+CORS_ALLOWED_ORIGINS = env.list(
+    "DJANGO_CORS_ALLOWED_ORIGINS", default=["http://localhost:3000", "http://127.0.0.1:3000"]
+)
+
+# Connexion Steam : aucune donnée personnelle en base. La session tient dans un cookie signé,
+# lisible par son porteur, gardé par son seul navigateur et oublié à sa fermeture.
+SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_COOKIE_SECURE = not DEBUG
+FRONTEND_URL = env.str("FRONTEND_URL", default="http://localhost:3000")

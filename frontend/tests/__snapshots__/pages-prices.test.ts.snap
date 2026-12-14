@@ -1,0 +1,1046 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`les pages sur les prix > Bonnes affaires affiche ses données > graphiques 1`] = `[]`;
+
+exports[`les pages sur les prix > Bonnes affaires affiche ses données > texte 1`] = `"Bonnes affaires du moment Les plus grosses remises du jour sur des jeux PC bien notés, d'une boutique à l'autre (Steam, GOG, Humble, Fanatical…). Une offre par jeu, la mieux classée. Offres immanquablesClassées par CheapShark (remise, note et prix), sur les jeux à 70 % d'avis positifs ou plus sur Steam. Prix en dollars US. −75 % Portal GOG98 % d'avis positifs2,50 $US10,00 $US Voir l'offre (nouvel onglet)Fiche du jeuS −0 % Sans fiche Humble5,00 $US Voir l'offre (nouvel onglet)"`;
+
+exports[`les pages sur les prix > Bonnes affaires dit que l’API ne répond pas 1`] = `"Bonnes affaires du moment Les plus grosses remises du jour sur des jeux PC bien notés, d'une boutique à l'autre (Steam, GOG, Humble, Fanatical…). Une offre par jeu, la mieux classée. Offres immanquablesClassées par CheapShark (remise, note et prix), sur les jeux à 70 % d'avis positifs ou plus sur Steam. Prix en dollars US.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les prix > Genre, prix et accueil affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "data": [
+          {
+            "itemStyle": {
+              "borderColor": "#12154A",
+              "borderWidth": 1,
+              "color": "#6A70D6",
+              "opacity": 1,
+            },
+            "name": "Action",
+          },
+          {
+            "itemStyle": {
+              "borderColor": "#12154A",
+              "borderWidth": 1,
+              "color": "#6A71C6",
+              "opacity": 1,
+            },
+            "name": "< 5 €",
+          },
+          {
+            "itemStyle": {
+              "borderColor": "#12154A",
+              "borderWidth": 1,
+              "color": "#6A70D6",
+              "opacity": 1,
+            },
+            "name": "Très positifs",
+          },
+        ],
+        "draggable": false,
+        "emphasis": {
+          "focus": "adjacency",
+        },
+        "label": {
+          "color": "#F4F3FF",
+          "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+          "fontSize": 13,
+        },
+        "layout": "none",
+        "lineStyle": {
+          "color": "source",
+          "curveness": 0.5,
+          "opacity": 0.35,
+        },
+        "links": [
+          {
+            "source": "Action",
+            "target": "< 5 €",
+            "value": 3,
+          },
+          {
+            "source": "< 5 €",
+            "target": "Très positifs",
+            "value": 2,
+          },
+        ],
+        "nodeGap": 10,
+        "orient": "horizontal",
+        "type": "sankey",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+    },
+  },
+]
+`;
+
+exports[`les pages sur les prix > Genre, prix et accueil affiche ses données > texte 1`] = `"LaboDu genre au prix, jusqu'à l'accueil Les jeux chers sont-ils mieux notés ? Ce diagramme Sankey visualise les flux reliant chaque genre à sa tranche de prix, puis au verdict des joueurs. Données d'exemple. Les prix et les avis n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures. Flux Genre → Tranche de prix → AccueilTranches : gratuit, < 5 €, 5-15 €, 15-30 €, > 30 €. Accueil basé sur le pourcentage d'avis positifs. Passez votre curseur sur un genre, une tranche de prix ou un accueil pour mettre en valeur les flux associés et suivre la trajectoire des jeux."`;
+
+exports[`les pages sur les prix > Genre, prix et accueil dit que l’API ne répond pas 1`] = `"LaboDu genre au prix, jusqu'à l'accueil Les jeux chers sont-ils mieux notés ? Ce diagramme Sankey visualise les flux reliant chaque genre à sa tranche de prix, puis au verdict des joueurs. Flux Genre → Tranche de prix → AccueilTranches : gratuit, < 5 €, 5-15 €, 15-30 €, > 30 €. Accueil basé sur le pourcentage d'avis positifs.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer Passez votre curseur sur un genre, une tranche de prix ou un accueil pour mettre en valeur les flux associés et suivre la trajectoire des jeux."`;
+
+exports[`les pages sur les prix > Historique des prix affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "backgroundColor": "#12154A",
+      "borderWidth": 0,
+      "bottom": 28,
+      "left": 48,
+      "right": 8,
+      "show": true,
+      "top": 8,
+    },
+    "series": [
+      {
+        "data": [
+          [
+            25,
+            0,
+            12,
+          ],
+        ],
+        "itemStyle": {
+          "borderColor": "#1B1F6B",
+          "borderWidth": 1,
+        },
+        "type": "heatmap",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 12,
+      "min": 0,
+      "show": false,
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "interval": 3,
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+      ],
+      "splitLine": {
+        "show": false,
+      },
+      "type": "category",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        2024,
+      ],
+      "splitLine": {
+        "show": false,
+      },
+      "type": "category",
+    },
+  },
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 32,
+      "left": 64,
+      "right": 16,
+      "top": 40,
+    },
+    "legend": {
+      "data": [
+        "Prix payé",
+        "Prix hors promo",
+      ],
+      "left": 0,
+      "textStyle": {
+        "color": "#F4F3FF",
+      },
+      "top": 0,
+    },
+    "series": [
+      {
+        "data": [
+          [
+            "2024-01-01T00:00:00Z",
+            9.75,
+          ],
+        ],
+        "itemStyle": {
+          "color": "#C5C7F2",
+        },
+        "lineStyle": {
+          "color": "#C5C7F2",
+          "type": "dashed",
+          "width": 2,
+        },
+        "name": "Prix hors promo",
+        "showSymbol": false,
+        "step": "end",
+        "type": "line",
+      },
+      {
+        "data": [
+          [
+            "2024-01-01T00:00:00Z",
+            9.75,
+          ],
+        ],
+        "itemStyle": {
+          "color": "#FFC53D",
+        },
+        "lineStyle": {
+          "color": "#FFC53D",
+          "type": "solid",
+          "width": 2,
+        },
+        "name": "Prix payé",
+        "showSymbol": false,
+        "step": "end",
+        "type": "line",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+      "valueFormatter": [Function],
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "show": false,
+      },
+      "type": "time",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "show": false,
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les prix > Historique des prix affiche ses données > texte 1`] = `"LaboHistorique des prix et soldes Chaque changement de prix sur Steam depuis des années, et les soldes d'été et d'hiver qui reviennent. Calendrier des soldesJeux qui passent en promo, par année et semaine. Source : IsThereAnyDeal.012 Aucune promoPortalPrix sur Steam en France, et prix hors promo.Un autre jeuAucun jeu à ce nom.Plus bas historique2,50 €1 juillet 2024Promos12Promos par an3,5Remise moyenne60 %"`;
+
+exports[`les pages sur les prix > Historique des prix dit que l’API ne répond pas 1`] = `"LaboHistorique des prix et soldes Chaque changement de prix sur Steam depuis des années, et les soldes d'été et d'hiver qui reviennent. Calendrier des soldesJeux qui passent en promo, par année et semaine. Source : IsThereAnyDeal.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerUn jeuPrix sur Steam en France, et prix hors promo.Un autre jeuAucun jeu à ce nom.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les prix > Monde affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 0,
+        "data": [
+          {
+            "name": "FRA",
+            "value": 14.5,
+          },
+          {
+            "name": "IND",
+            "value": 5.25,
+          },
+          {
+            "name": "USA",
+            "value": 17,
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "areaColor": "#FFC53D",
+          },
+          "label": {
+            "show": false,
+          },
+        },
+        "itemStyle": {
+          "areaColor": "#12154A",
+          "borderColor": "#1B1F6B",
+          "borderWidth": 0.5,
+        },
+        "left": 0,
+        "map": "world",
+        "nameProperty": "iso3",
+        "right": 0,
+        "roam": false,
+        "select": {
+          "disabled": true,
+        },
+        "top": 0,
+        "type": "map",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 17,
+      "min": 5.25,
+      "show": false,
+    },
+  },
+]
+`;
+
+exports[`les pages sur les prix > Monde affiche ses données > texte 1`] = `"Un même catalogue, des prix différents Le prix moyen d'un jeu dans chaque pays où la boutique Steam a été relevée, converti en euros au taux de la BCE. Prix moyen par paysBoutique Steam et taux Frankfurter.5,25 €17,00 € Pas de relevéLes moins chersInde5,25 €France14,50 €États-Unis17,00 €Les plus chersÉtats-Unis17,00 €France14,50 €Inde5,25 €Tous les pays (3)PaysPrixInde5,25 €France14,50 €États-Unis17,00 €"`;
+
+exports[`les pages sur les prix > Monde dit que l’API ne répond pas 1`] = `"Un même catalogue, des prix différents Le prix moyen d'un jeu dans chaque pays où la boutique Steam a été relevée, converti en euros au taux de la BCE. Prix moyen par paysBoutique Steam et taux Frankfurter.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les prix > Pouvoir d’achat affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 0,
+        "data": [
+          {
+            "name": "FRA",
+            "value": 0.4,
+          },
+          {
+            "name": "IND",
+            "value": 0.9,
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "areaColor": "#FFC53D",
+          },
+          "label": {
+            "show": false,
+          },
+        },
+        "itemStyle": {
+          "areaColor": "#12154A",
+          "borderColor": "#1B1F6B",
+          "borderWidth": 0.5,
+        },
+        "left": 0,
+        "map": "world",
+        "nameProperty": "iso3",
+        "right": 0,
+        "roam": false,
+        "select": {
+          "disabled": true,
+        },
+        "top": 0,
+        "type": "map",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 2.3,
+      "min": 0.4,
+      "show": false,
+    },
+  },
+]
+`;
+
+exports[`les pages sur les prix > Pouvoir d’achat affiche ses données > texte 1`] = `"LaboCombien d'heures pour un jeu ?Un autre jeuAucun jeu à ce nom. Le prix d'un jeu rapporté au revenu de chaque pays : PIB par habitant en parité de pouvoir d'achat, divisé par 2 080 heures de travail par an. Un ordre de grandeur, pas un salaire. Heures de travail pour PortalBoutique Steam (prix convertis en euros), Banque mondiale.Prix localPrix américain partout0,4 h2,3 h Pas de relevéLà où il coûte le plus d'heuresInde0,9 hFrance0,4 hLà où il en coûte le moinsFrance0,4 hInde0,9 hL'effet des prix régionauxAvant : le prix américain appliqué partout. Après : le prix local de Steam.PaysAvantAprèsÉcartInde2,3 h0,9 h-61 %France0,4 h0,4 h0 %"`;
+
+exports[`les pages sur les prix > Pouvoir d’achat dit que l’API ne répond pas 1`] = `"LaboCombien d'heures pour un jeu ?Un autre jeuAucun jeu à ce nom. Le prix d'un jeu rapporté au revenu de chaque pays : PIB par habitant en parité de pouvoir d'achat, divisé par 2 080 heures de travail par an. Un ordre de grandeur, pas un salaire. Heures de travail pour un jeu à 60 €Boutique Steam (prix convertis en euros), Banque mondiale.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les prix > Prix d’un jeu affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "series": [
+      {
+        "bottom": 0,
+        "data": [
+          {
+            "name": "FRA",
+            "value": 9.99,
+          },
+          {
+            "name": "USA",
+            "value": 12.5,
+          },
+        ],
+        "emphasis": {
+          "itemStyle": {
+            "areaColor": "#FFC53D",
+          },
+          "label": {
+            "show": false,
+          },
+        },
+        "itemStyle": {
+          "areaColor": "#12154A",
+          "borderColor": "#1B1F6B",
+          "borderWidth": 0.5,
+        },
+        "left": 0,
+        "map": "world",
+        "nameProperty": "iso3",
+        "right": 0,
+        "roam": false,
+        "select": {
+          "disabled": true,
+        },
+        "top": 0,
+        "type": "map",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "item",
+    },
+    "visualMap": {
+      "inRange": {
+        "color": [
+          "#3D42A0",
+          "#6A71C6",
+          "#9CA0EC",
+          "#C7CAF7",
+          "#F4F3FF",
+        ],
+      },
+      "max": 12.5,
+      "min": 9.99,
+      "show": false,
+    },
+  },
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 24,
+      "containLabel": true,
+      "left": 8,
+      "right": 88,
+      "top": 8,
+    },
+    "series": [
+      {
+        "barMaxWidth": 24,
+        "data": [
+          {
+            "itemStyle": {
+              "borderRadius": [
+                0,
+                4,
+                4,
+                0,
+              ],
+              "color": "#FFC53D",
+            },
+            "value": 14.99,
+          },
+          {
+            "itemStyle": {
+              "borderRadius": [
+                0,
+                4,
+                4,
+                0,
+              ],
+              "color": "#3987E5",
+            },
+            "value": 9.99,
+          },
+        ],
+        "label": {
+          "color": "#F4F3FF",
+          "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+          "formatter": [Function],
+          "position": "right",
+          "show": true,
+        },
+        "type": "bar",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "axisPointer": {
+        "type": "shadow",
+      },
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#F4F3FF",
+        "overflow": "truncate",
+        "width": 120,
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        "Steam",
+        "GOG",
+      ],
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "category",
+    },
+  },
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 32,
+      "left": 56,
+      "right": 16,
+      "top": 16,
+    },
+    "series": [
+      {
+        "areaStyle": {
+          "color": "#FFC53D",
+          "opacity": 0.1,
+        },
+        "data": [
+          [
+            "2025-01-01",
+            19.99,
+          ],
+          [
+            "2025-06-01",
+            9.99,
+          ],
+        ],
+        "itemStyle": {
+          "color": "#FFC53D",
+        },
+        "lineStyle": {
+          "color": "#FFC53D",
+          "width": 2,
+        },
+        "sampling": "lttb",
+        "showSymbol": false,
+        "type": "line",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "minInterval": 86400000,
+      "splitLine": {
+        "show": false,
+      },
+      "type": "time",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "show": false,
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 32,
+      "left": 56,
+      "right": 16,
+      "top": 16,
+    },
+    "series": [
+      {
+        "areaStyle": {
+          "color": "#FFC53D",
+          "opacity": 0.1,
+        },
+        "data": [
+          [
+            "2024-01-01",
+            150,
+          ],
+          [
+            "2025-02-01",
+            40,
+          ],
+        ],
+        "itemStyle": {
+          "color": "#FFC53D",
+        },
+        "lineStyle": {
+          "color": "#FFC53D",
+          "width": 2,
+        },
+        "sampling": "lttb",
+        "showSymbol": false,
+        "type": "line",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "formatter": [Function],
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "minInterval": 86400000,
+      "splitLine": {
+        "show": false,
+      },
+      "type": "time",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "show": false,
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les prix > Prix d’un jeu affiche ses données > texte 1`] = `"PortalUn autre jeuAucun jeu à ce nom.Prix par paysBoutique Steam, dernier relevé, converti en euros au taux de la BCE.9,99 €12,50 € Pas de relevéLes moins chersFrance9,99 €États-Unis12,50 €Les plus chersÉtats-Unis12,50 €France9,99 €Tous les pays (2)PaysPrixFrance9,99 €États-Unis12,50 €Steam est-il le moins cher ?Comparatif des prix du jeu sur les boutiques PC partenaires (CheapShark, prix en USD).Toutes les bonnes affairesMoins cher sur GOG : 9,99 $US. Prix Steam : 14,99 $USGOG−33 %9,99 $US(nouvel onglet)Steam14,99 $US(nouvel onglet)Le prix en France, relevé après relevéPortal depuis 2024Joueurs connectés, moyenne par mois. Steam Charts, puis relevés de SteamLens."`;
+
+exports[`les pages sur les prix > Prix d’un jeu dit que l’API ne répond pas 1`] = `"Prix d'un jeuUn autre jeuAucun jeu à ce nom.Prix par paysBoutique Steam, dernier relevé, converti en euros au taux de la BCE.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;
+
+exports[`les pages sur les prix > Ventes régionales affiche ses données > graphiques 1`] = `
+[
+  {
+    "animation": true,
+    "grid": {
+      "bottom": 28,
+      "containLabel": true,
+      "left": 8,
+      "right": 16,
+      "top": 40,
+    },
+    "legend": {
+      "left": 0,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+        "fontSize": 14,
+      },
+      "top": 0,
+    },
+    "series": [
+      {
+        "barGap": "15%",
+        "barWidth": 14,
+        "data": [
+          10,
+          4,
+        ],
+        "itemStyle": {
+          "borderRadius": [
+            0,
+            4,
+            4,
+            0,
+          ],
+          "color": "#3987E5",
+        },
+        "name": "Amérique du Nord",
+        "type": "bar",
+      },
+      {
+        "barGap": "15%",
+        "barWidth": 14,
+        "data": [
+          8,
+          3,
+        ],
+        "itemStyle": {
+          "borderRadius": [
+            0,
+            4,
+            4,
+            0,
+          ],
+          "color": "#D95926",
+        },
+        "name": "Europe",
+        "type": "bar",
+      },
+      {
+        "barGap": "15%",
+        "barWidth": 14,
+        "data": [
+          2,
+          6,
+        ],
+        "itemStyle": {
+          "borderRadius": [
+            0,
+            4,
+            4,
+            0,
+          ],
+          "color": "#199E70",
+        },
+        "name": "Japon",
+        "type": "bar",
+      },
+    ],
+    "textStyle": {
+      "color": "#C5C7F2",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "tooltip": {
+      "axisPointer": {
+        "shadowStyle": {
+          "color": "#2A2F8F",
+          "opacity": 0.4,
+        },
+        "type": "shadow",
+      },
+      "backgroundColor": "#12154A",
+      "borderColor": "#6A70D6",
+      "padding": 10,
+      "textStyle": {
+        "color": "#F4F3FF",
+        "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+      },
+      "trigger": "axis",
+      "valueFormatter": [Function],
+    },
+    "xAxis": {
+      "axisLabel": {
+        "color": "#C5C7F2",
+        "formatter": [Function],
+      },
+      "axisLine": {
+        "show": false,
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "value",
+    },
+    "yAxis": {
+      "axisLabel": {
+        "color": "#F4F3FF",
+      },
+      "axisLine": {
+        "lineStyle": {
+          "color": "#6A70D6",
+        },
+      },
+      "axisTick": {
+        "show": false,
+      },
+      "data": [
+        "Action",
+        "RPG",
+      ],
+      "inverse": true,
+      "splitLine": {
+        "lineStyle": {
+          "color": "#2A2F8F",
+        },
+      },
+      "type": "category",
+    },
+  },
+]
+`;
+
+exports[`les pages sur les prix > Ventes régionales affiche ses données > texte 1`] = `"LaboCe qui se vend, et où Les ventes par genre dans quatre marchés, en millions d'unités, toutes plateformes confondues. Données d'exemple. Les ventes Kaggle vgsales ne sont pas encore importées : ces chiffres illustrent la page, ce ne sont pas des mesures. Les quatre marchésChoisissez un marché : son poids dans les ventes mondiales et ses genres favoris.Amérique du NordEuropeJaponReste du mondeAmérique du NordEuropeJaponAmérique du SudAfriqueAsieOcéanieUn seul pays, le troisième marchéJapon8 Mexemplaires vendus, 21,6 % des ventes mondialesLe seul marché où le jeu de rôle passe devant tout le reste ; les jeux de tir y restent marginaux.Ses trois genres en têteRPG6 MAction2 MSes succès emblématiquesPokémon Rouge / Bleu / Vert · Dragon Quest IX · Monster Hunter Freedom 3Ventes par genreUne note.Le détail en tableauGenreAmérique du NordEuropeJaponReste du mondeTotal mondialAction10 M8 M2 M3 M23 MRPG4 M3 M6 M1 M14 M"`;
+
+exports[`les pages sur les prix > Ventes régionales dit que l’API ne répond pas 1`] = `"LaboCe qui se vend, et où Les ventes par genre dans quatre marchés, en millions d'unités, toutes plateformes confondues. Les quatre marchésChoisissez un marché : son poids dans les ventes mondiales et ses genres favoris.Ces données n'arrivent pas : l'API de SteamLens ne répond pas.RéessayerVentes par genreCes données n'arrivent pas : l'API de SteamLens ne répond pas.Réessayer"`;

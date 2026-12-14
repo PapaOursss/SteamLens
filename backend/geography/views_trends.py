@@ -9,8 +9,12 @@ from geography.models import GoogleTrendsInterest
 
 @extend_schema(
     parameters=[
-        OpenApiParameter(name="appid", type=int, required=False, description="Filtrer par Steam AppID"),
-        OpenApiParameter(name="genre", type=str, required=False, description="Filtrer par nom de genre"),
+        OpenApiParameter(
+            name="appid", type=int, required=False, description="Filtrer par Steam AppID"
+        ),
+        OpenApiParameter(
+            name="genre", type=str, required=False, description="Filtrer par nom de genre"
+        ),
     ],
     responses=OpenApiTypes.OBJECT,
 )
@@ -27,7 +31,7 @@ def trends_map_stats(request: Request) -> Response:
         qs = qs.filter(game__genres__name__iexact=genre)
 
     dates = sorted({d.isoformat() for d in qs.values_list("date", flat=True).distinct()})
-    
+
     series: dict[str, dict[str, int]] = {d: {} for d in dates}
     for row in qs:
         d_str = row.date.isoformat()
@@ -36,7 +40,9 @@ def trends_map_stats(request: Request) -> Response:
         current = series[d_str].get(iso3, 0)
         series[d_str][iso3] = max(current, row.interest)
 
-    return Response({
-        "timeline": dates,
-        "series": series,
-    })
+    return Response(
+        {
+            "timeline": dates,
+            "series": series,
+        }
+    )

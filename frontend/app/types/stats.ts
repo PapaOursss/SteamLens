@@ -3,12 +3,6 @@ export interface GenreStat {
   games: number
 }
 
-export interface TagStat {
-  name: string
-  games: number
-  votes: number
-}
-
 export interface TopPlayedGame {
   appid: number
   name: string
@@ -129,60 +123,6 @@ export interface DuelRound {
   metric: DuelMetric
 }
 
-export interface TreemapTag {
-  id: string
-  name: string
-  games: number
-  owners: number
-  score: number
-  votes?: number
-}
-
-export interface TreemapGenre {
-  id: string
-  name: string
-  games: number
-  owners: number
-  score: number
-  children: TreemapTag[]
-}
-
-export interface TreemapResponse {
-  name: string
-  children: TreemapGenre[]
-}
-
-export interface SunburstNode {
-  name: string
-  games: number
-  owners: number
-  value?: number
-  children?: SunburstNode[]
-}
-
-export interface SunburstResponse {
-  name: string
-  children: SunburstNode[]
-}
-
-export interface TagNetworkNode {
-  id: number
-  name: string
-  games: number
-  community: number
-}
-
-export interface TagNetworkEdge {
-  source: number
-  target: number
-  weight: number
-}
-
-export interface TagNetworkResponse {
-  nodes: TagNetworkNode[]
-  edges: TagNetworkEdge[]
-}
-
 export interface GemFinderGame {
   appid: number
   name: string
@@ -295,4 +235,13 @@ export interface StudioCountry {
 export interface StudioCountriesStats {
   is_sample: boolean
   countries: StudioCountry[]
+}
+
+/** Un jeu noté par la presse (Metacritic) et par les joueurs (`/stats/rating-comparison/`). */
+export interface RatingPoint {
+  appid: number
+  name: string
+  steam_score: number
+  press_score: number
+  rawg_rating: number | null
 }

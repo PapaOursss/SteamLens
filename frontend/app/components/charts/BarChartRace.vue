@@ -1,25 +1,24 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" />
+  <div class="space-y-3">
+    <ul v-if="legendItems.length" class="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-soft" aria-label="Légende des genres">
+      <li v-for="item in legendItems" :key="item.genre" class="flex items-center gap-1.5">
+        <span
+          class="inline-block h-3 w-3 shrink-0 rounded-sm"
+          :style="{ backgroundColor: item.color }"
+          aria-hidden="true"
+        />
+        <span>{{ item.genre }}</span>
+      </li>
+    </ul>
+    <ChartFrame :option="option" :height="height" :label="label" />
+  </div>
 </template>
 
 <script setup lang="ts">
-import type { RaceGameEntry } from '~/composables/usePlayerRace'
+import { trackedRaceGames, type RaceGameEntry } from '~/composables/usePlayerRace'
 
 const GRID = { left: 160, right: 60, top: 20, bottom: 20 }
-const MAX_TRACKED_GAMES = 10
-
-// Même palette catégorielle par défaut d'ECharts (utilisée par BumpChart)
-const ECHARTS_PALETTE = [
-  '#5070dd',
-  '#b6d634',
-  '#505372',
-  '#ff994d',
-  '#0ca8df',
-  '#ffd10a',
-  '#fb628b',
-  '#785db0',
-  '#3fbe95'
-]
+const DEFAULT_GENRE = 'Autre'
 
 const props = defineProps<{
   entries: RaceGameEntry[]
@@ -30,67 +29,95 @@ const props = defineProps<{
   months?: string[]
 }>()
 
-// Même sélection et ordre de jeux que le BumpChart pour garantir des couleurs identiques
-const gameColorMap = computed(() => {
-  const map = new Map<string, string>()
-  if (!props.timeline || !props.months) return map
+const hasGenres = computed(() => {
+  const sources = props.timeline ? Object.values(props.timeline) : [props.entries]
+  return sources.some((list) => list.some((entry) => Boolean(entry.genre)))
+    || props.entries.some((entry) => Boolean(entry.genre))
+})
 
-  const counts: Record<string, { appid: number | null; count: number }> = {}
-  for (const m of props.months) {
-    const list = props.timeline[m] || []
-    list.slice(0, 5).forEach((item) => {
-      const tracked = counts[item.name] ?? { appid: item.appid, count: 0 }
-      tracked.count++
-      counts[item.name] = tracked
-    })
+function collectSortedGenres(sources: RaceGameEntry[][]): string[] {
+  const genres = new Set<string>()
+  for (const list of sources) {
+    for (const entry of list) {
+      genres.add(entry.genre || DEFAULT_GENRE)
+    }
   }
-
-  const topGames = Object.keys(counts)
-    .sort((a, b) => (counts[b]?.count ?? 0) - (counts[a]?.count ?? 0))
-    .slice(0, MAX_TRACKED_GAMES)
-
-  topGames.forEach((name, index) => {
-    map.set(name, ECHARTS_PALETTE[index % ECHARTS_PALETTE.length] ?? COLORS.hot)
+  return Array.from(genres).sort((a, b) => {
+    if (a === DEFAULT_GENRE) return 1
+    if (b === DEFAULT_GENRE) return -1
+    return a.localeCompare(b, 'fr')
   })
+}
 
+const genreColorMap = computed(() => {
+  if (!hasGenres.value) return new Map<string, string>()
+  const sources = props.timeline ? [...Object.values(props.timeline), props.entries] : [props.entries]
+  const map = new Map<string, string>()
+  let paletteIndex = 0
+  for (const genre of collectSortedGenres(sources)) {
+    if (genre === DEFAULT_GENRE) {
+      map.set(genre, COLORS.line)
+    } else {
+      map.set(genre, seriesColor(paletteIndex))
+      paletteIndex++
+    }
+  }
   return map
 })
+
+const gameColors = computed(() => {
+  if (hasGenres.value || !props.timeline || !props.months) return new Map<string, string>()
+  const tracked = trackedRaceGames(props.months, props.timeline)
+  return new Map(tracked.map((name, index) => [name, seriesColor(index)]))
+})
+
+function barColor(entry: RaceGameEntry): string {
+  if (hasGenres.value) {
+    return genreColorMap.value.get(entry.genre || DEFAULT_GENRE) ?? COLORS.line
+  }
+  return gameColors.value.get(entry.name) ?? (props.timeline ? COLORS.line : COLORS.hot)
+}
+
+const legendItems = computed(() =>
+  Array.from(genreColorMap.value.entries()).map(([genre, color]) => ({ genre, color }))
+)
 
 const sortedEntries = computed(() =>
   [...props.entries].sort((a, b) => a.players - b.players)
 )
 
+function tooltipFormatter(params: { data?: { name: string; value: number; genre?: string } }): string {
+  const d = params.data
+  if (!d) return ''
+  if (d.genre) {
+    return `<strong>${escapeHtml(d.name)}</strong><br>Joueurs : ${formatCompact(d.value)}<br>Genre : ${escapeHtml(d.genre)}`
+  }
+  return `<strong>${escapeHtml(d.name)}</strong><br>${formatCompact(d.value)}`
+}
+
 const option = computed(() => ({
   ...chartBase(),
   grid: GRID,
+  tooltip: { ...chartBase().tooltip, trigger: 'item', formatter: tooltipFormatter },
   xAxis: {
     type: 'value',
     ...axisStyle(),
-    axisLabel: {
-      color: COLORS.soft,
-      formatter: (val: number) => formatCompact(val)
-    }
+    axisLabel: { color: COLORS.soft, formatter: (val: number) => formatCompact(val) }
   },
   yAxis: {
     type: 'category',
     data: sortedEntries.value.map((e) => e.name),
     ...axisStyle(),
-    axisLabel: {
-      color: COLORS.text,
-      fontSize: 12,
-      width: 140,
-      overflow: 'truncate'
-    }
+    axisLabel: { color: COLORS.text, fontSize: 12, width: 140, overflow: 'truncate' }
   },
   series: [
     {
       type: 'bar',
       data: sortedEntries.value.map((e) => ({
+        name: e.name,
         value: e.players,
-        itemStyle: {
-          color: gameColorMap.value.get(e.name) ?? COLORS.hot,
-          borderRadius: [0, 4, 4, 0]
-        }
+        genre: hasGenres.value ? (e.genre || DEFAULT_GENRE) : undefined,
+        itemStyle: { color: barColor(e), borderRadius: [0, 4, 4, 0] }
       })),
       label: {
         show: true,
@@ -111,8 +138,8 @@ const option = computed(() => ({
       right: 80,
       bottom: 40,
       style: {
-        text: props.currentMonth,
-        font: 'bold 48px sans-serif',
+        text: formatMonth(props.currentMonth),
+        font: `800 48px ${FONT_DISPLAY}`,
         fill: COLORS.raised
       },
       z: 100

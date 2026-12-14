@@ -1,5 +1,5 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" />
+  <ChartFrame :option="option" :height="height" label="Calendrier annuel des sorties de jeux (style contributions)" />
   <ScaleLegend low="0" :high="formatNumber(maxVal)" no-data-label="Aucune sortie" />
 </template>
 
@@ -13,11 +13,9 @@ const props = withDefaults(
     data: [string, number][]
     year: number
     height?: number
-    label?: string
   }>(),
   {
-    height: 240,
-    label: 'Calendrier annuel des sorties de jeux (style contributions)'
+    height: 240
   }
 )
 

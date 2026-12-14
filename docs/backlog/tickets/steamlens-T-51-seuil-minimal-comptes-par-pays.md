@@ -4,7 +4,7 @@
 - **Status**: todo
 - **Opened**: 2026-12-13
 - **Effort**: XS · **Owner**: — · **Due**: —
-- **Origin**: vérification de la fiche des enjeux · `docs/rendu/fiche_verification.md` point 9
+- **Origin**: vérification de la fiche des enjeux · `docs/rendu/enjeux/fiche_verification.md` point 9
 
 La fiche des enjeux affirmait « un seuil d'agrégation minimal pour ne pas exposer des micro-données
 isolables ». Le code n'en a aucun : l'affirmation a été retirée de la fiche, ce ticket l'ajoute pour

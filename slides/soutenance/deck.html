@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteamLens, soutenance du 15 décembre 2026</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="stage">
+
+<!-- 1 · titre -->
+<section class="slide title" data-seg="0">
+  <div class="txt">
+    <h1>Steam<span>Lens</span></h1>
+    <p class="lead">Ce qui se joue sur Steam, où, à quel prix, et depuis quand</p>
+  </div>
+  <div class="who">
+    <ul><li>PapaOursss</li><li>Antoine</li><li>Nathan</li><li>Léandre</li><li>Dorian</li><li>Samuel</li><li>Pashtet</li></ul>
+    <p>Soutenance du mardi 15 décembre 2026 · salle C214</p>
+  </div>
+  <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · accueil</span></div><img src="img/accueil-titre.jpg" alt="Le mur de jaquettes de l'accueil"></div>
+  <aside class="notes"><p>Bonjour à tous. Nous sommes l'équipe SteamLens, sept personnes.</p></aside>
+</section>
+
+<!-- 2 · parcours -->
+<section class="slide agenda" data-seg="0">
+  <h2>Sept voix en dix-huit minutes, la démo au milieu</h2>
+  <div class="line">
+    <div class="seg" style="--min:1.83"><b>But</b><span>PapaOursss</span><em>2 min</em></div>
+    <div class="seg" style="--min:1.83"><b>Équipe</b><span>Antoine</span><em>2 min</em></div>
+    <div class="seg" style="--min:4.5"><b>Architecture</b><span>Nathan</span><em>4 min 30</em></div>
+    <div class="grp" style="--min:7.69">
+      <p class="brace">Démo en direct</p>
+      <div class="in">
+        <div class="seg demo" style="--min:1.83"><b>Prix</b><span>Léandre</span><em>2 min</em></div>
+        <div class="seg demo" style="--min:1.83"><b>Cartes</b><span>Dorian</span><em>2 min</em></div>
+        <div class="seg demo" style="--min:2.25"><b>Joueurs</b><span>Samuel</span><em>2 min 15</em></div>
+        <div class="seg demo" style="--min:1.78"><b>Jeux</b><span>Pashtet</span><em>2 min</em></div>
+      </div>
+    </div>
+    <div class="seg" style="--min:1.83"><b>Bilan</b><span>Antoine</span><em>2 min</em></div>
+  </div>
+  <div class="key"><p><i></i>sur diapos</p><p><i class="d"></i>sur le site, en direct</p></div>
+  <aside class="notes"><p>Voici notre parcours.</p><p>Je vous explique pourquoi nous avons fait ce site.</p></aside>
+</section>
+
+<!-- 3 · questions -->
+<section class="slide" data-seg="0">
+  <h2>Chaque question a le graphique qui lui répond</h2>
+  <div class="qgrid">
+    <div class="qcard" data-step="1"><div class="lab"><h3>Ce qui se joue</h3><p>une mosaïque</p></div><div class="vis"><img src="img/q-joueurs.jpg" alt="Mosaïque des jeux les plus joués"></div></div>
+    <div class="qcard" data-step="1"><div class="lab"><h3>Où</h3><p>une carte</p></div><div class="vis"><img src="img/q-ou.png" alt="Carte des genres par pays"></div></div>
+    <div class="qcard" data-step="2"><div class="lab"><h3>À quel prix</h3><p>des barres</p></div><div class="vis"><div class="duel"><p><span>Epic</span><i style="--v:50%">4,99 $</i></p><p class="s"><span>Steam</span><i style="--v:100%">9,99 $</i></p><small>PAYDAY 2</small></div></div></div>
+    <div class="qcard" data-step="2"><div class="lab"><h3>Depuis quand</h3><p>une courbe</p></div><div class="vis"><img class="fit" src="img/q-depuis.png" alt="Joueurs connectés de PAYDAY 2 depuis 2013, pic en 2017"></div></div>
+  </div>
+  <aside class="notes"><p>Le cours demande de créer des tableaux de bord à partir de données de natures différentes. Les visuels doivent être lisibles. Il faut aussi justifier une architecture et écrire un plan.</p><p>Nous avons choisi Steam, la boutique de jeux vidéo sur ordinateur. Ses données sont publiques et variées : prix, joueurs, avis, tags, pays.</p><p>Notre question tient en une phrase, écrite en tête de notre backlog : montrer, sur une carte et des graphiques interactifs, ce qui se joue sur Steam, où, à quel prix, et depuis quand.</p><p>Chaque mot correspond à une famille de vues. Ce qui se joue : les joueurs connectés. Où : les cartes par pays. À quel prix : les prix par pays. Depuis quand : les historiques et les sorties.</p></aside>
+</section>
+
+<!-- 4 · publics et contraintes -->
+<section class="slide" data-seg="0">
+  <h2>Des données gratuites suffisent, sans garder de pseudo</h2>
+  <div class="pub">
+    <div class="panel" data-step="1"><span class="n">POUR QUI</span><h3>Le jury</h3><p>comprendre en dix secondes</p></div>
+    <div class="panel" data-step="1"><span class="n">POUR QUI</span><h3>Les joueurs curieux</h3><p>trouver un jeu</p></div>
+    <div class="panel" data-step="1"><span class="n">POUR QUI</span><h3>Les studios indépendants</h3><p>se situer</p></div>
+  </div>
+  <p class="cons-t" data-step="2">Nos contraintes</p>
+  <div class="cons">
+    <span class="chip" data-step="2">Sources gratuites</span>
+    <span class="chip" data-step="2">Aucun joueur nommé</span>
+    <span class="chip" data-step="2">Données par notre API</span>
+    <span class="chip hotc" data-step="3">Sources listées et datées</span>
+  </div>
+  <aside class="notes"><p>Nous visons d'abord vous, le jury : comprendre en dix secondes, avec de vraies données. Puis des joueurs curieux. Et, c'est notre lecture, des développeurs indépendants.</p><p>Nos contraintes étaient claires. Uniquement des données gratuites. Aucun pseudo, aucun identifiant de joueur écrit dans la base : seulement des comptes par jeu, par pays ou par date. Un site dont les données passent toutes par notre serveur ; seules les jaquettes viennent de Steam. Et une soutenance le quinze décembre.</p><p>Notre engagement, c'est l'honnêteté. Chaque source est listée, avec la date de son dernier import. Une donnée absente est dite absente. Vous verrez que plusieurs pages l'affichent clairement.</p><p>Je passe la parole à Antoine, qui vous raconte comment nous nous sommes organisés.</p></aside>
+</section>
+
+<!-- 5 · backlog -->
+<section class="slide" data-seg="1">
+  <h2>Le backlog vit dans le dépôt, à côté du code</h2>
+  <div class="backlog">
+    <div class="donut">
+      <svg viewBox="0 0 560 560" aria-label="50 tickets fermés sur 51"><circle class="back" cx="280" cy="280" r="250"/><circle class="fill" cx="280" cy="280" r="250" stroke-dasharray="1539.6 1570.8"/></svg>
+      <div class="mid"><span class="big">50</span><p>tickets fermés sur 51</p></div>
+    </div>
+    <div class="versions">
+      <div class="v" data-step="1"><b>v1</b><h3>Ça s'affiche</h3></div>
+      <div class="v" data-step="2"><b>v2</b><h3>Le monde entier</h3></div>
+      <div class="v" data-step="3"><b>v3</b><h3>Bonus de soutenance</h3></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Nous étions sept, avec un calendrier court. Il fallait une organisation simple, et la même pour tous.</p><p>Notre outil de gestion de projet, c'est un backlog en Markdown, dans le dépôt Git, à côté du code. Un fichier par ticket, retiré une fois fermé. Chaque ticket a une priorité, un effort estimé et un responsable. Cinquante tickets, de T-01 à T-50, sont fermés. Un cinquante et unième, ouvert le treize décembre, reste à faire.</p><p>Trois versions les regroupent.</p></aside>
+</section>
+
+<!-- 6 · branches -->
+<section class="slide" data-seg="1">
+  <h2>Une branche par sujet, des règles courtes pour tous</h2>
+  <div class="flux">
+    <div class="node"><h3>Ticket</h3><p>en Markdown</p></div><div class="ar">→</div>
+    <div class="node"><h3>Branche</h3><p>une par sujet</p></div><div class="ar">→</div>
+    <div class="node"><h3>Petits commits</h3><p>en français</p></div><div class="ar">→</div>
+    <div class="node last"><h3>Fusion</h3><p>develop</p></div>
+  </div>
+  <div class="stats">
+    <div class="panel" data-step="1"><span class="big">300</span><p>lignes par fichier, au plus</p></div>
+    <div class="panel" data-step="1"><span class="big">30</span><p>lignes par fonction</p></div>
+    <div class="panel" data-step="2"><span class="big">360+</span><p>commits en deux mois</p></div>
+  </div>
+  <aside class="notes"><p>Nous avons aussi des règles de code communes, écrites dans un fichier court. Trois cents lignes au plus par fichier. Trente lignes au plus par fonction. Jamais de travail direct sur les branches principales : une branche par sujet, des petits commits, un message court en français, puis une fusion.</p><p>L'historique Git compte plus de trois cent soixante commits, du seize octobre au treize décembre.</p></aside>
+</section>
+
+<!-- 7 · équipe -->
+<section class="slide" data-seg="1">
+  <h2>Chacun a pris sa part du site</h2>
+  <div class="team">
+    <div class="panel"><div class="who"><i style="--c:#3987e5">L</i><h3>Léandre</h3></div><p>accueil, recherche globale, comparateur de boutiques, code des notes RAWG</p></div>
+    <div class="panel"><div class="who"><i style="--c:#d95926">D</i><h3>Dorian</h3></div><p>carte des prix par pays</p></div>
+    <div class="panel"><div class="who"><i style="--c:#199e70">S</i><h3>Samuel</h3></div><p>course des joueurs, évolution des genres, Sankey</p></div>
+    <div class="panel"><div class="who"><i style="--c:#d55181">P</i><h3>Pashtet</h3></div><p>jeux similaires, mots des avis, avis Steam, code Twitch et studios</p></div>
+    <div class="panel"><div class="who"><i style="--c:#9085e9">N</i><h3>Nathan</h3></div><p>base partagée, accueil en mur, nouveau design, connexion Steam</p></div>
+    <div class="panel"><div class="who"><i style="--c:#c98500">A</i><h3>Antoine</h3></div><p>cartes des genres et du pouvoir d'achat, comparateur de jeux, performance, rendu</p></div>
+    <div class="panel"><div class="who"><i style="--c:#e66767">P</i><h3>PapaOursss</h3></div><p>socle du back et du front</p></div>
+    <div class="panel next" data-step="1"><b>ENSUITE</b><p>Nathan présente l'architecture</p></div>
+  </div>
+  <aside class="notes"><p>Qui a fait quoi, d'après cet historique. Léandre, le tableau de bord de l'accueil, la recherche globale, le comparateur de prix entre boutiques et le code des notes RAWG, pas encore importées. Dorian, la carte des prix par pays. Samuel, la course des joueurs, le streamgraph des genres et le Sankey. Pashtet, les jeux similaires, les mots des avis, les avis Steam, et le code de Twitch et des studios. Nathan, la base partagée, l'accueil en mur de jeux, les pages du nouveau design et la connexion Steam. Moi, les cartes de genres et de pouvoir d'achat, le comparateur de jeux, la performance, et les documents du rendu. PapaOursss a lancé le socle du back et du front.</p><p>La suite de la présentation est faite par Nathan : l'architecture.</p></aside>
+</section>
+
+<!-- 8 · cinq étapes -->
+<section class="slide" data-seg="2">
+  <h2>Une donnée traverse cinq étapes avant d'être un graphique</h2>
+  <div class="steps5">
+    <div class="st"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="10" ry="22"/><path d="M10 32h44"/></svg><span>1</span><b>Sources</b><p>Steam, et d'autres services gratuits</p></div>
+    <div class="gap">→</div>
+    <div class="st"><svg viewBox="0 0 64 64"><path d="M32 8v32M20 28l12 12 12-12M10 54h44"/></svg><span>2</span><b>Imports</b><p>une commande par source</p></div>
+    <div class="gap">→</div>
+    <div class="st"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="15" rx="19" ry="7"/><path d="M13 15v34c0 4 8.5 7 19 7s19-3 19-7V15M13 32c0 4 8.5 7 19 7s19-3 19-7"/></svg><span>3</span><b>Base</b><p>SQLite, une clé par jeu</p></div>
+    <div class="gap">→</div>
+    <div class="st"><svg viewBox="0 0 64 64"><path d="M24 10c-6 0-8 3-8 8v6c0 4-2 6-6 8 4 2 6 4 6 8v6c0 5 2 8 8 8M40 10c6 0 8 3 8 8v6c0 4 2 6 6 8-4 2-6 4-6 8v6c0 5-2 8-8 8"/></svg><span>4</span><b>API</b><p>Django REST Framework</p></div>
+    <div class="gap">→</div>
+    <div class="st"><svg viewBox="0 0 64 64"><rect x="7" y="11" width="50" height="42" rx="5"/><path d="M7 23h50M17 42l8-9 8 6 11-13"/></svg><span>5</span><b>Site</b><p>Nuxt et ECharts</p></div>
+  </div>
+  <aside class="notes"><p>Je vous explique le trajet d'une donnée, de la source jusqu'au graphique, en cinq étapes.</p></aside>
+</section>
+
+<!-- 9 · sources -->
+<section class="slide" data-seg="2" data-rail="1">
+  <h2>Dix-sept sources sont codées, neuf remplissent la base</h2>
+  <div class="src">
+    <div class="panel" data-step="1">
+      <h3>Steam <small>6</small></h3>
+      <div class="chips"><span class="chip">API officielle</span><span class="chip">boutique</span><span class="chip">avis</span><span class="chip">enquête matériel</span><span class="chip">SteamSpy</span><span class="chip">SteamCharts</span></div>
+      <p class="tally"><b>6</b>sur 6 dans la base</p>
+    </div>
+    <div class="panel" data-step="2">
+      <h3>Ailleurs <small>8</small></h3>
+      <div class="chips"><span class="chip off">IGDB</span><span class="chip off">RAWG</span><span class="chip off">Twitch</span><span class="chip off">IsThereAnyDeal</span><span class="chip off">Wikidata</span><span class="chip">Banque mondiale</span><span class="chip off">Google Trends</span><span class="chip">taux de la BCE</span></div>
+      <p class="tally"><b>2</b>sur 8 dans la base</p>
+    </div>
+    <div class="panel" data-step="3">
+      <h3>Et encore <small>3</small></h3>
+      <div class="chips"><span class="chip">Kaggle · 5 jeux de données</span><span class="chip direct">CheapShark</span><span class="chip direct">GamerPower</span></div>
+      <p class="tally"><b>1</b>dans la base, 2 lues en direct</p>
+    </div>
+  </div>
+  <div class="row" style="gap:44px;margin-top:40px" data-step="3">
+    <p class="row" style="align-items:center;gap:14px;font-size:30px"><span class="chip" style="font-size:26px;padding:6px 18px">source</span> dans la base</p>
+    <p class="row" style="align-items:center;gap:14px;font-size:30px"><span class="chip off" style="font-size:26px;padding:6px 18px">source</span> rien d'importé à ce jour</p>
+    <p class="row" style="align-items:center;gap:14px;font-size:30px"><span class="chip direct" style="font-size:26px;padding:6px 18px">source</span> lue en direct, rien de stocké</p>
+  </div>
+  <aside class="notes"><p>Première étape, les sources. Le code contient un client ou un import pour dix-sept sources, en comptant Kaggle pour une seule, alors qu'il apporte cinq jeux de données. Côté Steam : l'API officielle, la boutique, les avis, l'enquête matériel, SteamSpy et SteamCharts. Côté autres : IGDB, RAWG, Twitch, IsThereAnyDeal, Wikidata, la Banque mondiale, Google Trends et les taux de change de la Banque centrale européenne. Deux autres sont lues en direct, sans rien stocker : CheapShark pour les promotions, GamerPower pour les jeux offerts. Six n'ont rien apporté à ce jour. Neuf remplissent donc la base.</p></aside>
+</section>
+
+<!-- 10 · imports -->
+<section class="slide" data-seg="2" data-rail="2">
+  <h2>Relancer un import ne crée aucun doublon</h2>
+  <div class="imports">
+    <div class="cad panel" style="padding:20px 40px">
+      <p><span>Chaque heure</span><span class="dots"><i></i><i></i></span></p>
+      <p><span>Chaque nuit</span><span class="dots"><i></i></span></p>
+      <p><span>Chaque jour</span><span class="dots"><i></i><i></i></span></p>
+      <p><span>Chaque semaine</span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+      <p><span>Chaque mois</span><span class="dots"><i></i><i></i><i></i></span></p>
+    </div>
+    <div class="guar">
+      <div class="panel" data-step="1"><b>Il met à jour</b><p>contraintes d'unicité, paquets de 500, une transaction par paquet</p></div>
+      <div class="panel" data-step="2"><b>Il échoue seul</b><p>l'échec est tracé, les autres continuent</p></div>
+      <div class="panel" data-step="3"><b>Sans clé, il est sauté</b><p>les clés restent hors de git</p></div>
+      <div class="panel" data-step="4"><b>La plus récente gagne</b><p>quand deux sources disent le même champ</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Deuxième étape, les imports. Une commande par source : dix-neuf commandes d'import. Un planificateur, à part, lance quinze tâches. Toutes les heures pour les joueurs connectés et Twitch. Chaque nuit pour SteamSpy. Puis chaque jour, semaine ou mois pour les autres. Un import qui plante est tracé, et les autres continuent. Chaque passage laisse une ligne de suivi, visible sur la page Sources.</p><p>Un import relancé ne crée pas de doublons. Des contraintes d'unicité font qu'il met à jour. Les écritures se font par paquets de cinq cents, une transaction par paquet. Les clés d'API se lisent dans un fichier d'environnement ignoré par git : une source sans clé est simplement sautée. Et quand deux sources renseignent le même champ, la donnée la plus récente gagne.</p></aside>
+</section>
+
+<!-- 11 · base -->
+<section class="slide" data-seg="2" data-rail="3">
+  <h2>L'identifiant Steam relie toutes les données d'un jeu</h2>
+  <div class="base">
+    <svg viewBox="0 0 800 640" aria-label="Le catalogue, les prix, les joueurs, les avis et les voisins sont reliés par l'appid Steam">
+      <g class="ln"><line x1="400" y1="330" x2="400" y2="70"/><line x1="400" y1="330" x2="700" y2="190"/><line x1="400" y1="330" x2="610" y2="560"/><line x1="400" y1="330" x2="190" y2="560"/><line x1="400" y1="330" x2="100" y2="190"/></g>
+      <g class="sat"><rect x="290" y="38" width="220" height="64" rx="14"/><text x="400" y="82">catalogue</text>
+        <rect x="620" y="158" width="160" height="64" rx="14"/><text x="700" y="202">prix</text>
+        <rect x="520" y="528" width="180" height="64" rx="14"/><text x="610" y="572">joueurs</text>
+        <rect x="100" y="528" width="180" height="64" rx="14"/><text x="190" y="572">avis</text>
+        <rect x="20" y="158" width="160" height="64" rx="14"/><text x="100" y="202">voisins</text></g>
+      <g class="core"><circle cx="400" cy="330" r="112"/><text x="400" y="320" font-size="46">appid</text><text x="400" y="372" font-size="46">Steam</text></g>
+    </svg>
+    <div class="vol">
+      <p data-step="1"><b>144 256</b><span>jeux</span></p>
+      <p data-step="1"><b>258 637</b><span>prix relevés dans 44 pays</span></p>
+      <p data-step="1"><b>178 386</b><span>relevés de joueurs, pour 562 jeux</span></p>
+      <p data-step="1"><b>905 390</b><span>voisins de jeux précalculés</span></p>
+      <p class="zero" data-step="2"><b>0</b><span>auteur, SteamID ou pseudo</span></p>
+    </div>
+  </div>
+  <aside class="notes"><p>Troisième étape, la base. Une base SQLite, cinq applications Django pour les données, pour le catalogue, les prix, les joueurs, les pays et le suivi des imports, et une clé commune : l'identifiant Steam du jeu. Aujourd'hui, nous avons cent quarante-quatre mille jeux, deux cent cinquante-huit mille prix relevés dans quarante-quatre pays, cent soixante-dix-huit mille relevés de joueurs pour cinq cent soixante-deux jeux, et neuf cent mille voisins de jeux précalculés. Tous les comptes sont agrégés : aucune table de données ne contient d'auteur, de SteamID ni de pseudo. Nous avons choisi SQLite parce qu'elle démarre sans rien installer. Pour que chacun puisse travailler, une base déjà remplie, cent vingt-six mégaoctets compressés, se télécharge au premier lancement.</p></aside>
+</section>
+
+<!-- 12 · api et site -->
+<section class="slide" data-seg="2" data-rail="4,5">
+  <h2>Toutes les données passent par notre API</h2>
+  <div class="apisite">
+    <div class="panel" data-step="1">
+      <h3>API</h3>
+      <ul><li>44 chemins, plus les routes des jeux</li><li>documentation générée</li><li>statistiques gardées une heure, périmées à chaque import</li><li>treemap, réseau et streamgraph précalculés</li></ul>
+    </div>
+    <div class="json" data-step="2"><span>→</span>JSON</div>
+    <div class="panel" data-step="2">
+      <h3>Site</h3>
+      <ul><li>Nuxt, Tailwind, ECharts</li><li>32 composants de graphiques</li><li>une seule source de couleurs</li><li>chargement, erreur, absence de données : toujours dits</li></ul>
+    </div>
+  </div>
+  <p class="band" data-step="3"><b>podman</b> lance trois conteneurs, serveur, planificateur et site : un montage de développement, pas de production</p>
+  <aside class="notes"><p>Quatrième étape, l'API. Django REST Framework : quarante-quatre chemins déclarés, plus les routes des jeux, et une documentation interactive générée automatiquement. Les réponses des statistiques sont gardées une heure en mémoire, et tout nouvel import les rend périmées. Les calculs les plus lourds sont précalculés : le treemap des genres, le réseau des tags et le streamgraph.</p><p>Cinquième étape, le site. Nuxt, Tailwind et ECharts pour les graphiques. Trente-deux composants de graphiques. Une seule source de couleurs, partagée par Tailwind et ECharts. Toutes les données passent par notre API ; seules les jaquettes sont chargées chez Steam. Et un bloc commun qui gère le chargement, l'erreur avec un bouton Réessayer, et l'absence de données : aucun graphique n'est vide en silence.</p><p>Le tout se lance avec podman, en trois conteneurs : le serveur, le planificateur, le site. Attention : ce sont des conteneurs de développement. Le site tourne avec le serveur de développement de Nuxt. Nous ne prétendons pas avoir une architecture de production.</p></aside>
+</section>
+
+<!-- 13 · code -->
+<section class="slide" data-seg="2">
+  <h2>Une source s'ajoute avec un client et une commande</h2>
+  <div class="code">
+<pre>backend/
+  catalog/ pricing/
+  players/ geography/       <em>un domaine chacun</em>
+  ingestion/
+    sources/&lt;source&gt;/       <em>un client par source</em>
+    management/commands/    <em>une commande par import</em>
+    scheduling/schedule.py  <em>toute la cadence</em>
+frontend/app/
+  components/charts/        <em>32 graphiques</em>
+  utils/palettes.ts         <em>les couleurs</em></pre>
+    <div class="side">
+      <span class="big">377</span>
+      <p>fonctions de test côté serveur, sans réseau</p>
+      <div class="panel" data-step="1"><p><b>Documenté</b> : API générée, modèle de données dans docs/donnees.md</p></div>
+      <div class="panel" data-step="2" style="border-color:var(--coral)"><p class="muted">Aucun test automatique côté site.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Côté qualité, trois cent soixante-dix-sept fonctions de test côté serveur, avec des réponses d'API enregistrées pour ne pas dépendre du réseau. Il n'y a pas de test automatique côté site. Le code se découpe par domaine : une source s'ajoute avec un client et une commande.</p></aside>
+</section>
+
+<!-- 14 · limites -->
+<section class="slide" data-seg="2">
+  <h2>Deux limites restent : le froid, et des imports jamais lancés</h2>
+  <div class="lim">
+    <div class="panel" data-step="1">
+      <span class="big">3 à 27 s</span>
+      <p>à froid, pour les requêtes lourdes. Un script chauffe le cache.</p>
+      <div class="cmp"><p><span>à froid</span><i style="--v:100%"></i></p><p class="ok"><span>cache chauffé</span><i style="--v:5%"></i></p></div>
+    </div>
+    <div class="panel" data-step="2">
+      <h3>Jamais exécutés pour cette base</h3>
+      <div class="chips"><span class="chip off">IsThereAnyDeal</span><span class="chip off">Wikidata</span><span class="chip off">Twitch</span><span class="chip off">Google Trends</span><span class="chip off">IGDB</span><span class="chip off">RAWG</span><span class="chip off">pays des profils</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Il y a deux limites que je dois vous dire. D'abord, à froid, les requêtes lourdes lisent un fichier de cinq cent quarante-deux mégaoctets : de trois à vingt-sept secondes pour les plus longues. Nous lançons un script de chauffe du cache avant de passer devant vous. Ensuite, certains imports sont écrits et planifiés, mais n'ont pas tourné pour la base de la soutenance : IsThereAnyDeal, Wikidata, Twitch, Google Trends, mais aussi IGDB, RAWG et les pays des profils. Les pages concernées le disent.</p><p>Léandre va maintenant vous montrer le site.</p></aside>
+</section>
+
+<!-- 15 · accueil -->
+<section class="slide shot" data-seg="3">
+  <h2>La surface de chaque jeu suit son nombre de joueurs</h2>
+  <div class="win" style="width:1390px"><div class="top"><i></i><i></i><i></i><span>steamlens · accueil</span></div><img src="img/accueil.jpg" alt="L'accueil : Counter-Strike et Dota 2 occupent la moitié de l'écran"></div>
+  <aside class="notes"><p>Je commence la démonstration par l'accueil. Voici le mur de jaquettes. La surface de chaque jeu est proportionnelle à son nombre de joueurs connectés. Les plus joués dominent l'écran, et on voit d'un coup d'œil l'écart d'échelle. Le nombre exact est écrit sur chaque tuile, parce qu'une surface se compare moins précisément qu'une longueur.</p><p>Autour du mur : des chiffres clés, la courbe du jeu numéro un, les jeux offerts en ce moment, une pépite du jour, et une carte du prix moyen. Un clic sur une tuile ouvre la fiche du jeu, et la recherche de l'en-tête s'ouvre avec la touche slash.</p></aside>
+</section>
+
+<!-- 16 · prix par pays -->
+<section class="slide" data-seg="3">
+  <h2>PAYDAY 2 n'a pas le même prix partout</h2>
+  <div class="pair" style="grid-template-columns:1fr 400px">
+    <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · prix de PAYDAY 2 par pays</span></div><div style="position:relative"><img src="img/prix-pays.png" alt="Carte du prix de PAYDAY 2 par pays, de 4,23 à 10,09 euros"><i class="pin b" style="left:83%;top:58%"><small>Indonésie</small></i><i class="pin" style="left:59.5%;top:35.5%"><small>Israël</small></i></div></div>
+    <div class="info mid">
+      <div class="stat b" data-step="1"><span class="big">4,23 €</span><p>en Indonésie</p></div>
+      <div class="stat" data-step="2"><span class="big">10,09 €</span><p>en Israël</p></div>
+      <p class="muted" data-step="2">boutique Steam, pays par pays</p>
+    </div>
+  </div>
+  <aside class="notes"><p>Maintenant, le comparateur de prix. Je prends PAYDAY 2. En haut, une carte : le prix du jeu dans chaque pays, converti en euros avec les taux de la Banque centrale européenne. Le moins cher, 4,23 euros en Indonésie. Le plus cher, 10,09 euros en Israël. Ce sont les prix de la boutique Steam, pays par pays, pas une estimation. Un même jeu ne coûte donc pas la même chose partout.</p></aside>
+</section>
+
+<!-- 17 · boutiques -->
+<section class="slide shot" data-seg="3">
+  <h2>En promotion, Epic vend PAYDAY 2 moitié moins cher</h2>
+  <div class="win" style="width:1480px"><div class="top"><i></i><i></i><i></i><span>steamlens · comparateur de boutiques</span></div><img src="img/boutiques.png" alt="Huit boutiques comparées : Epic à 4,99 dollars, Steam à 9,99"></div>
+  <div class="badge" style="left:1380px;top:268px" data-step="1">−50 %</div>
+  <aside class="notes"><p>Plus bas, le comparatif des boutiques. Sur Steam, PAYDAY 2 est à 9,99 dollars américains. Sur Epic, il est à 4,99 dollars. Huit boutiques sont comparées. Cette partie interroge un service extérieur, CheapShark, en direct : elle a besoin du réseau. Sans réseau, la carte reste là, seul ce comparatif se vide. Ce sont les prix du moment, pas un historique. L'historique des prix est vide dans notre base, car l'import n'a pas tourné, et je ne vous le montre pas.</p><p>Dorian continue avec les cartes.</p></aside>
+</section>
+
+<!-- 18 · prix moyen -->
+<section class="slide" data-seg="4">
+  <h2>La Suisse paie plus du double de l'Indonésie</h2>
+  <div class="pair" style="grid-template-columns:1fr 400px">
+    <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · prix moyen d'un jeu par pays</span></div><div style="position:relative"><img src="img/prix-moyen.png" alt="Carte du prix moyen d'un jeu par pays"><i class="pin" style="left:52%;top:24.7%"><small>Suisse</small></i><i class="pin b" style="left:82.5%;top:59%"><small>Indonésie</small></i></div></div>
+    <div class="info mid">
+      <div class="stat" data-step="1"><span class="big">22,93 €</span><p>en Suisse</p></div>
+      <div class="stat b" data-step="1"><span class="big">9,91 €</span><p>en Indonésie</p></div>
+      <p class="muted" data-step="2">environ 820 mêmes jeux comparés</p>
+    </div>
+  </div>
+  <aside class="notes"><p>Voici trois cartes, et je commence par préciser une chose : aucune n'est une carte des joueurs. Steam ne dit pas d'où vient un joueur.</p><p>Première carte, le prix moyen par pays. Plus le ton ressort du fond, plus le prix moyen d'un jeu est élevé, converti en euros. Elle repose sur plus de deux cent trente mille prix convertis en euros, dans trente et un pays. Les États-Unis ne se comparent pas : leur moyenne porte sur tout le catalogue. Les pays sans valeur sont distingués des pays à faible valeur, avec une case « pas de relevé » dans la légende. Une carte donne beaucoup de place aux grands pays ; la valeur exacte est dans l'infobulle.</p></aside>
+</section>
+
+<!-- 19 · genres -->
+<section class="slide" data-seg="4">
+  <h2>Chaque pays couvert a son genre surreprésenté</h2>
+  <div class="pair france" style="grid-template-columns:1fr 600px">
+    <div>
+      <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · genre par pays</span></div><img src="img/genres.png" alt="Carte du genre le plus surreprésenté par pays"></div>
+      <ul class="legend" style="margin-top:22px"><li style="--c:#3987e5">Action</li><li style="--c:#d95926">Aventure</li><li style="--c:#199e70">Accès anticipé</li><li style="--c:#c98500">Gratuit</li><li style="--c:#d55181">Massivement multijoueur</li><li style="--c:#0ca30c">RPG</li><li style="--c:#9085e9">Course</li><li style="--c:#e66767">Simulation</li></ul>
+    </div>
+    <div class="panel" data-step="1">
+      <h3>En France</h3>
+      <div class="b"><span>Simulation <b>×1,25</b></span><i style="--v:100%"></i></div>
+      <div class="b"><span>Course <b>×1,19</b></span><i style="--v:95%"></i></div>
+      <div class="b"><span>Accès anticipé <b>×1,17</b></span><i style="--v:94%"></i></div>
+      <div class="b"><span>RPG <b>×1,14</b></span><i style="--v:91%"></i></div>
+      <p class="note muted">par rapport à la moyenne mondiale, déduit de la langue des avis</p>
+    </div>
+  </div>
+  <aside class="notes"><p>Deuxième carte, les genres. Pour chaque pays, on affiche le genre le plus surreprésenté par rapport à la moyenne mondiale, et non le genre le plus joué : sinon, ce serait « Action » partout. Attention, c'est une approximation, et la page l'explique. Le pays est déduit de la langue des avis, et non de la localisation du joueur. Par exemple, le chinois simplifié est rattaché à la Chine seule. Je clique sur la France : on voit ses genres les plus marqués. Chaque genre a sa teinte, reprise dans la légende.</p></aside>
+</section>
+
+<!-- 20 · voisinages -->
+<section class="slide" data-seg="4">
+  <h2>Deux jeux proches partagent leurs tags</h2>
+  <div class="pair" style="grid-template-columns:990px 1fr">
+    <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · carte des jeux</span></div><img src="img/voisinages.svg" alt="3 000 jeux placés selon leurs tags, trois voisinages entourés"></div>
+    <div class="info mid">
+      <ul class="vois"><li style="--c:#ffc53d" data-step="1"><b>Assetto Corsa</b>rFactor 2, iRacing, RaceRoom</li><li style="--c:#ff8a7a" data-step="2"><b>Stardew Valley</b>Coral Island, Fields of Mistria</li><li style="--c:#ffffff" data-step="3"><b>Team Fortress 2</b>Apex Legends, Paladins</li></ul>
+      <p class="muted" style="font-size:30px;margin-top:20px">3 000 jeux : seule la distance compte.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>Troisième carte, les jeux : trois mille, placés selon leurs tags. Près d'Assetto Corsa, des simulations de course. Près de Stardew Valley, des jeux de ferme. Près de Team Fortress 2, des jeux de tir. Les axes n'ont pas d'unité.</p><p>Samuel enchaîne avec les joueurs et les pépites.</p></aside>
+</section>
+
+<!-- 21 · course -->
+<section class="slide shot" data-seg="5">
+  <h2>La course rejoue le classement depuis 2012</h2>
+  <div class="win" style="width:1560px;align-self:flex-start"><div class="top"><i></i><i></i><i></i><span>steamlens · course des joueurs</span></div><img src="img/course.png" alt="Classement des jeux les plus joués en novembre 2024, Counter-Strike en tête"></div>
+  <ul class="legend" style="margin-top:28px;align-self:flex-start"><li style="--c:#3987e5">Action</li><li style="--c:#199e70">Animation et modélisation</li><li style="--c:#0ca30c">Indépendant</li></ul>
+  <p class="muted" style="margin-top:14px;align-self:flex-start;font-size:30px">Ici, novembre 2024. L'historique ne porte que sur 562 jeux, par nos relevés et SteamCharts.</p>
+  <aside class="notes"><p>Je vous montre trois vues sur la popularité et les relations entre jeux.</p><p>D'abord, la course des jeux les plus joués. C'est un classement en barres horizontales, mois par mois, depuis 2012. Je lance la lecture animée. Regardez les barres : elles changent de place quand un jeu en dépasse un autre. Les couleurs suivent le genre. Le passé vient de SteamCharts, le présent de nos relevés toutes les heures. L'animation sert à la soutenance, mais l'information est aussi dans l'onglet « Rangs », en courbes croisées, qui montre les changements de place sans animation. Limite à dire : l'historique de joueurs ne porte que sur cinq cent soixante-deux jeux. Steam ne fournit pas cet historique : nous le reconstituons par des relevés réguliers et par SteamCharts.</p></aside>
+</section>
+
+<!-- 22 · pépites -->
+<section class="slide" data-seg="5">
+  <h2>Un jeu noté sur trois est une pépite</h2>
+  <div class="pair" style="grid-template-columns:1080px 1fr">
+    <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · chercheur de pépites</span></div><img src="img/pepites.png" alt="Nuage prix contre avis positifs, les pépites en jaune en haut à gauche"></div>
+    <div class="info mid">
+      <div class="ratio" style="border:0;padding:0" data-step="1"><span class="big">10 826</span><p>sur 30 816</p></div>
+      <ul class="fam" data-step="2"><li style="--c:#ffc53d">15 € au plus</li><li style="--c:#ffc53d">85 % d'avis positifs</li><li style="--c:#ffc53d">500 000 propriétaires au plus</li></ul>
+      <p class="muted" style="font-size:30px" data-step="3">La page en affiche 600.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>Ensuite, le chercheur de pépites : le prix en abscisse, la part d'avis positifs en ordonnée. Une pépite, en jaune, coûte quinze euros au plus, a quatre-vingt-cinq pour cent d'avis positifs et reste peu connue. Nous ne jugeons que les jeux d'au moins cinquante avis. Il y en a plus de dix mille, un sur trois ; la page en affiche six cents. C'est un repère, pas un verdict.</p></aside>
+</section>
+
+<!-- 23 · tags -->
+<section class="slide" data-seg="5">
+  <div class="pair" style="grid-template-columns:840px 1fr">
+    <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · réseau des tags</span></div><img src="img/tags.png" alt="Graphe des 150 tags, une couleur et un nom par famille"></div>
+    <div class="info">
+      <h2>Les tags liés forment des familles de jeux</h2>
+      <ul class="fam" style="margin-top:-12px"><li style="--c:#3987e5">Action, aventure</li><li style="--c:#d95926">Horreur</li><li style="--c:#199e70">Détente, casse-tête</li><li style="--c:#c98500">Récit, anime</li><li style="--c:#d55181">2D, pixel</li><li style="--c:#0ca30c">Stratégie</li><li style="--c:#9085e9">RPG, fantasy</li><li style="--c:#e66767">Simulation</li><li style="--c:#6a70d6">Tir, multijoueur</li></ul>
+      <p class="muted" style="font-size:30px">150 tags : des relations, pas des quantités.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>Enfin, le réseau des tags. Cent cinquante tags, reliés quand ils vont ensemble sur les mêmes jeux. Les couleurs sont des groupes de tags qui forment une famille, détectés par une méthode de communautés. On peut déplacer et zoomer pour explorer une famille de tags. Ce graphe montre des relations, pas des quantités. Nous nous sommes limités à cent cinquante tags : au-delà de quelques centaines de nœuds, un graphe de ce type devient illisible.</p><p>Pashtet vous présente la dernière série de pages.</p></aside>
+</section>
+
+<!-- 24 · similaires -->
+<section class="slide shot" data-seg="6">
+  <h2>Les tags suffisent à proposer dix jeux proches</h2>
+  <div class="win" style="width:1680px"><div class="top"><i></i><i></i><i></i><span>steamlens · fiche de PAYDAY 2 · « Si vous aimez ce jeu… »</span></div><img src="img/similaires.png" alt="Dix jeux proches de PAYDAY 2 avec leur pourcentage de ressemblance"></div>
+  <div class="chain">
+    <div class="st" data-step="1"><b>Des tags</b><p>pondérés par les votes</p></div><div class="ar" data-step="1">→</div>
+    <div class="st" data-step="1"><b>Une distance</b><p>les dix voisins les plus proches</p></div><div class="ar" data-step="1">→</div>
+    <div class="st" data-step="1"><b>90 000 jeux</b><p>recalculés chaque semaine, sans modèle génératif</p></div>
+  </div>
+  <aside class="notes"><p>Je termine la démonstration avec deux pages.</p><p>Première page, la fiche de PAYDAY 2, et le bloc « Si vous aimez ce jeu… ». On y voit dix jeux proches, cliquables, avec un pourcentage de ressemblance et les tags qu'ils ont en commun. Le calcul est simple : chaque jeu est décrit par ses tags, pondérés par le nombre de votes, puis nous cherchons les dix voisins les plus proches. Ce sont des mathématiques classiques, pas un modèle génératif. C'est recalculé chaque semaine, pour quatre-vingt-dix mille jeux.</p></aside>
+</section>
+
+<!-- 25 · mots -->
+<section class="slide" data-seg="6">
+  <div class="pair" style="grid-template-columns:900px 1fr">
+    <div class="win"><div class="top"><i></i><i></i><i></i><span>steamlens · mots des avis · Half-Life</span></div><img src="img/mots.png" alt="Nuages de mots des avis recommandés et déconseillés de Half-Life"></div>
+    <div class="info">
+      <h2>Les mots se lisent selon le vote de l'auteur</h2>
+      <div class="ratio" data-step="1"><span class="big">40</span><p>extraits seulement, à lire avec prudence</p></div>
+      <p class="muted" data-step="2" style="font-size:32px">Pas de score de sentiment : le sens est le vote de l'auteur.</p>
+      <p class="muted" data-step="3" style="font-size:32px">La taille d'un mot suit sa fréquence.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>Deuxième page, les mots des avis, avec Half-Life. D'un côté, les mots des avis recommandés. De l'autre, ceux des avis déconseillés. La taille d'un mot suit sa fréquence : son aire suit le nombre d'avis. Les mots vides sont retirés par langue. Nous n'affichons pas un score de sentiment : le sens est simplement le vote de l'auteur, positif ou négatif. Précision importante : pour ce jeu, nous n'avons que quarante extraits d'avis, vingt de chaque côté. C'est un petit échantillon, donc à lire avec prudence. Sans jeu choisi, la page agrège tous les jeux. Les textes sont stockés sans nom d'auteur, et la page ne montre que des fréquences de mots. Un nuage de mots dit de quoi on parle, pas ce qu'on en pense : c'est pourquoi les deux côtés sont séparés.</p><p>La carte des studios existe aussi, mais en données d'exemple : nous ne la montrons pas. Je repasse la parole à Antoine pour le bilan.</p></aside>
+</section>
+
+<!-- 26 · bilan -->
+<section class="slide" data-seg="7">
+  <h2>Trois pages vides quittent le menu, quatre montrent des exemples</h2>
+  <div class="bilan">
+    <div class="panel" style="--tone:var(--lav)">
+      <h3>Livré</h3>
+      <ul><li>50 tickets fermés</li><li>25 pages au menu</li><li>17 sources</li><li>377 tests côté serveur</li><li>une page Sources</li></ul>
+    </div>
+    <div class="panel" style="--tone:var(--coral)" data-step="1">
+      <h3>Ne marche pas</h3>
+      <ul><li>3 pages retirées du menu<small>historique des prix, pays des profils, Google Trends</small></li><li>4 en données d'exemple<small>studios, Twitch contre Steam, classement Twitch, résumé de l'année</small></li><li>des blocs encore vides<small>genres, jeux jamais finis, fiches de jeu</small></li></ul>
+    </div>
+    <div class="panel" style="--tone:var(--hot)" data-step="2">
+      <h3>La suite</h3>
+      <ul><li>lancer les imports manquants</li><li>accélérer le premier appel</li><li>remettre les trois pages, une fois remplies</li><li>un seuil minimal par pays</li></ul>
+    </div>
+  </div>
+  <aside class="notes"><p>Pour finir : le bilan, les suites, et les enjeux de société.</p><p>Le bilan. Cinquante tickets fermés. Vingt-cinq pages reliées au menu. Du code pour dix-sept sources. Trois cent soixante-dix-sept tests côté serveur. Et une page Sources qui dit d'où vient chaque chiffre.</p><p>Mais voici ce qui ne marche pas. Trois pages n'avaient rien à montrer : l'historique des prix, les pays des profils et Google Trends. Nous les avons retirées du menu. Quatre affichent des données d'exemple : les studios, Twitch contre Steam, le classement Twitch et le résumé de l'année. L'import existe, mais n'a pas tourné pour la base de la soutenance. Et quelques blocs restent vides, sur les genres, les jeux jamais finis et les fiches.</p><p>Les perspectives. Faire tourner les imports manquants. Accélérer le premier appel. Remettre les trois pages une fois leurs données importées. Et ajouter un seuil minimal d'exposition des comptes par pays, qui n'existe pas aujourd'hui.</p></aside>
+</section>
+
+<!-- 27 · enjeux -->
+<section class="slide" data-seg="7">
+  <h2>La base ne garde aucun pseudo, sans se dire conforme</h2>
+  <div class="mem">
+    <div class="node"><h3>Avis Steam</h3><p>l'identifiant de l'auteur est lu</p></div><div class="ar">→</div>
+    <div class="node"><h3>En mémoire</h3><p>on compte les pays déclarés</p></div><div class="ar">→</div>
+    <div class="node vide"><h3>En base</h3><p>des totaux, aucun SteamID, aucun pseudo</p></div>
+  </div>
+  <div class="enj">
+    <div class="panel" data-step="1"><b>Review bombing</b><p>les chutes brutales d'avis sont signalées, sans en deviner la cause</p></div>
+    <div class="panel" data-step="2"><b>Biais</b><p>surtout le PC ; des prix, des langues, des studios, pas des joueurs</p></div>
+    <div class="panel" data-step="3"><b>Écologie</b><p>rien n'est mesuré</p></div>
+  </div>
+  <aside class="notes"><p>Les enjeux de société. Aucune table ne stocke de pseudo ni de SteamID. Mais soyons précis : pour compter les pays déclarés des profils, des identifiants d'auteurs d'avis passent en mémoire, sans être écrits. Une connexion Steam existe côté serveur, sans page qui l'utilise. C'est de la minimisation, pas une conformité certifiée.</p><p>Nous signalons les chutes brutales d'avis positifs, le review bombing, sans en deviner la cause. Steam, c'est surtout le jeu sur ordinateur, et nos cartes montrent des prix, des langues et des studios, pas des joueurs. Côté écologie, rien n'est mesuré.</p></aside>
+</section>
+
+<!-- 28 · questions -->
+<section class="slide end" data-seg="7">
+  <h2>Merci.<br><span>Vos questions ?</span></h2>
+  <ul>
+    <li>Chaque source est listée et datée</li>
+    <li>Une donnée absente est dite absente</li>
+    <li>Vérifier avant d'affirmer</li>
+  </ul>
+  <aside class="notes"><p>Ce que nous avons appris : vérifier avant d'affirmer. Nous avons relu notre fiche de trente points et corrigé ce qui était faux. [À compléter avant mardi, ne pas lire : les autres apprentissages de l'équipe.]</p><p>Merci. Nous sommes prêts pour vos questions.</p></aside>
+</section>
+
+</div>
+<div class="np"></div>
+<div class="help">← → naviguer · F plein écran · N notes</div>
+<script src="deck.js"></script>
+</body>
+</html>

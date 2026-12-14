@@ -84,7 +84,7 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 
 **Texte : 639 mots, environ 4:34 à 140 mots par minute.**
 
-**Écran / démo à montrer :** le schéma `docs/rendu/schemas/architecture.png` (flux des données, des sources aux graphiques) ; puis, si le temps le permet, `/sources` (liste des sources avec la date du dernier import) et `http://localhost:8000/api/docs/`. La page Sources liste plus de sources que les dix-sept annoncées : ProtonDB et REST Countries y figurent sans import dans le code, nous ne les comptons pas.
+**Écran / démo à montrer :** le schéma `docs/rendu/plan_de_conception/schemas/architecture.png` (flux des données, des sources aux graphiques) ; puis, si le temps le permet, `/sources` (liste des sources avec la date du dernier import) et `http://localhost:8000/api/docs/`. La page Sources liste plus de sources que les dix-sept annoncées : ProtonDB et REST Countries y figurent sans import dans le code, nous ne les comptons pas.
 
 **Plan B :** le schéma est une image, sans réseau. Si `/api/docs/` ne répond pas, ne pas insister ; la capture `docs/rendu/captures/18-sources.png` remplace `/sources`.
 
@@ -194,7 +194,7 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 
 **Texte : 283 mots, environ 2:01 à 140 mots par minute.**
 
-**Écran / démo à montrer :** `/sources` (sources, licences, limites, dernière date d'import) ou `docs/rendu/fiche_enjeux_societaux.docx`. Pas de démo.
+**Écran / démo à montrer :** `/sources` (sources, licences, limites, dernière date d'import) ou `docs/rendu/enjeux/fiche_enjeux_societaux.docx`. Pas de démo.
 
 **Plan B :** capture `docs/rendu/captures/18-sources.png`.
 
@@ -221,7 +221,7 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 Chaque réponse est tirée du dépôt ; le fichier ou la page qui la prouve est entre parenthèses. Les questions marquées « piège » reçoivent une réponse franche.
 
 **1. Pourquoi SQLite et pas PostgreSQL ?** (Nathan)
-Pour démarrer sans rien installer : un fichier, et une base déjà remplie téléchargée au premier lancement. PostgreSQL était prévu « si ça rame » ; ce n'a pas été nécessaire. Le prix à payer est mesuré : le premier appel des requêtes lourdes est lent, de 3 à 27 s à froid. (`docs/backlog/sources.md`, `docs/rendu/demo_verif.md`, `docs/rendu/plan_de_conception.md`)
+Pour démarrer sans rien installer : un fichier, et une base déjà remplie téléchargée au premier lancement. PostgreSQL était prévu « si ça rame » ; ce n'a pas été nécessaire. Le prix à payer est mesuré : le premier appel des requêtes lourdes est lent, de 3 à 27 s à froid. (`docs/backlog/sources.md`, `docs/rendu/soutenance/demo_verif.md`, `docs/rendu/plan_de_conception/plan_de_conception.md`)
 
 **2. Pourquoi Django et Django REST Framework ?** (Nathan)
 C'était le choix de l'équipe, écrit dans les choix techniques du backlog : une app par domaine et une commande `manage.py` par source. Dans le dépôt, on en voit l'usage : des contraintes d'unicité qui rendent les imports relançables, et une documentation d'API générée (`/api/docs/`). Nous ne l'avons pas comparé à une autre pile. (`docs/backlog/sources.md`, `backend/config/api_urls.py`)
@@ -230,37 +230,37 @@ C'était le choix de l'équipe, écrit dans les choix techniques du backlog : un
 Une seule bibliothèque pour tous les types de graphiques dont nous avions besoin : cartes, treemap, sankey, graphe de force, streamgraph, calendrier, barres animées. Les couleurs viennent d'un fichier unique, lu aussi par Tailwind. La mosaïque de l'accueil est la seule exception : elle est faite en HTML. (`docs/backlog/sources.md`, `frontend/app/utils/palettes.ts`, `frontend/app/utils/squarify.ts`)
 
 **4. Pourquoi pas de temps réel ?** (Nathan)
-Steam ne donne pas d'historique de joueurs : nous relevons les nombres de joueurs connectés toutes les heures (planificateur) et nous complétons le passé avec SteamCharts. Nous n'avons pas écrit de justification plus précise dans le dépôt : le reste est à compléter par l'équipe. (`backend/ingestion/scheduling/schedule.py`, `docs/rendu/plan_de_conception.md`)
+Steam ne donne pas d'historique de joueurs : nous relevons les nombres de joueurs connectés toutes les heures (planificateur) et nous complétons le passé avec SteamCharts. Nous n'avons pas écrit de justification plus précise dans le dépôt : le reste est à compléter par l'équipe. (`backend/ingestion/scheduling/schedule.py`, `docs/rendu/plan_de_conception/plan_de_conception.md`)
 
 **5. SteamSpy est-il fiable ?** (Nathan)
-Pas pour des valeurs exactes. Les propriétaires sont des fourchettes estimées par sondage d'inventaires. Nous les utilisons pour classer et pour choisir quels jeux suivre, pas comme un chiffre de ventes. La page Sources rappelle la limite. (`/sources`, `docs/rendu/plan_de_conception.md`, chapitre « Limites »)
+Pas pour des valeurs exactes. Les propriétaires sont des fourchettes estimées par sondage d'inventaires. Nous les utilisons pour classer et pour choisir quels jeux suivre, pas comme un chiffre de ventes. La page Sources rappelle la limite. (`/sources`, `docs/rendu/plan_de_conception/plan_de_conception.md`, chapitre « Limites »)
 
 **6. La couverture des données est inégale : qu'en dites-vous ?** (Nathan ou Samuel)
-Oui, et nous le disons. Les prix en euros couvrent 141 304 jeux, presque tous grâce aux prix américains, les relevés de joueurs 562 jeux seulement, et les extraits d'avis 8 358 jeux, avec 40 avis par jeu au plus. La course des joueurs et les mots des avis sont donc lus comme des échantillons. (`docs/rendu/plan_de_conception.md`, volumes de la base locale)
+Oui, et nous le disons. Les prix en euros couvrent 141 304 jeux, presque tous grâce aux prix américains, les relevés de joueurs 562 jeux seulement, et les extraits d'avis 8 358 jeux, avec 40 avis par jeu au plus. La course des joueurs et les mots des avis sont donc lus comme des échantillons. (`docs/rendu/plan_de_conception/plan_de_conception.md`, volumes de la base locale)
 
 **7. Piège : pourquoi des blocs vides ou des « données d'exemple » ?** (Antoine)
-Parce que les imports concernés n'ont pas tourné pour la base de la soutenance : IsThereAnyDeal, Wikidata, Twitch, Google Trends, IGDB, RAWG et pays des profils. Le code est écrit et testé ; les pages se rempliront quand les imports auront tourné. Les trois pages qui n'avaient rien à montrer (historique des prix, pays des profils, Google Trends) sont retirées du menu, leur code reste. Chaque page dit son état (« Données d'exemple » ou « Pas encore de données »), et nous ne les présentons pas comme des mesures. (`docs/rendu/demo_verif.md`, `docs/rendu/plan_de_conception.md`)
+Parce que les imports concernés n'ont pas tourné pour la base de la soutenance : IsThereAnyDeal, Wikidata, Twitch, Google Trends, IGDB, RAWG et pays des profils. Le code est écrit et testé ; les pages se rempliront quand les imports auront tourné. Les trois pages qui n'avaient rien à montrer (historique des prix, pays des profils, Google Trends) sont retirées du menu, leur code reste. Chaque page dit son état (« Données d'exemple » ou « Pas encore de données »), et nous ne les présentons pas comme des mesures. (`docs/rendu/soutenance/demo_verif.md`, `docs/rendu/plan_de_conception/plan_de_conception.md`)
 
 **8. Piège : la carte des studios est-elle vraie ?** (Pashtet)
 Non, ce sont des données d'exemple, le bandeau de la page le dit. L'import Wikidata (top 5 000 jeux, du jeu au développeur, puis au pays) est écrit mais n'a pas tourné pour cette base. La carte montre à quoi ressemblera le résultat, pas une mesure. (`/studios`, `docs/backlog/done.md` T-26, `docs/rendu/captures/README.md`)
 
 **9. Piège : vos données sont-elles anonymes et conformes au RGPD ?** (Antoine)
-Pas « 100 % anonymes », et nous ne prétendons pas être « conformes » au sens d'un dossier. Aucune table ne stocke de SteamID ni de pseudo. Mais des SteamID d'auteurs d'avis sont lus en mémoire pour compter les pays déclarés, sans être écrits, et 127 593 extraits de texte d'avis sont stockés sans auteur. Une connexion Steam existe côté serveur, sans page du site qui l'utilise. Nous faisons de la minimisation ; nous n'avons ni registre de traitement ni document de conformité. (`docs/rendu/fiche_verification.md` points 4, 8 et 29, `docs/rendu/fiche_enjeux_societaux.docx`)
+Pas « 100 % anonymes », et nous ne prétendons pas être « conformes » au sens d'un dossier. Aucune table ne stocke de SteamID ni de pseudo. Mais des SteamID d'auteurs d'avis sont lus en mémoire pour compter les pays déclarés, sans être écrits, et 127 593 extraits de texte d'avis sont stockés sans auteur. Une connexion Steam existe côté serveur, sans page du site qui l'utilise. Nous faisons de la minimisation ; nous n'avons ni registre de traitement ni document de conformité. (`docs/rendu/enjeux/fiche_verification.md` points 4, 8 et 29, `docs/rendu/enjeux/fiche_enjeux_societaux.docx`)
 
 **10. Piège : avez-vous un seuil d'agrégation minimal pour protéger les petits groupes ?** (Antoine)
-Non. Il n'existe pas dans le code : nous l'avons retiré de notre fiche après vérification. L'application n'expose les comptes par pays qu'additionnés sur l'ensemble des jeux suivis, jamais jeu par jeu, et la table des profils est vide dans la base de la soutenance. Un seuil minimal d'exposition est une perspective, avec le ticket T-51. (`docs/rendu/fiche_verification.md` point 9 et ticket proposé)
+Non. Il n'existe pas dans le code : nous l'avons retiré de notre fiche après vérification. L'application n'expose les comptes par pays qu'additionnés sur l'ensemble des jeux suivis, jamais jeu par jeu, et la table des profils est vide dans la base de la soutenance. Un seuil minimal d'exposition est une perspective, avec le ticket T-51. (`docs/rendu/enjeux/fiche_verification.md` point 9 et ticket proposé)
 
 **11. Piège : vous avez une « carte mondiale des joueurs » ?** (Dorian)
-Non. Il n'existe aucune table de joueurs par pays. Les cartes montrent le prix moyen par pays, le genre dominant par pays (approché par la langue des avis) et les pays des studios (exemple). La carte des pays déclarés des profils existe dans le code, mais elle est vide, donc retirée du menu. (`docs/rendu/fiche_verification.md` points 1, 7 et 16, `backend/geography/genre_taste.py`)
+Non. Il n'existe aucune table de joueurs par pays. Les cartes montrent le prix moyen par pays, le genre dominant par pays (approché par la langue des avis) et les pays des studios (exemple). La carte des pays déclarés des profils existe dans le code, mais elle est vide, donc retirée du menu. (`docs/rendu/enjeux/fiche_verification.md` points 1, 7 et 16, `backend/geography/genre_taste.py`)
 
 **12. Les genres par pays sont-ils fiables ?** (Dorian)
 C'est une approximation, annoncée sur la page. La langue des avis est assimilée aux pays qui la parlent, et la population pondère les langues partagées ; le chinois simplifié est rattaché à la Chine seule. Nous affichons le genre le plus surreprésenté, pas le plus joué. Un VPN ne joue aucun rôle, puisque nous n'utilisons pas l'adresse IP. (`backend/geography/genre_taste.py`, `backend/geography/language_table.py`, `/genre-map`)
 
 **13. Quelles sont les limites principales du projet ?** (Antoine)
-Les imports non tournés (pages vides ou d'exemple), la couverture inégale des données, les biais de Steam (surtout le PC, propriétaires estimés), la dépendance au réseau de `/deals` et du comparatif de boutiques, et la lenteur du premier appel. Elles sont toutes écrites dans le plan de conception. (`docs/rendu/plan_de_conception.md`, chapitre « Limites et perspectives »)
+Les imports non tournés (pages vides ou d'exemple), la couverture inégale des données, les biais de Steam (surtout le PC, propriétaires estimés), la dépendance au réseau de `/deals` et du comparatif de boutiques, et la lenteur du premier appel. Elles sont toutes écrites dans le plan de conception. (`docs/rendu/plan_de_conception/plan_de_conception.md`, chapitre « Limites et perspectives »)
 
 **14. Qu'est-ce que vous referiez autrement ?** (Antoine)
-Faire tourner tous les imports avant de figer la base de la soutenance, et vérifier chaque affirmation de la fiche contre le code plus tôt : la vérification a trouvé quatre affirmations fausses et treize nuancées sur trente. Pour le reste, les apprentissages de l'équipe sont à compléter par l'équipe. (`docs/rendu/fiche_verification.md`)
+Faire tourner tous les imports avant de figer la base de la soutenance, et vérifier chaque affirmation de la fiche contre le code plus tôt : la vérification a trouvé quatre affirmations fausses et treize nuancées sur trente. Pour le reste, les apprentissages de l'équipe sont à compléter par l'équipe. (`docs/rendu/enjeux/fiche_verification.md`)
 
 **15. Comment vous êtes-vous organisés à sept ?** (Antoine)
 Un backlog en Markdown dans le dépôt, un fichier par ticket avec son responsable, trois versions prévues, des branches courtes fusionnées dans `develop`, et des règles de code communes dans `GEMINI.md`. Cinquante tickets fermés ; un cinquante et unième, le seuil minimal par pays, reste ouvert. (`docs/backlog/README.md`, `docs/backlog/done.md`, `GEMINI.md`)
@@ -269,10 +269,10 @@ Un backlog en Markdown dans le dépôt, un fichier par ticket avec son responsab
 L'historique Git montre des nombres de commits inégaux sur `develop` (hors fusions : Antoine 123, Nathan 48, Samuel 42, Pashtet 38, Dorian 11, Léandre 6, PapaOursss 1), et nous ne le présentons pas comme une mesure de la contribution : le travail de conception, de relecture ou de présentation n'y figure pas, et deux tickets (T-21 et T-26) ont été faits « avec l'accord » du responsable prévu. La part de chacun hors du dépôt est à compléter par l'équipe. (`git log develop`, `docs/backlog/done.md`)
 
 **17. Pourquoi ces visuels ?** (Samuel)
-Un type de graphique par question : une mosaïque pour l'échelle des joueurs, un treemap pour une hiérarchie genre puis tags, des barres animées pour un classement qui bouge, une carte pour une question géographique, un nuage de points pour repérer des groupes et des cas à part, un graphe de force pour des relations, un radar pour comparer six dimensions. Chaque choix est justifié dans le plan, avec ses limites. La direction « Le mur » a été choisie le 05/11/2026 parmi trois maquettes (mur, atlas, affiche) : fond indigo, jaquettes bord à bord, une seule audace, la mosaïque. (`docs/rendu/plan_de_conception.md`, chapitre « Choix des visuels », `frontend/design/brief.md`)
+Un type de graphique par question : une mosaïque pour l'échelle des joueurs, un treemap pour une hiérarchie genre puis tags, des barres animées pour un classement qui bouge, une carte pour une question géographique, un nuage de points pour repérer des groupes et des cas à part, un graphe de force pour des relations, un radar pour comparer six dimensions. Chaque choix est justifié dans le plan, avec ses limites. La direction « Le mur » a été choisie le 05/11/2026 parmi trois maquettes (mur, atlas, affiche) : fond indigo, jaquettes bord à bord, une seule audace, la mosaïque. (`docs/rendu/plan_de_conception/plan_de_conception.md`, chapitre « Choix des visuels », `frontend/design/brief.md`)
 
 **18. Pourquoi c'est lent au premier appel ?** (Nathan)
-À froid, la lecture d'un fichier SQLite de 542 Mo et des fichiers précalculés coûte cher : jusqu'à 26,8 s pour `stats/hype/`, 21,6 s pour le treemap, 17,9 s pour l'accueil complet. Avec un autre paramètre et la base déjà lue, 0,3 à 1,4 s. Nous avons passé le cache des statistiques de 10 minutes à une heure et écrit `scripts/chauffer-cache.sh`, lancé avant la démo. (`docs/rendu/demo_verif.md`, `scripts/chauffer-cache.sh`)
+À froid, la lecture d'un fichier SQLite de 542 Mo et des fichiers précalculés coûte cher : jusqu'à 26,8 s pour `stats/hype/`, 21,6 s pour le treemap, 17,9 s pour l'accueil complet. Avec un autre paramètre et la base déjà lue, 0,3 à 1,4 s. Nous avons passé le cache des statistiques de 10 minutes à une heure et écrit `scripts/chauffer-cache.sh`, lancé avant la démo. (`docs/rendu/soutenance/demo_verif.md`, `scripts/chauffer-cache.sh`)
 
 **19. Comment testez-vous ?** (Nathan)
 377 fonctions de test `pytest` côté serveur (comptées dans `backend/tests/`), avec des réponses d'API enregistrées : les tests ne dépendent pas du réseau. Ils couvrent notamment chaque import (analyse des réponses, idempotence) et les routes de l'API. Il n'y a aucun test automatique côté site, c'est une limite. (`backend/tests/`, `backend/tests/fixtures/`, `docs/backlog/done.md` T-49)
@@ -281,16 +281,16 @@ Un type de graphique par question : une mosaïque pour l'échelle des joueurs, u
 Les clés se lisent dans `backend/.env`, ignoré par git ; seul `backend/.env.example`, sans valeur, est commité. Sans clé, la source concernée est simplement sautée. Honnêtement, la configuration fournie est celle du développement : `DJANGO_DEBUG` est vrai par défaut, une clé secrète de développement est prévue par défaut et l'API n'exige aucune authentification ; ce n'est pas une configuration de production. (`backend/.env.example`, `.gitignore`, `backend/config/settings.py`)
 
 **21. Le projet passerait-il à l'échelle ?** (Nathan)
-Pas en l'état, et nous ne l'avons pas mesuré. Les conteneurs sont ceux du développement, SQLite est un fichier unique, le cache des statistiques est en mémoire du processus. Les pistes sont dans le dépôt : PostgreSQL, précalcul de plus de requêtes. Une version compilée du site et des images de production restent à faire. (`docs/rendu/plan_de_conception.md`, `compose.yml`, `docs/rendu/fiche_verification.md` points 21 et 23)
+Pas en l'état, et nous ne l'avons pas mesuré. Les conteneurs sont ceux du développement, SQLite est un fichier unique, le cache des statistiques est en mémoire du processus. Les pistes sont dans le dépôt : PostgreSQL, précalcul de plus de requêtes. Une version compilée du site et des images de production restent à faire. (`docs/rendu/plan_de_conception/plan_de_conception.md`, `compose.yml`, `docs/rendu/enjeux/fiche_verification.md` points 21 et 23)
 
 **22. Votre code est-il modulaire et maintenable ?** (Antoine)
-Les règles de `GEMINI.md` fixent 300 lignes au plus par fichier, 30 par fonction et une classe par fichier. Les fichiers de l'application (backend et frontend) tiennent sous les 300 lignes ; ceux du diaporama (`slides/`) les dépassent. Le backend est découpé en cinq applications par domaine. Le fichier `docs/donnees.md` est en retard de trois points sur les modèles. (`GEMINI.md`, `docs/rendu/plan_de_conception.md`)
+Les règles de `GEMINI.md` fixent 300 lignes au plus par fichier, 30 par fonction et une classe par fichier. Les fichiers de l'application (backend et frontend) tiennent sous les 300 lignes ; ceux du diaporama (`slides/`) les dépassent. Le backend est découpé en cinq applications par domaine. Le fichier `docs/donnees.md` est en retard de trois points sur les modèles. (`GEMINI.md`, `docs/rendu/plan_de_conception/plan_de_conception.md`)
 
 **23. Utilisez-vous de l'IA générative ?** (Pashtet)
-Pas dans le produit : aucun modèle génératif n'est appelé ni entraîné (vérifié par recherche dans le code et les dépendances). Nous utilisons de l'apprentissage automatique classique, à graine fixée : t-SNE et voisins par distance cosinus (scikit-learn) pour la carte des jeux et les jeux similaires, communautés de Louvain (networkx) pour le réseau des tags. Ils sont précalculés. (`docs/rendu/fiche_verification.md` points 24 et 25)
+Pas dans le produit : aucun modèle génératif n'est appelé ni entraîné (vérifié par recherche dans le code et les dépendances). Nous utilisons de l'apprentissage automatique classique, à graine fixée : t-SNE et voisins par distance cosinus (scikit-learn) pour la carte des jeux et les jeux similaires, communautés de Louvain (networkx) pour le réseau des tags. Ils sont précalculés. (`docs/rendu/enjeux/fiche_verification.md` points 24 et 25)
 
 **24. Avec plus de temps, que feriez-vous ?** (Antoine)
-Les cinq suites du plan : faire tourner les imports manquants, accélérer le premier appel, remettre au menu les pages retirées une fois remplies, aligner les listes de sources sur le code, et ajouter un seuil minimal d'exposition des comptes par pays. (`docs/rendu/plan_de_conception.md`, chapitre « Perspectives »)
+Les cinq suites du plan : faire tourner les imports manquants, accélérer le premier appel, remettre au menu les pages retirées une fois remplies, aligner les listes de sources sur le code, et ajouter un seuil minimal d'exposition des comptes par pays. (`docs/rendu/plan_de_conception/plan_de_conception.md`, chapitre « Perspectives »)
 
 ---
 
@@ -301,7 +301,7 @@ Faire cette liste dans la salle C214, avant de monter sur scène.
 1. **Serveurs démarrés** : `podman compose up --build` (serveur sur le port 8000, site sur le port 3000), ou serveur Django et `npm run dev` à la main. Ouvrir `http://localhost:3000`.
 2. **Cache chauffé** : lancer `scripts/chauffer-cache.sh` après le démarrage du serveur et attendre la fin (plusieurs requêtes lourdes, jusqu'à 27 s chacune à froid). Puis parcourir une fois chaque page de la démo : `/`, `/pricing?appid=218620`, `/world`, `/genre-map`, `/game-map?appid=440`, `/player-race`, `/gem-finder`, `/tag-network`, `/games/218620`, `/review-words?appid=70`.
 3. **Réseau** : indispensable pour le comparatif des boutiques de `/pricing` (CheapShark) et pour `/deals` ; sans réseau, ils sont vides. Vérifier la veille et le jour même ; prévoir un partage de connexion.
-4. **Jaquettes** : vérifier dans le vrai navigateur de la soutenance que les images de `steamstatic.com` s'affichent sur l'accueil. Dans un navigateur sans interface, elles ont été refusées ; ce n'est pas vérifié dans un vrai navigateur (`docs/rendu/demo_verif.md`).
+4. **Jaquettes** : vérifier dans le vrai navigateur de la soutenance que les images de `steamstatic.com` s'affichent sur l'accueil. Dans un navigateur sans interface, elles ont été refusées ; ce n'est pas vérifié dans un vrai navigateur (`docs/rendu/soutenance/demo_verif.md`).
 5. **Pages à ne pas montrer** : `/price-history`, `/profile-map`, `/trends` (vides, retirées du menu du labo, encore joignables par leur adresse). Pages en « Données d'exemple » à ne montrer qu'en le disant : `/studios`, `/hype`, `/twitch`, `/wrapped`.
 6. **Captures de secours** : ouvrir à l'avance, dans un visionneur d'images, `docs/rendu/captures/` : 01, 03, 04, 06, 07, 09, 10, 11, 12, 15, 18.
 7. **Affichage** : thème sombre (par défaut), navigateur en plein écran et zoom adapté au projecteur ; fermer les notifications.

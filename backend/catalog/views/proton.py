@@ -5,14 +5,15 @@ from rest_framework.decorators import api_view
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from catalog.models import Genre, ProtonReport
+from catalog.models import ProtonReport
+from catalog.top_genres import top_genres
 
 MAX_GENRES = 15
 COUNTED_TIERS = ("platinum", "gold", "silver", "bronze", "borked")
 
 
 def _tiers_by_genre() -> list[dict]:
-    genres = list(Genre.objects.all()[:MAX_GENRES])
+    genres = top_genres(MAX_GENRES)
     counts = {genre.id: dict.fromkeys(COUNTED_TIERS, 0) for genre in genres}
     rows = (
         ProtonReport.objects.filter(game__genres__in=list(counts), tier__in=COUNTED_TIERS)

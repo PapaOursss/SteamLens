@@ -9,7 +9,7 @@ from config.stats_cache import database_version
 from ingestion.models import ImportRun
 
 # À changer quand le calcul d'une statistique change : les fichiers d'avant sont refaits.
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 # Relevés horaires : ils ne touchent ni aux jeux, ni aux genres, ni aux tags.
 HOURLY_SOURCES = ("snapshot_players", "snapshot_twitch", "twitch")
 

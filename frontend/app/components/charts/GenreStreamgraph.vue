@@ -1,10 +1,11 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" />
+  <ChartFrame :option="option" :height="CHART_HEIGHT" :label="label" />
 </template>
 
 <script setup lang="ts">
 import type { StreamgraphEvent } from '~/types'
 
+const CHART_HEIGHT = 440
 
 const props = withDefaults(
   defineProps<{
@@ -12,11 +13,9 @@ const props = withDefaults(
     genres: string[]
     series: number[][]
     events?: StreamgraphEvent[]
-    height?: number
     label: string
   }>(),
   {
-    height: 440,
     events: () => []
   }
 )

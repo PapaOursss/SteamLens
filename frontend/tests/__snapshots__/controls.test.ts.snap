@@ -1,0 +1,122 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`les réglages des pages > avance la course au curseur et passe à la vue des rangs 1`] = `
+{
+  "animation": true,
+  "grid": {
+    "bottom": 40,
+    "left": 40,
+    "right": 120,
+    "top": 30,
+  },
+  "series": [
+    {
+      "data": [
+        1,
+        2,
+      ],
+      "endLabel": {
+        "color": "#C5C7F2",
+        "distance": 10,
+        "formatter": "{a}",
+        "show": true,
+      },
+      "itemStyle": {
+        "color": "#3987E5",
+      },
+      "lineStyle": {
+        "color": "#3987E5",
+        "width": 3,
+      },
+      "name": "Counter-Strike",
+      "smooth": true,
+      "type": "line",
+    },
+    {
+      "data": [
+        2,
+        1,
+      ],
+      "endLabel": {
+        "color": "#C5C7F2",
+        "distance": 10,
+        "formatter": "{a}",
+        "show": true,
+      },
+      "itemStyle": {
+        "color": "#D95926",
+      },
+      "lineStyle": {
+        "color": "#D95926",
+        "width": 3,
+      },
+      "name": "Dota 2",
+      "smooth": true,
+      "type": "line",
+    },
+  ],
+  "textStyle": {
+    "color": "#C5C7F2",
+    "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+  },
+  "tooltip": {
+    "backgroundColor": "#12154A",
+    "borderColor": "#6A70D6",
+    "formatter": [Function],
+    "padding": 10,
+    "textStyle": {
+      "color": "#F4F3FF",
+      "fontFamily": ""Instrument Sans", system-ui, sans-serif",
+    },
+    "trigger": "item",
+  },
+  "xAxis": {
+    "axisLabel": {
+      "color": "#C5C7F2",
+      "interval": "auto",
+    },
+    "axisLine": {
+      "lineStyle": {
+        "color": "#6A70D6",
+      },
+    },
+    "axisTick": {
+      "show": false,
+    },
+    "data": [
+      "2024-01",
+      "2024-02",
+    ],
+    "splitLine": {
+      "lineStyle": {
+        "color": "#2A2F8F",
+      },
+    },
+    "type": "category",
+  },
+  "yAxis": {
+    "axisLabel": {
+      "color": "#C5C7F2",
+      "formatter": "#{value}",
+    },
+    "axisLine": {
+      "lineStyle": {
+        "color": "#6A70D6",
+      },
+    },
+    "axisTick": {
+      "show": false,
+    },
+    "inverse": true,
+    "max": 10,
+    "min": 1,
+    "splitLine": {
+      "lineStyle": {
+        "color": "#2A2F8F",
+      },
+      "show": true,
+    },
+    "type": "value",
+  },
+}
+`;

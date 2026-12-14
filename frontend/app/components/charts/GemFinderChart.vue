@@ -1,5 +1,5 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" @click="handleChartClick" />
+  <ChartFrame :option="option" :height="CHART_HEIGHT" :label="label" @click="handleChartClick" />
 </template>
 
 <script setup lang="ts">
@@ -13,16 +13,13 @@ const OTHER_OPACITY = 0.45
 const GEM_OPACITY = 0.9
 const ZONE_OPACITY = 0.12
 const PERCENT = 100
+const CHART_HEIGHT = 500
 
-const props = withDefaults(
-  defineProps<{
-    games: GemFinderGame[]
-    criteria: GemCriteria
-    height?: number
-    label: string
-  }>(),
-  { height: 500 }
-)
+const props = defineProps<{
+  games: GemFinderGame[]
+  criteria: GemCriteria
+  label: string
+}>()
 
 const emit = defineEmits<{
   select: [game: GemFinderGame]

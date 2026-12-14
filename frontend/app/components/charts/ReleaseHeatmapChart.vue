@@ -1,5 +1,5 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" />
+  <ChartFrame :option="option" :height="height" label="Répartition des sorties par jour de la semaine et par mois" />
   <ScaleLegend low="0" :high="formatNumber(maxVal)" no-data-label="Aucune sortie" />
 </template>
 
@@ -14,11 +14,9 @@ const props = withDefaults(
     days: string[]
     months: string[]
     height?: number
-    label?: string
   }>(),
   {
-    height: 380,
-    label: 'Répartition des sorties par jour de la semaine et par mois'
+    height: 380
   }
 )
 

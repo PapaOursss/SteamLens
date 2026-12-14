@@ -1,5 +1,5 @@
 <template>
-  <ChartFrame :option="option" :height="height" :label="label" />
+  <ChartFrame :option="option" :height="height" label="Réseau de co-occurrence des tags Steam" />
 </template>
 
 <script setup lang="ts">
@@ -15,11 +15,9 @@ const props = withDefaults(
     nodes: TagNetworkNode[]
     edges: TagNetworkEdge[]
     height?: number
-    label?: string
   }>(),
   {
-    height: 620,
-    label: 'Réseau de co-occurrence des tags Steam'
+    height: 620
   }
 )
 

@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`le menu > liste toutes les vues du labo 1`] = `
+[
+  "/player-race",
+  "/playtime",
+  "/achievements",
+  "/twitch",
+  "/purchasing-power",
+  "/gem-finder",
+  "/sankey-pricing",
+  "/regional-sales",
+  "/reviews",
+  "/review-words",
+  "/genre-map",
+  "/studios",
+  "/tag-network",
+  "/game-map",
+  "/releases",
+  "/wrapped",
+  "/minigame",
+  "/comparer",
+]
+`;
+
+exports[`le menu > liste toutes les vues du labo 2`] = `
+[
+  "les-joueurs",
+  "les-prix",
+  "les-avis",
+  "le-monde",
+  "le-catalogue",
+  "a-vous-de-jouer",
+]
+`;
+
+exports[`l’accueil > montre le classement, les offres, les prix et la pépite 1`] = `"Counter-Strike900 joueursCounter-Strike900 joueurs La surface de chaque jeu, c'est son nombre de joueurs. 5 000 joueurs sur les 40 jeux suivis. Steam Web API, relevé du 1 mars 2025 à 11:00.Counter-Strike depuis 2024Joueurs connectés, moyenne par mois. Steam Charts, puis relevés de SteamLens.Gratuit en ce momentJeux Steam offerts. Source : GamerPower.OffertSans date de fin annoncéeUn jeu coûte 5,25 € (Inde) ou 14,50 € (France)Prix moyen en euros, au dernier relevé de la boutique Steam.Toute la carte5,25 €14,50 € Pas de relevéLa pépite du jourPépiteBelle.Gratuit"`;

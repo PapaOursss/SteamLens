@@ -2,7 +2,7 @@
   <img
     v-if="currentSource"
     :src="currentSource"
-    :alt="alt"
+    alt=""
     :width="width"
     :height="height"
     :loading="isPriority ? 'eager' : 'lazy'"
@@ -23,10 +23,9 @@ const props = withDefaults(
     name: string
     width: number
     height: number
-    alt?: string
     isPriority?: boolean
   }>(),
-  { alt: '', isPriority: false }
+  { isPriority: false }
 )
 
 const sourceIndex = ref(0)

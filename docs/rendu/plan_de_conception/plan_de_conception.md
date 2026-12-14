@@ -39,7 +39,7 @@ Seules sont décrites les pages qui existent dans `frontend/app/pages/` **et** s
 
 Le menu principal compte 7 entrées : *Ce qui se joue*, *Jeux*, *Genres*, *Monde*, *Prix*, *Tendances* et *Labo*. Le *Labo* regroupe 21 vues dans 6 familles. La page `/lab` présente ces vues. Une recherche de jeu est présente dans l'en-tête de toutes les pages (touche `/`).
 
-L'état de chaque page dans la base locale vient de `docs/rendu/demo_verif.md` (observé le 13/12/2026). Légende : **OK** données réelles ; **exemple** la page affiche la mention « Données d'exemple » (illustration, pas une mesure) ; **vide** la page s'ouvre mais le graphique n'a pas de données.
+L'état de chaque page dans la base locale vient de `docs/rendu/soutenance/demo_verif.md` (observé le 13/12/2026). Légende : **OK** données réelles ; **exemple** la page affiche la mention « Données d'exemple » (illustration, pas une mesure) ; **vide** la page s'ouvre mais le graphique n'a pas de données.
 
 ## Accueil, jeux et fiche d'un jeu
 
@@ -237,19 +237,19 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 ### Mosaïque proportionnelle (accueil)
 
-![Accueil : la mosaïque des jeux](captures/01-accueil.png){width=9cm}
+![Accueil : la mosaïque des jeux](../captures/01-accueil.png){width=9cm}
 
 *Question* : quels jeux se jouent le plus en ce moment, et dans quelle proportion ? *Pourquoi* : la surface de chaque jaquette est proportionnelle au nombre de joueurs connectés (algorithme de « squarified treemap », `utils/squarify.ts`, mosaïque en HTML et non ECharts). Le brief en fait l'unique audace de l'interface : le jury voit en dix secondes les écarts d'échelle, et l'image du jeu remplace l'étiquette textuelle (reconnaissable d'un coup d'œil). Notre lecture : une aire se compare moins précisément qu'une longueur ; la mosaïque sert donc à donner l'ordre de grandeur, et le nombre exact est écrit sur chaque tuile.
 
 ### Treemap des genres et tags
 
-![Genres et tags](captures/13-genres.png){width=9cm}
+![Genres et tags](../captures/13-genres.png){width=9cm}
 
 *Question* : quelle part du catalogue occupe chaque genre, et quels tags le composent ? *Pourquoi* : une hiérarchie (genre puis tags) dont on compare les poids se lit bien en treemap ; un clic zoome sur un genre (`nodeClick: 'zoomToNode'`). Le sélecteur de mesure choisit ce que suit la surface. Le bloc voisin, un streamgraph (`themeRiver`), montre l'évolution des genres par année de sortie : une forme continue convient à un « depuis quand ».
 
 ### Barres animées (« bar chart race ») et classement
 
-![Course des jeux les plus joués](captures/10-course-joueurs.png){width=9cm}
+![Course des jeux les plus joués](../captures/10-course-joueurs.png){width=9cm}
 
 *Question* : quels jeux dominent, et comment l'ordre change-t-il mois par mois depuis 2012 ? *Pourquoi* : les barres horizontales ordonnées sont la forme la plus lisible pour un classement ; l'animation ajoute la dimension du temps, avec un bouton « Lecture animée ». Une seconde vue, « Rangs », en courbes croisées (`BumpChart`), montre les changements de place. Notre lecture : l'animation est utile en soutenance, mais n'est jamais la seule voie d'accès à l'information.
 
@@ -257,7 +257,7 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 | Prix moyen par pays | Genres par pays | Studios (exemple) |
 |--------------------|--------------------|--------------------|
-| ![](captures/06-carte-prix-monde.png){width=5.2cm} | ![](captures/07-carte-genres.png){width=5.2cm} | ![](captures/08-carte-studios.png){width=5.2cm} |
+| ![](../captures/06-carte-prix-monde.png){width=5.2cm} | ![](../captures/07-carte-genres.png){width=5.2cm} | ![](../captures/08-carte-studios.png){width=5.2cm} |
 
 *Questions* : où un jeu coûte-t-il le plus cher (`/world`, `/pricing`, fiche) ? quel genre domine dans chaque pays (`/genre-map`) ? d'où viennent les studios (`/studios`) ? combien d'heures de travail coûte un jeu (`/purchasing-power`) ? *Pourquoi* : la question est géographique, la carte est la forme naturelle. Une seule couleur à cinq pas (palette séquentielle) pour une grandeur, une légende en dégradé avec une case « pas de donnée » (`ScaleLegend`), et des pays sans valeur distincts des pays à faible valeur. Les contours viennent d'un fichier local (`world-110m.json`) : pas de dépendance externe. Pour les genres par pays (catégorie, pas grandeur), seules les trois premières teintes catégorielles servent, parce qu'elles restent distinguables deux à deux. Notre lecture : une carte sur-représente les grands pays par leur surface ; l'infobulle et la liste en regard donnent la valeur exacte.
 
@@ -265,13 +265,13 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 | Carte des jeux (t-SNE) | Chercheur de pépites |
 |--------------------|--------------------|
-| ![](captures/09-carte-jeux.png){width=7.8cm} | ![](captures/11-pepites.png){width=7.8cm} |
+| ![](../captures/09-carte-jeux.png){width=7.8cm} | ![](../captures/11-pepites.png){width=7.8cm} |
 
 *Questions* : quels jeux sont bien notés, peu chers et méconnus (`/gem-finder`, prix en abscisse, part d'avis positifs en ordonnée, pépites en jaune) ? quels jeux se ressemblent (`/game-map`, 3 000 jeux placés par une projection t-SNE de leurs tags, couleur par tag principal) ? *Pourquoi* : le nuage est la forme qui fait apparaître des corrélations, des groupes et des cas à part ; l'accent jaune, rare, désigne les pépites sans légende lourde. Limite assumée : les axes de la carte des jeux n'ont pas d'unité, seule la proximité compte.
 
 ### Graphe de force
 
-![Réseau des tags](captures/12-reseau-tags.png){width=9cm}
+![Réseau des tags](../captures/12-reseau-tags.png){width=9cm}
 
 *Question* : quels tags vont ensemble, et quelles familles forment-ils ? *Pourquoi* : des relations (tag et tag) et non des quantités ; le graphe montre les groupes et les ponts entre familles. Le déplacement et le zoom sont activés. Notre lecture : un graphe de force devient illisible au-delà de quelques centaines de nœuds, d'où la limite à 150 tags.
 
@@ -279,31 +279,31 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 | Fiche d'un jeu (ADN) | Comparateur de jeux |
 |--------------------|--------------------|
-| ![](captures/02-fiche-jeu.png){width=7.8cm} | ![](captures/05-comparateur-jeux.png){width=7.8cm} |
+| ![](../captures/02-fiche-jeu.png){width=7.8cm} | ![](../captures/05-comparateur-jeux.png){width=7.8cm} |
 
 *Question* : comment un jeu se situe-t-il sur six dimensions à la fois (note, popularité, prix, durée de vie, buzz Twitch, rareté des succès) ? *Pourquoi* : le radar donne une silhouette reconnaissable, et la superposition de 2 à 4 jeux dans le comparateur fait voir les différences d'un coup. Chaque axe est un rang de 0 à 100 parmi les jeux suivis, ce qui rend les axes comparables entre eux. Notre lecture : un radar se lit mal pour des valeurs précises ; c'est pourquoi un tableau (axe, rang, mesure brute) l'accompagne, et un axe sans donnée affiche « Pas de donnée ».
 
 ### Jeux similaires
 
-![Jeux similaires](captures/03-jeux-similaires.png){width=9cm}
+![Jeux similaires](../captures/03-jeux-similaires.png){width=9cm}
 
 *Question* : si j'aime ce jeu, à quoi d'autre puis-je jouer ? *Pourquoi* : une rangée de jaquettes cliquables (10 voisins calculés par ressemblance de tags) plutôt qu'un graphique : la tâche est de choisir un jeu, pas de lire un chiffre.
 
 ### Sankey
 
-![Du genre au prix, jusqu'à l'accueil](captures/16-prix-vers-accueil.png){width=9cm}
+![Du genre au prix, jusqu'à l'accueil](../captures/16-prix-vers-accueil.png){width=9cm}
 
 *Question* : les jeux chers sont-ils mieux accueillis, et dans quels genres ? *Pourquoi* : un parcours en trois étapes (genre, tranche de prix, accueil des avis) est un flux ; la largeur des liens montre les volumes qui passent d'une catégorie à l'autre.
 
 ### Courbes et comparaison de prix
 
-![Comparateur de prix](captures/04-comparateur-prix.png){width=9cm}
+![Comparateur de prix](../captures/04-comparateur-prix.png){width=9cm}
 
 *Questions* : combien de joueurs connectés, au fil du temps (fiche, accueil, comparateur) ? comment évolue un prix (`PriceStepChart`) ? comment varie le ratio d'avis positifs par semaine (review bombings) ? quelle courbe d'abandon des succès ? *Pourquoi* : l'évolution dans le temps d'une grandeur se lit en courbe ; le prix, qui change par paliers, est tracé en escalier. Pour le comparatif des boutiques (CheapShark), des barres horizontales classent les offres, forme la plus simple pour comparer des prix d'un même jeu.
 
 ### Nuage de mots
 
-![Les mots des avis](captures/14-mots-avis.png){width=9cm}
+![Les mots des avis](../captures/14-mots-avis.png){width=9cm}
 
 *Question* : de quoi parlent les avis positifs et négatifs d'un jeu ? *Pourquoi* : le texte brut est illisible en masse. La taille d'un mot suit la racine carrée de sa fréquence, de sorte que l'aire du mot suit le nombre d'avis ; les mots sont rangés par ordre alphabétique pour mêler grands et petits. C'est une liste HTML, donc lisible par un lecteur d'écran, avec l'effectif en infobulle. Limite : un nuage de mots dit de quoi on parle, pas ce qu'on en pense ; les deux côtés sont donc présentés séparément.
 
@@ -313,7 +313,7 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 ### Pouvoir d'achat
 
-![Pouvoir d'achat](captures/17-pouvoir-achat.png){width=9cm}
+![Pouvoir d'achat](../captures/17-pouvoir-achat.png){width=9cm}
 
 *Question* : un prix identique pèse-t-il autant partout ? *Pourquoi* : la carte compare le prix en heures de travail (prix × 2 080 heures par an ÷ PIB par habitant en parité de pouvoir d'achat, `pricing/purchasing_power.py`), ce qui corrige l'effet du niveau de vie ; elle repose sur les indicateurs de la Banque mondiale.
 
@@ -321,13 +321,13 @@ Pour chaque type, nous donnons la question de données et la raison du choix. Qu
 
 | Accueil, thème clair | Accueil, téléphone |
 |------------------------------|------------------------------|
-| ![](captures/20-accueil-clair.png){width=7.8cm} | ![](captures/21-accueil-telephone.png){width=3.6cm} |
+| ![](../captures/20-accueil-clair.png){width=7.8cm} | ![](../captures/21-accueil-telephone.png){width=3.6cm} |
 
 Ces deux captures illustrent les choix d'ergonomie ci-dessus : mêmes rôles de couleur dans les deux thèmes, mosaïque recomposée en vertical sur téléphone.
 
 ### Page des sources
 
-![Sources et méthode](captures/18-sources.png){width=9cm}
+![Sources et méthode](../captures/18-sources.png){width=9cm}
 
 *Question* : d'où viennent les chiffres, et à quel moment ? *Pourquoi* : une page dédiée, liée du pied de page, avec licence, limite et date du dernier import de chaque source, pour que l'utilisateur juge de la fiabilité.
 

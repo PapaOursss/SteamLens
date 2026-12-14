@@ -182,11 +182,21 @@ def ensure_named(entity: type[models.Model], names: set[str]) -> dict[str, int]:
     """Crée les noms qui manquent (genres, tags, studios…) et renvoie nom → id."""
     length = NAME_LENGTHS[entity]
     wanted = {name: name.strip()[:length] for name in names if name.strip()}
+    if entity is Genre:
+        wanted = _unify_genre_case(wanted)
     entity.objects.bulk_create(
         [entity(name=value) for value in set(wanted.values())], ignore_conflicts=True
     )
     ids = dict(entity.objects.filter(name__in=set(wanted.values())).values_list("name", "id"))
     return {name: ids[value] for name, value in wanted.items()}
+
+
+def _unify_genre_case(wanted: dict[str, str]) -> dict[str, str]:
+    """« Free to Play » et « Free To Play » sont un seul genre : le nom déjà en base gagne."""
+    known = {name.lower(): name for name in Genre.objects.values_list("name", flat=True)}
+    for value in sorted(wanted.values()):
+        known.setdefault(value.lower(), value)
+    return {name: known[value.lower()] for name, value in wanted.items()}
 
 
 def _merge_duplicates(records: tuple[GameRecord, ...]) -> list[GameRecord]:

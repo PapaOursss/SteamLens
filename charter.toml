@@ -1,7 +1,7 @@
-# Rules checked by kiln's `charter` command (`charter --detail`): after each edit (hook of
-# kiln's Claude Code plugin), and in CI or before each commit once added there. Repo adopted by
-# `kiln adopt`: only the rules that hold anywhere. Bans hold everywhere. Others (logging,
-# personal data, ratchets…) are added by hand, after the charter.toml `kiln new` writes.
+# Rules checked by ion-repo's `charter` command (`charter --detail`): after each edit (hook of
+# ion-repo's Claude Code plugin), and in CI or before each commit once added there. Repo adopted by
+# `ion repo adopt`: only the rules that hold anywhere. Bans hold everywhere. Others (logging,
+# personal data, ratchets…) are added by hand, after the charter.toml `ion repo new` writes.
 
 size = "ember"
 exclude = ["/migrations/", "/node_modules/", "/vendor/"]

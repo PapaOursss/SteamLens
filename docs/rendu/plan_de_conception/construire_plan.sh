@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Construit plan_de_conception.docx à partir de plan_de_conception.md.
-# Usage : docs/rendu/construire_plan.sh   (pandoc requis ; graphviz pour --schemas)
+# Usage : docs/rendu/plan_de_conception/construire_plan.sh   (pandoc requis ; graphviz pour --schemas)
 # Les captures de docs/rendu/captures/ qui manquent sont remplacées par une mention
 # « capture à venir » (avertissement seulement) : relancer le script quand elles existent.
 set -euo pipefail

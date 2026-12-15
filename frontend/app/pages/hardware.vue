@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Qui sont les joueurs Steam ?" is-lab>
-      L'enquête matériel et logiciels de Steam, mois après mois : langues, systèmes, cartes graphiques, mémoire et casques VR.
-    </PageIntro>
+    <PageIntro title="Qui sont les joueurs Steam ?" is-lab />
 
     <div v-if="survey?.highlights.length" class="gutter grid gap-x-8 gap-y-4 md:grid-cols-3">
       <StatTile
@@ -20,7 +18,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!survey?.months.length"
-      empty-message="Pas encore de données : l'import de l'enquête n'a pas tourné sur cette base."
       @retry="refresh()"
     >
       <template #actions>

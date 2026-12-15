@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Les jeux que personne ne finit" is-lab>
-      La part des joueurs qui débloquent chaque succès montre où ils lâchent ; le succès de fin d'histoire donne le taux de fin.
-    </PageIntro>
+    <PageIntro title="Les jeux que personne ne finit" is-lab />
 
     <DataBlock
       id="courbe"
@@ -11,7 +9,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!details?.curve.length"
-      empty-message="Pas encore de succès importés pour ce jeu."
       :height="320"
       @retry="refresh()"
     >
@@ -33,7 +30,6 @@
       :is-loading="rankingLoading"
       :has-error="rankingError"
       :is-empty="!ranking?.length"
-      empty-message="Pas encore de succès de fin repérés : l'import n'a pas tourné sur cette base."
       @retry="refreshRanking()"
     >
       <div class="overflow-x-auto">

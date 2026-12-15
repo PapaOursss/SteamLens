@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-const gradient = computed(() => `linear-gradient(to right, ${SEQUENTIAL_COLORS.join(', ')})`)
-
 defineProps<{ low: string; high: string; noDataLabel: string }>()
+
+const gradient = computed(() => `linear-gradient(to right, ${SEQUENTIAL_COLORS.join(', ')})`)
 </script>

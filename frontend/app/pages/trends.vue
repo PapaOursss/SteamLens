@@ -1,15 +1,12 @@
 <template>
   <div>
-    <PageIntro title="L'intérêt à travers le monde" is-lab>
-      L'intérêt relatif pour un jeu ou un genre selon Google Trends, de 0 à 100. Il mesure la popularité des recherches web, pas les ventes.
-    </PageIntro>
+    <PageIntro title="L'intérêt à travers le monde" is-lab />
 
     <DataBlock
       title="Pays par pays, date après date"
       :is-loading="loading"
       :has-error="Boolean(error)"
       :is-empty="!timeline.length"
-      empty-message="Pas encore de données Google Trends pour cette sélection."
       :height="520"
       @retry="fetchTrends()"
     >

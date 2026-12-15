@@ -1,15 +1,12 @@
 <template>
   <div>
-    <PageIntro title="Combien de temps, pour quel prix" is-lab>
-      Le temps qu'on passe vraiment sur chaque genre, et les jeux dont l'heure revient le moins cher.
-    </PageIntro>
+    <PageIntro title="Combien de temps, pour quel prix" is-lab />
 
     <DataBlock
       title="Temps de jeu médian par genre"
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!genreRows.length"
-      empty-message="Pas encore de données : l'import du temps de jeu n'a pas tourné sur cette base."
       @retry="refresh()"
     >
       <div class="max-w-3xl"><RankBars :rows="genreRows" /></div>
@@ -21,7 +18,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!data?.best_value.length"
-      empty-message="Pas encore de données : il faut des temps de jeu et des prix relevés."
       @retry="refresh()"
     >
       <div class="overflow-x-auto">

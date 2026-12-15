@@ -4,8 +4,6 @@
       <template #under-title>
         <GameSearch field-id="recherche-pouvoir-achat" label="Un autre jeu" class="mt-5 max-w-md" @select="selectGame" />
       </template>
-      Le prix d'un jeu rapporté au revenu de chaque pays : PIB par habitant en parité de pouvoir d'achat, divisé par
-      2 080 heures de travail par an. Un ordre de grandeur, pas un salaire.
     </PageIntro>
 
     <DataBlock

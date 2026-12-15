@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Ce que Steam met dans ses jeux">
-      Chaque genre et ses tags les plus courants. Touchez un genre pour l'ouvrir en grand.
-    </PageIntro>
+    <PageIntro title="Ce que Steam met dans ses jeux" />
 
     <div class="gutter">
       <SegmentedControl v-model="metric" label="Mesure de la surface" :options="METRICS" />
@@ -26,7 +24,6 @@
       :is-loading="streamgraphLoading"
       :has-error="streamgraphError"
       :is-empty="!streamgraph?.years.length"
-      empty-message="Pas encore de dates de sortie disponibles."
       :height="520"
       @retry="refreshStreamgraph()"
     >
@@ -51,7 +48,6 @@
       :is-loading="sunburstLoading"
       :has-error="sunburstError"
       :is-empty="!sunburst?.children.length"
-      empty-message="Pas encore de données : l'import IGDB n'a pas tourné sur cette base."
       :height="600"
       @retry="refreshSunburst()"
     >

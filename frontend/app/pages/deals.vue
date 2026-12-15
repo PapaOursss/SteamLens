@@ -1,9 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Bonnes affaires du moment">
-      Les plus grosses remises du jour sur des jeux PC bien notés, d'une boutique à l'autre (Steam,
-      GOG, Humble, Fanatical…). Une offre par jeu, la mieux classée.
-    </PageIntro>
+    <PageIntro title="Bonnes affaires du moment" />
 
     <DataBlock
       title="Offres immanquables"
@@ -11,7 +8,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!deals?.length"
-      empty-message="Aucune promotion trouvée pour le moment."
       @retry="refresh()"
     >
       <ul class="grid gap-px sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">

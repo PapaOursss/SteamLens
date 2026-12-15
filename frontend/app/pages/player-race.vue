@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Course des jeux les plus joués" is-lab>
-      L'évolution des jeux les plus fréquentés sur Steam mois par mois depuis 2012 : le mois en barres, ou le rang de chaque jeu dans le temps.
-    </PageIntro>
+    <PageIntro title="Course des jeux les plus joués" is-lab />
 
     <SampleNotice v-if="data?.is_sample" class="mb-6">
       Les relevés de joueurs n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures.
@@ -13,7 +11,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!months.length"
-      empty-message="Pas encore de données d'historique de joueurs."
       :height="560"
       @retry="refresh()"
     >

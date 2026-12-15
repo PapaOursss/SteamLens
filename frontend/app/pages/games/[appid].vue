@@ -55,7 +55,6 @@
         :is-loading="pricesLoading"
         :has-error="pricesError"
         :is-empty="!worldValues.length"
-        empty-message="Pas encore de prix relevé pour ce jeu."
         :height="420"
         @retry="refreshPrices()"
       >

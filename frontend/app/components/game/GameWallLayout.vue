@@ -19,6 +19,7 @@
           :width="COVER_WIDTH"
           :height="COVER_HEIGHT"
           :is-priority="index === 0"
+          is-fitted
           class="h-full w-full"
         />
         <GameChip :name="tile.item.name">

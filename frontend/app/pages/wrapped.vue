@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro :title="data ? `L'année ${data.year} sur Steam` : 'Steam Wrapped'" is-lab>
-      Quelques records de l'année. Les cases marquées « exemple » ne sont pas encore calculées.
-    </PageIntro>
+    <PageIntro :title="data ? `L'année ${data.year} sur Steam` : 'Steam Wrapped'" is-lab />
 
     <div v-if="isLoading" class="aspect-[2/1] animate-pulse bg-deep motion-reduce:animate-none" />
     <div v-else-if="hasError" class="gutter flex flex-wrap items-center gap-4 bg-deep py-8" role="alert">

@@ -5,7 +5,6 @@
     :is-loading="isLoading"
     :has-error="hasError"
     :is-empty="!points.length"
-    empty-message="Aucun relevé de joueurs pour ce jeu."
     :height="320"
     @retry="refresh()"
   >

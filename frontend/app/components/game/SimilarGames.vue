@@ -5,7 +5,6 @@
     :is-loading="isLoading"
     :has-error="hasError"
     :is-empty="!games?.length"
-    empty-message="Pas encore de jeux similaires calculés pour ce jeu."
     @retry="refresh()"
   >
     <template #actions>

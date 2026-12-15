@@ -4,7 +4,6 @@
       <template #under-title>
         <GameSearch v-if="ids.length < MAX_COMPARED" field-id="recherche-comparer" label="Ajouter un jeu" class="mt-5 max-w-md" @select="add($event.appid)" />
       </template>
-      De deux à quatre jeux. L'adresse de la page garde votre choix : copiez-la pour le partager.
     </PageIntro>
 
     <ul v-if="games.length" class="gutter grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -25,13 +24,13 @@
     </p>
 
     <template v-if="games.length >= MINIMUM_COMPARED">
-      <DataBlock title="ADN superposés" note="Rang de 0 à 100 parmi les jeux suivis. Une mesure absente est dessinée à 0." :is-empty="!axes.length" empty-message="Pas assez de données.">
+      <DataBlock title="ADN superposés" note="Rang de 0 à 100 parmi les jeux suivis. Une mesure absente est dessinée à 0." :is-empty="!axes.length">
         <ComparedRadar :axes="axes" :series="radarSeries" :height="440" label="Radars superposés des jeux comparés" />
       </DataBlock>
-      <DataBlock title="Joueurs connectés" note="Moyenne par mois." :is-empty="!hasPlayers" empty-message="Aucun relevé de joueurs.">
+      <DataBlock title="Joueurs connectés" note="Moyenne par mois." :is-empty="!hasPlayers">
         <ComparedLines :series="playerSeries" :height="380" label="Joueurs des jeux comparés" :format-value="formatCompact" />
       </DataBlock>
-      <DataBlock title="Prix en France" note="Source : IsThereAnyDeal." :is-empty="!hasPrices" empty-message="Pas encore d'historique de prix pour ces jeux.">
+      <DataBlock title="Prix en France" note="Source : IsThereAnyDeal." :is-empty="!hasPrices">
         <ComparedLines :series="priceSeries" :height="380" is-step label="Prix des jeux comparés" :format-value="formatPrice" />
       </DataBlock>
     </template>

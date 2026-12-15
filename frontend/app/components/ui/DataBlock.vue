@@ -1,5 +1,5 @@
 <template>
-  <section class="gutter py-8 md:py-10">
+  <section v-if="isLoading || hasError || !isEmpty || emptyMessage" class="gutter py-8 md:py-10">
     <div class="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
       <div>
         <h2 class="text-2xl leading-tight md:text-3xl">{{ title }}</h2>
@@ -28,10 +28,11 @@ withDefaults(
     isLoading?: boolean
     hasError?: boolean
     isEmpty?: boolean
+    /** Sans message, un bloc vide est masqué ; avec, il l'affiche. */
     emptyMessage?: string
     height?: number
   }>(),
-  { note: undefined, emptyMessage: 'Pas encore de données ici.', height: 240 }
+  { note: undefined, emptyMessage: undefined, height: 240 }
 )
 
 defineEmits<{ retry: [] }>()

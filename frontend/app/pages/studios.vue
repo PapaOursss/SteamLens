@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="D'où viennent les studios ?" is-lab>
-      Les jeux Steam les plus possédés, rangés par pays du studio qui les a développés, et le genre que chaque pays fait plus que les autres.
-    </PageIntro>
+    <PageIntro title="D'où viennent les studios ?" is-lab />
 
     <SampleNotice v-if="data?.is_sample" class="mb-2">
       L'import Wikidata n'a pas encore tourné : ces chiffres illustrent la page, ce ne sont pas des mesures.
@@ -14,7 +12,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!mapValues.length"
-      empty-message="Aucun studio n'a encore de pays."
       :height="620"
       @retry="refresh()"
     >

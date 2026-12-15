@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Avis et review bombings" is-lab>
-      Le ratio d'avis positifs par langue et semaine par semaine, et ses chutes brutales. Seuls des comptes sont gardés : ni auteur ni SteamID.
-    </PageIntro>
+    <PageIntro title="Avis et review bombings" is-lab />
 
     <DataBlock
       id="jeu"
@@ -11,7 +9,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!reviews?.weeks.length && !reviews?.languages.length"
-      empty-message="Pas encore d'avis importés pour ce jeu."
       :height="300"
       @retry="refresh()"
     >
@@ -36,7 +33,6 @@
       :is-loading="bombingsLoading"
       :has-error="bombingsError"
       :is-empty="!bombings?.length"
-      empty-message="Aucune chute brutale repérée, ou l'import des avis n'a pas tourné sur cette base."
       @retry="refreshBombings()"
     >
       <div class="overflow-x-auto">
@@ -67,7 +63,6 @@
       :is-loading="comparisonLoading"
       :has-error="comparisonError"
       :is-empty="!comparisonPoints?.length"
-      empty-message="Pas assez de données de notes presse et Steam pour afficher le nuage."
       @retry="refreshComparison()"
     >
       <RatingScatterChart

@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Ce qui se regarde sur Twitch" is-lab>
-      Les jeux les plus regardés en ce moment, la langue de ceux qui les diffusent, et la course des jeux regardés depuis 2016.
-    </PageIntro>
+    <PageIntro title="Ce qui se regarde sur Twitch" is-lab />
 
     <SampleNotice v-if="stats?.is_sample" class="mb-2">
       Le relevé Twitch n'a pas encore tourné : ces chiffres illustrent la page, ce ne sont pas des mesures.

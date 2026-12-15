@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="La carte des jeux" is-lab>
-      Chaque point est un jeu, placé selon ses tags : deux jeux proches sur la carte se ressemblent. La couleur donne le tag principal, la taille le nombre de propriétaires.
-    </PageIntro>
+    <PageIntro title="La carte des jeux" is-lab />
 
     <DataBlock
       title="Le catalogue en un nuage"
@@ -10,7 +8,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!map?.points.length"
-      empty-message="La carte n'est pas encore calculée : lancer manage.py compute_similar_games."
       :height="MAP_HEIGHT"
       @retry="refresh()"
     >

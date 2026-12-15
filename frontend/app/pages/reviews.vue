@@ -11,7 +11,7 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!reviews?.weeks.length && !reviews?.languages.length"
-      empty-message="Pas encore d'avis importés pour ce jeu."
+      :empty-message="emptyGameMessage"
       :height="300"
       @retry="refresh()"
     >
@@ -86,7 +86,14 @@ const PERCENT = 100
 
 useHead({ title: 'Avis et review bombings' })
 
+const route = useRoute()
 const { appid, selectGame } = useGameFromRoute()
+
+const emptyGameMessage = computed(() =>
+  Number(route.query.appid)
+    ? "Pas encore d'avis importés pour ce jeu."
+    : 'Cherchez un jeu ci-dessus, ou cliquez sur un jeu du tableau plus bas.'
+)
 
 const {
   data: bombings,

@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Les jeux suivis">
-      {{ page ? `${formatNumber(page.count)} jeux` : 'Le catalogue' }} de SteamLens, à chercher par nom ou à filtrer par genre.
-    </PageIntro>
+    <PageIntro title="Les jeux suivis" />
 
     <div class="gutter mb-6 space-y-3">
       <label class="flex min-h-11 max-w-md items-center gap-2 rounded-md bg-deep px-3 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-hot">

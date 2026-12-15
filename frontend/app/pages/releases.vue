@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Calendrier des sorties" is-lab>
-      Tout le monde sort-il son jeu le jeudi ? Retrouvez la répartition des dates de sortie par jour de la semaine et par mois, ainsi que le calendrier annuel détaillé façon contributions GitHub.
-    </PageIntro>
+    <PageIntro title="Calendrier des sorties" is-lab />
 
     <SampleNotice v-if="data?.is_sample" class="mb-6">
       Les jeux datés n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures.

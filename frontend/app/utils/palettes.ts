@@ -42,12 +42,14 @@ export const PALETTES: Record<ThemeName, Palette> = {
 export type Scale = [string, string, string, string, string]
 
 /**
- * Grandeurs : un seul ton, du plus proche du fond (peu) au plus contrasté (beaucoup), à pas de
- * clarté réguliers (OKLCH L : 0,43 → 0,97 en sombre, 0,87 → 0,29 en clair).
+ * Grandeurs, façon bourse : rouge (peu) → orange → jaune → vert clair → vert vif (beaucoup).
+ * Une seule échelle pour les deux thèmes : cartes, calendriers, treemap et légendes la partagent.
  */
+const MARKET_SCALE: Scale = ['#F0142F', '#FF7A00', '#FFD60A', '#7CE21B', '#00D45A']
+
 export const SEQUENTIAL_PALETTES: Record<ThemeName, Scale> = {
-  dark: ['#3D42A0', '#6A71C6', '#9CA0EC', '#C7CAF7', '#F4F3FF'],
-  light: ['#CDCFF7', '#9CA0EC', '#6A71C6', '#3D42A0', '#1B1F6B']
+  dark: [...MARKET_SCALE],
+  light: [...MARKET_SCALE]
 }
 
 export type Categorical = [string, string, string, string, string, string, string, string]

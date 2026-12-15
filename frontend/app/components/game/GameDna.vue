@@ -5,12 +5,17 @@
     :is-loading="isLoading"
     :has-error="hasError"
     :is-empty="!hasScore"
-    empty-message="Pas encore assez de données pour dessiner l'ADN de ce jeu."
     :height="RADAR_HEIGHT"
     @retry="refresh()"
   >
     <div class="grid items-center gap-6 md:grid-cols-[3fr_2fr]">
       <RadarScoreChart :axes="axes" :height="RADAR_HEIGHT" :label="`Radar de l'ADN de ${name}`" />
+      <div>
+      <p class="mb-4">
+        <span class="figure text-3xl font-semibold">{{ areaPercent }} %</span>
+        <span class="block text-sm text-soft">de la surface maximale du radar</span>
+        <span v-if="missingCount" class="block text-sm text-soft">{{ missingText }}</span>
+      </p>
       <table class="data-table">
         <thead>
           <tr>
@@ -27,6 +32,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   </DataBlock>
 </template>
@@ -66,5 +72,10 @@ const axes = computed<RadarAxis[]>(() =>
   }))
 )
 
+const areaPercent = computed(() => radarAreaPercent(axes.value.map((axis) => axis.score)))
+const missingCount = computed(() => axes.value.filter((axis) => axis.score === null).length)
+const missingText = computed(
+  () => `${missingCount.value} axe${missingCount.value > 1 ? 's' : ''} sans donnée, compté${missingCount.value > 1 ? 's' : ''} à 0 : la surface est sous-estimée.`
+)
 const hasScore = computed(() => axes.value.some((axis) => axis.score !== null))
 </script>

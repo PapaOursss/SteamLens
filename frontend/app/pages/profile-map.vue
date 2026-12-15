@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Les pays déclarés des profils" is-lab>
-      Le pays affiché, quand il l'est, sur les profils publics des auteurs d'avis récents. Aucun SteamID ni pseudo n'est enregistré : seulement des comptes par pays.
-    </PageIntro>
+    <PageIntro title="Les pays déclarés des profils" is-lab />
 
     <div v-if="sample" class="gutter grid grid-cols-2 gap-x-8 gap-y-4 lg:grid-cols-4">
       <StatTile label="Profils lus" :value="formatNumber(sample.profiles)" :hint="sample.date ? formatDate(sample.date) : undefined" />
@@ -17,7 +15,6 @@
       :is-loading="mapLoading"
       :has-error="mapError"
       :is-empty="!values.length"
-      empty-message="Pas encore d'échantillon : l'import des profils n'a pas tourné sur cette base."
       :height="520"
       @retry="refreshMap()"
     >

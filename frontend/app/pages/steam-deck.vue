@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Ce qui tourne sous Linux" is-lab>
-      La compatibilité des jeux avec Proton, donc avec le Steam Deck, d'après les rapports de ProtonDB.
-    </PageIntro>
+    <PageIntro title="Ce qui tourne sous Linux" is-lab />
 
     <DataBlock
       title="Les niveaux, genre par genre"
@@ -10,7 +8,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!hasReports"
-      empty-message="Pas encore de données : l'import ProtonDB n'a pas tourné sur cette base."
       :height="420"
       @retry="refresh()"
     >

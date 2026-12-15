@@ -5,7 +5,6 @@
     :is-loading="isLoading"
     :has-error="hasError"
     :is-empty="!history?.changes.length"
-    empty-message="Pas encore d'historique de prix pour ce jeu."
     :height="320"
     @retry="refresh()"
   >

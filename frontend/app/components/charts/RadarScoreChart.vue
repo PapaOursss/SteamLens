@@ -6,7 +6,7 @@
 import type { RadarAxis } from '~/types'
 
 const MAX_SCORE = 100
-const AREA_OPACITY = 0.25
+const AREA_OPACITY = 0.4
 const LINE_WIDTH = 2
 const SYMBOL_SIZE = 8
 const SPLIT_COUNT = 4
@@ -27,9 +27,9 @@ const option = computed(() => ({
     radius: RADIUS,
     splitNumber: SPLIT_COUNT,
     indicator: props.axes.map((axis) => ({ name: axis.label, max: MAX_SCORE })),
-    axisName: { color: COLORS.text },
     axisLine: { lineStyle: { color: COLORS.line } },
     splitLine: { lineStyle: { color: COLORS.raised } },
+    axisName: { color: COLORS.text },
     splitArea: { show: false }
   },
   series: [
@@ -37,6 +37,7 @@ const option = computed(() => ({
       type: 'radar',
       data: [{ value: props.axes.map((axis) => axis.score ?? 0), name: props.label }],
       symbolSize: SYMBOL_SIZE,
+      label: { show: true, color: COLORS.text, fontSize: 12, formatter: ({ value }: { value: number }) => `${value}` },
       lineStyle: { color: COLORS.hot, width: LINE_WIDTH },
       itemStyle: { color: COLORS.hot },
       areaStyle: { color: COLORS.hot, opacity: AREA_OPACITY }

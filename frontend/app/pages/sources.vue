@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="D'où viennent les chiffres">
-      Chaque source, ce qu'on en tire, ses limites et son dernier import enregistré.
-    </PageIntro>
+    <PageIntro title="D'où viennent les chiffres" />
 
     <div v-if="isLoading" class="mx-4 h-96 animate-pulse bg-deep motion-reduce:animate-none md:mx-6" />
     <div v-else-if="hasError" class="gutter flex flex-wrap items-center gap-4 bg-deep py-8" role="alert">

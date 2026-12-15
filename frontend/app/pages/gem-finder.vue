@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Chercheur de pépites" is-lab>
-      Des jeux très bien notés, peu chers et encore méconnus. Cliquez sur un point pour le voir en détail.
-    </PageIntro>
+    <PageIntro title="Chercheur de pépites" is-lab />
 
     <SampleNotice v-if="data?.is_sample" class="mb-6">
       Les prix et les avis n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures.
@@ -37,7 +35,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!filteredGames.length"
-      empty-message="Aucun jeu ne correspond aux filtres sélectionnés."
       :height="560"
       @retry="refresh()"
     >

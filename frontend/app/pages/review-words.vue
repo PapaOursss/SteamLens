@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Les mots des avis" is-lab>
-      Ce que les joueurs écrivent quand ils recommandent un jeu, et quand ils le déconseillent. Plus un mot est grand, plus il revient dans les avis.
-    </PageIntro>
+    <PageIntro title="Les mots des avis" is-lab />
 
     <DataBlock
       :title="words?.name ?? 'Tous les jeux suivis'"
@@ -10,7 +8,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!words?.positive.words.length && !words?.negative.words.length"
-      empty-message="Pas encore d'extraits d'avis dans cette langue pour cette sélection."
       :height="CLOUD_HEIGHT"
       @retry="refresh()"
     >

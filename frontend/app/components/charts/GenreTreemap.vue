@@ -1,6 +1,8 @@
 <template>
   <div>
-    <ChartFrame :option="option" :height="620" label="Treemap des genres Steam et de leurs tags" />
+    <div class="bg-[#17181a] p-1">
+      <ChartFrame :option="option" :height="620" label="Treemap des genres Steam et de leurs tags" />
+    </div>
     <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2" aria-label="Légende : note moyenne Metacritic">
       <li class="text-soft">Note moyenne</li>
       <li v-for="level in legend" :key="level.label" class="flex items-center gap-2">
@@ -23,6 +25,8 @@ interface TreemapTooltipParam {
 
 const UPPER_LABEL_HEIGHT = 28
 const TILE_GAP = 2
+const TREEMAP_GROUND = '#17181a'
+const TREEMAP_GROUP = '#2b2d31'
 
 const props = defineProps<{ genres: TreemapGenre[]; metric: GenreMetric }>()
 
@@ -48,7 +52,7 @@ const nodes = computed(() =>
       games: genre.games,
       owners: genre.owners,
       score: genre.score,
-      itemStyle: { color: COLORS.raised },
+      itemStyle: { color: TREEMAP_GROUP },
       children: genre.children.map(tagNode).filter((tag) => tag.value > 0)
     }))
     .filter((genre) => genre.children.length)
@@ -79,11 +83,11 @@ const option = computed(() => ({
         itemStyle: { color: COLORS.raised, borderColor: COLORS.ground, textStyle: { color: COLORS.text } },
         emphasis: { itemStyle: { color: COLORS.line } }
       },
-      label: { fontFamily: FONT_BODY, fontSize: 13 },
-      upperLabel: { show: true, height: UPPER_LABEL_HEIGHT, color: COLORS.text, fontFamily: FONT_BODY, fontWeight: 600 },
-      itemStyle: { borderColor: COLORS.ground, borderWidth: 1, gapWidth: TILE_GAP },
+      label: { fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600 },
+      upperLabel: { show: true, height: UPPER_LABEL_HEIGHT, color: '#F2F2EE', fontFamily: FONT_BODY, fontWeight: 600 },
+      itemStyle: { borderColor: TREEMAP_GROUND, borderWidth: 1, gapWidth: TILE_GAP },
       levels: [
-        { itemStyle: { borderColor: COLORS.ground, borderWidth: 2, gapWidth: TILE_GAP } },
+        { itemStyle: { borderColor: TREEMAP_GROUND, borderWidth: 2, gapWidth: TILE_GAP } },
         { colorSaturation: null, itemStyle: { borderColorSaturation: null, gapWidth: 1 } }
       ]
     }

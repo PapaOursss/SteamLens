@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Ce qui se vend, et où" is-lab>
-      Les ventes par genre dans quatre marchés, en millions d'unités, toutes plateformes confondues.
-    </PageIntro>
+    <PageIntro title="Ce qui se vend, et où" is-lab />
 
     <SampleNotice v-if="data?.is_sample" class="mb-2">
       Les ventes Kaggle vgsales ne sont pas encore importées : ces chiffres illustrent la page, ce ne sont pas des mesures.

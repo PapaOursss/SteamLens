@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Réseau des tags" is-lab>
-      Les tags qui apparaissent ensemble sur les jeux Steam. Les liens indiquent une forte co-occurrence, et les couleurs regroupent les familles de tags.
-    </PageIntro>
+    <PageIntro title="Réseau des tags" is-lab />
 
     <DataBlock
       title="Familles et associations de tags"
@@ -10,7 +8,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!data?.nodes.length"
-      empty-message="Pas encore de données de tags disponibles."
       :height="660"
       @retry="refresh()"
     >

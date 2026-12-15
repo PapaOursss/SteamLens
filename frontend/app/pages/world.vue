@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Un même catalogue, des prix différents">
-      Le prix moyen d'un jeu dans chaque pays où la boutique Steam a été relevée, converti en euros au taux de la BCE.
-    </PageIntro>
+    <PageIntro title="Un même catalogue, des prix différents" />
 
     <DataBlock
       title="Prix moyen par pays"
@@ -10,7 +8,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!values.length"
-      empty-message="Pas encore de prix relevés."
       :height="620"
       @retry="refresh()"
     >

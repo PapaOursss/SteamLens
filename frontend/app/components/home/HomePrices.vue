@@ -5,7 +5,6 @@
     :is-loading="isLoading"
     :has-error="hasError"
     :is-empty="!values.length"
-    empty-message="Pas encore de prix relevés."
     :height="480"
     @retry="refresh()"
   >

@@ -45,7 +45,7 @@ const option = computed(() => ({
         {},
         ringLevel(SEQUENTIAL_COLORS[4], COLORS.deep),
         ringLevel(SEQUENTIAL_COLORS[2], COLORS.deep),
-        ringLevel(SEQUENTIAL_COLORS[1], COLORS.text)
+        ringLevel(SEQUENTIAL_COLORS[1], COLORS.deep)
       ]
     }
   ]

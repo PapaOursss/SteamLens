@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Historique des prix et soldes" is-lab>
-      Chaque changement de prix sur Steam depuis des années, et les soldes d'été et d'hiver qui reviennent.
-    </PageIntro>
+    <PageIntro title="Historique des prix et soldes" is-lab />
 
     <DataBlock
       title="Calendrier des soldes"
@@ -10,7 +8,6 @@
       :is-loading="calendarLoading"
       :has-error="calendarError"
       :is-empty="!calendar?.cells.length"
-      empty-message="Pas encore de données : l'import IsThereAnyDeal n'a pas tourné sur cette base."
       @retry="refreshCalendar()"
     >
       <SalesCalendarChart v-if="calendar" :calendar="calendar" />
@@ -22,7 +19,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!history?.changes.length"
-      empty-message="Pas encore d'historique pour ce jeu."
       :height="320"
       @retry="refresh()"
     >

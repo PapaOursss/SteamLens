@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="Du genre au prix, jusqu'à l'accueil" is-lab>
-      Les jeux chers sont-ils mieux notés ? Ce diagramme Sankey visualise les flux reliant chaque genre à sa tranche de prix, puis au verdict des joueurs.
-    </PageIntro>
+    <PageIntro title="Du genre au prix, jusqu'à l'accueil" is-lab />
 
     <SampleNotice v-if="data?.is_sample" class="mb-6">
       Les prix et les avis n'ont pas encore été importés : ces chiffres illustrent la page, ce ne sont pas des mesures.
@@ -14,7 +12,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!data?.nodes.length"
-      empty-message="Pas de flux disponibles."
       :height="600"
       @retry="refresh()"
     >

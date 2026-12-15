@@ -39,7 +39,6 @@
       :is-loading="dealsLoading"
       :has-error="dealsError"
       :is-empty="!dealsData || !dealsData.deals.length"
-      empty-message="Aucune offre partenaire trouvée pour ce jeu."
       @retry="refreshDeals()"
     >
       <template #actions>

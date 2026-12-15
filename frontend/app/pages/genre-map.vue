@@ -1,8 +1,6 @@
 <template>
   <div>
-    <PageIntro title="À quoi joue-t-on, selon le pays ?" is-lab>
-      Le genre le plus surreprésenté de chaque pays par rapport à la moyenne mondiale. Cliquez un pays pour voir ses dix genres.
-    </PageIntro>
+    <PageIntro title="À quoi joue-t-on, selon le pays ?" is-lab />
 
     <DataBlock
       title="Genre le plus surreprésenté"
@@ -10,7 +8,6 @@
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="!data?.countries.length"
-      empty-message="Pas encore d'avis par langue : l'import des avis n'a pas tourné sur cette base."
       :height="620"
       @retry="refresh()"
     >

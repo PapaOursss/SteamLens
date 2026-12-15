@@ -7,7 +7,7 @@
       <button v-if="hasTopError" type="button" class="button" @click="refreshTop()">Réessayer</button>
     </div>
 
-    <HomeIntro :overview="dashboard?.overview" :taken-at="topGames[0]?.taken_at" />
+    <HomeIntro />
     <GamePlayersHistory v-if="topGames[0]" :appid="topGames[0].appid" :name="topGames[0].name" />
     <HomeGiveaways />
     <HomePrices />

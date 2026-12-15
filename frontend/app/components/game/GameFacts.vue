@@ -1,9 +1,9 @@
 <template>
-  <div class="gutter mb-10 grid grid-cols-2 gap-x-8 gap-y-4 lg:grid-cols-4">
-    <StatTile label="Prix en France" :value="price" :hint="discount" />
-    <StatTile label="Avis positifs" :value="game.positive_share === null ? '—' : formatPercent(game.positive_share)" hint="Steam, toutes langues" />
-    <StatTile label="Metacritic" :value="game.metacritic_score ?? '—'" />
-    <StatTile label="Sortie" :value="game.release_date ? formatDate(game.release_date) : '—'" />
+  <div class="gutter my-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+    <StatTile class="rounded-xl bg-deep p-4 ring-1 ring-line md:p-5" label="Prix en France" :value="price" :hint="discount" />
+    <StatTile class="rounded-xl bg-deep p-4 ring-1 ring-line md:p-5" label="Avis positifs" :value="game.positive_share === null ? '—' : formatPercent(game.positive_share)" hint="Steam, toutes langues" />
+    <StatTile class="rounded-xl bg-deep p-4 ring-1 ring-line md:p-5" label="Metacritic" :value="game.metacritic_score ?? '—'" />
+    <StatTile class="rounded-xl bg-deep p-4 ring-1 ring-line md:p-5" label="Sortie" :value="game.release_date ? formatDate(game.release_date) : '—'" />
   </div>
 </template>
 

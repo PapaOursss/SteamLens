@@ -17,7 +17,8 @@ export const LAB_GROUPS: LabGroup[] = [
       { title: 'Course des jeux', to: '/player-race', description: "L'évolution des jeux les plus joués mois par mois depuis 2012." },
       { title: 'Durée de vie', to: '/playtime', description: 'Le temps de jeu médian par genre, et ce que coûte une heure de jeu.' },
       { title: 'Les jeux jamais finis', to: '/achievements', description: "Où les joueurs décrochent, d'après leurs succès." },
-      { title: 'Twitch', to: '/twitch', description: 'Les jeux les plus regardés, la langue des streams, et la course depuis 2016.' }
+      { title: 'Twitch', to: '/twitch', description: 'Les jeux les plus regardés, la langue des streams, et la course depuis 2016.' },
+      { title: 'Matériel des joueurs', to: '/hardware', description: 'Windows, Linux, Steam Deck et langues : l’enquête matériel de Steam.' }
     ]
   },
   {
@@ -26,7 +27,8 @@ export const LAB_GROUPS: LabGroup[] = [
       { title: "Pouvoir d'achat", to: '/purchasing-power', description: "Combien d'heures de travail coûte un jeu, pays par pays." },
       { title: 'Chercheur de pépites', to: '/gem-finder', description: 'Les jeux pas chers, très bien notés et encore méconnus.' },
       { title: 'Du prix à l’accueil', to: '/sankey-pricing', description: 'Les jeux chers sont-ils mieux notés ? Du genre au prix, puis au verdict des avis.' },
-      { title: 'Ventes régionales', to: '/regional-sales', description: "Ce qui se vend en Amérique du Nord, en Europe, au Japon et ailleurs." }
+      { title: 'Ventes régionales', to: '/regional-sales', description: "Ce qui se vend en Amérique du Nord, en Europe, au Japon et ailleurs." },
+      { title: 'Historique des prix', to: '/price-history', description: 'Chaque changement de prix d’un jeu, et le calendrier des soldes.' }
     ]
   },
   {
@@ -40,7 +42,8 @@ export const LAB_GROUPS: LabGroup[] = [
     title: 'Le monde',
     sections: [
       { title: 'Genres par pays', to: '/genre-map', description: 'Le genre le plus surreprésenté de chaque pays.' },
-      { title: "D'où viennent les studios", to: '/studios', description: 'Les jeux par pays du studio, et le genre que chaque pays fait plus que les autres.' }
+      { title: "D'où viennent les studios", to: '/studios', description: 'Les jeux par pays du studio, et le genre que chaque pays fait plus que les autres.' },
+      { title: 'Pays des profils', to: '/profile-map', description: 'Le pays déclaré des auteurs d’avis récents, sur un échantillon.' }
     ]
   },
   {

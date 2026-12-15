@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>SteamLens · Antoine</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;src:url("../../frontend/public/fonts/bricolage-grotesque.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url("../../frontend/public/fonts/instrument-sans.woff2") format("woff2")}
+@page{size:2000px 1125px;margin:0}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#f4f3ff;--soft:#c5c7f2;--accent:#ffc53d;--lav:#9ca0ec;--coral:#ff8a7a}
+body{background:#0d1040;font-family:"Instrument Sans",sans-serif;color:var(--ink)}
+.s{width:2000px;height:1125px;position:relative;overflow:hidden;page-break-after:always;padding:60px 124px;
+ background:radial-gradient(circle at 85% 0%,#1f2679 0,#141859 38%,#0b0e3a 100%)}
+.s::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(156,160,236,.18) 2px,transparent 2.5px);background-size:48px 48px;opacity:.55}
+.s>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;height:44px}
+.tag{display:flex;align-items:center;gap:18px;font:600 28px "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.tag b{background:var(--accent);color:#12154a;border-radius:10px;padding:6px 14px;font:800 28px "Bricolage Grotesque";letter-spacing:0}
+.rail{display:flex;gap:14px}
+.rail span{padding:10px 24px;border-radius:40px;border:2px solid rgba(156,160,236,.28);color:rgba(197,199,242,.6);font:600 28px "Instrument Sans"}
+.rail span.on{background:var(--accent);border-color:var(--accent);color:#12154a;font-weight:700}
+h1{font:800 72px/1.08 "Bricolage Grotesque";letter-spacing:-.025em;margin:58px 0 0;max-width:1760px}
+.card{background:rgba(11,13,60,.72);border:2px solid rgba(106,112,214,.28);border-radius:28px;padding:44px}
+.grid{position:absolute;left:124px;right:124px;top:340px;bottom:100px;display:grid;gap:32px}
+h2{font:800 46px "Bricolage Grotesque";color:var(--accent);margin-bottom:14px;letter-spacing:-.01em}
+p{font:400 38px/1.3 "Instrument Sans";color:var(--soft)}
+.big{font:800 230px/1 "Bricolage Grotesque";color:var(--accent);letter-spacing:-.04em}
+.row{display:flex;gap:14px;align-items:center}
+.arrow{color:var(--accent);font:700 64px "Bricolage Grotesque"}
+/* 05 */
+.g5{grid-template-columns:900px 1fr;}
+.g5 .v{display:grid;gap:28px}
+.g5 .v .card{display:flex;align-items:center;gap:36px;padding:0 44px}
+.g5 .v b{font:800 76px "Bricolage Grotesque";color:var(--accent);width:110px}
+.g5 .v h2{margin:0;color:var(--ink);font-size:52px}
+/* 06 */
+.g6{grid-template-rows:290px 1fr}
+.flow{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr 60px 1fr;align-items:center}
+.flow .card{height:100%;display:flex;flex-direction:column;justify-content:center}
+.flow h2{color:var(--ink);font-size:48px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.stats .card{display:flex;flex-direction:column;justify-content:center}
+.stats .big{font-size:190px}
+/* 07 */
+.g7{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}
+.g7 .card{padding:34px 36px}
+.g7 h2{font-size:48px}
+.g7 p{font-size:31px}
+.g7 .me{border-color:var(--accent)}
+/* 26 */
+.g26{grid-template-columns:repeat(3,1fr)}
+.g26 .card{padding:40px 44px}
+.g26 li{list-style:none;font:400 36px/1.25 "Instrument Sans";padding:16px 0;border-top:2px solid rgba(106,112,214,.28)}
+.g26 li small{display:block;font-size:28px;color:var(--lav);margin-top:4px}
+.g26 .c1 h2{color:var(--lav)} .g26 .c2 h2{color:var(--coral)}
+.g26 ul{padding:0}
+.g26 .c1{border-top:8px solid var(--lav)}.g26 .c2{border-top:8px solid var(--coral)}.g26 .c3{border-top:8px solid var(--accent)}
+/* 27 */
+.g27{grid-template-rows:330px 1fr}
+.mem{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center}
+.mem .card{height:100%;display:flex;flex-direction:column;justify-content:center}
+.mem h2{color:var(--ink)}
+.mem .zero{border-color:var(--coral)}
+.mem .zero h2{color:var(--coral)}
+.enj{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.enj .card{display:flex;flex-direction:column;justify-content:center}
+/* 28 */
+.fin{display:flex;flex-direction:column;justify-content:center;height:calc(100% - 44px)}
+.fin h1{font-size:150px;max-width:none;margin:0 0 70px}
+.fin ul{padding:0;display:grid;gap:22px}
+.fin li{list-style:none;font:500 46px "Instrument Sans";color:var(--soft)}
+.fin li::before{content:"";display:inline-block;width:18px;height:18px;background:var(--accent);border-radius:4px;margin-right:26px}
+
+/* nouvelles pages */
+.g5b{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5b .card{display:flex;flex-direction:column;justify-content:center}
+.g5b .big{font-size:118px}
+.g6b{grid-template-columns:1.35fr 1fr}
+.bars{display:flex;flex-direction:column;justify-content:center;gap:34px}
+.bar{height:92px;border-radius:14px;display:flex;align-items:center;padding:0 28px;font:800 48px "Bricolage Grotesque";color:#12154a;white-space:nowrap}
+.bars p{font-size:34px;margin-bottom:-18px}
+.side{display:grid;gap:32px}
+.side .card{display:flex;flex-direction:column;justify-content:center}
+.side h2{color:var(--ink)}
+.g7b{grid-template-columns:1.45fr 1fr}
+.cold{display:grid;gap:18px;align-content:center}
+.cold div{display:grid;grid-template-columns:420px 1fr;align-items:center;gap:24px;font:500 32px "Instrument Sans";color:var(--soft)}
+.cold i{display:block;height:48px;border-radius:10px;background:var(--coral);color:#12154a;font:800 30px/48px "Bricolage Grotesque";font-style:normal;padding-left:16px;white-space:nowrap}
+.cold .warm i{background:var(--accent)}
+.g8{grid-template-rows:440px 1fr}
+.flow4{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr 56px 1fr;align-items:stretch}
+.flow4 .card{display:flex;flex-direction:column;padding:36px 34px}
+.flow4 .arrow{align-self:center}
+.flow4 h2{color:var(--ink);font-size:44px}
+.flow4 em{font:800 44px "Bricolage Grotesque";color:var(--accent);font-style:normal;margin-bottom:10px}
+.flow4 p{font-size:31px}
+.g26b{grid-template-columns:1.5fr 1fr}.nums{display:grid;grid-template-columns:1fr 1fr;gap:32px}.nums .card{display:flex;flex-direction:column;justify-content:center}.nums .big{font-size:170px}.g26b .c3{border-top:8px solid var(--accent)}.g26b ul{padding:0}.g26b li{list-style:none;font:400 36px/1.25 'Instrument Sans';padding:18px 0;border-top:2px solid rgba(106,112,214,.28)}
+</style></head><body>
+
+<section class="s">
+ <div class="top"><div class="tag"><b>05</b>Organisation · Antoine</div><div class="rail"></div></div>
+ <h1>Comment nous nous sommes organisés à sept</h1>
+ <div class="grid g5b" style="top:410px">
+  <div class="card"><div class="big">50</div><p>tickets fermés sur 51, en Markdown</p></div>
+  <div class="card"><div class="big">7</div><p>personnes, une branche par sujet</p></div>
+  <div class="card"><div class="big">300</div><p>lignes par fichier, 30 par fonction, au plus</p></div>
+  <div class="card"><div class="big">360+</div><p>commits en deux mois</p></div>
+ </div>
+</section>
+
+<section class="s">
+ <div class="top"><div class="tag"><b>06</b>Performance · Antoine</div><div class="rail"><span class=on>1·Carte</span><span>2·Cache</span><span>3·Imports</span></div></div>
+ <h1>La carte du monde est onze fois plus légère</h1>
+ <div class="grid g6b" style="top:340px">
+  <div class="card bars">
+   <p>avant</p><div class="bar" style="width:100%;background:var(--coral)">8 Mo</div>
+   <p>après</p><div class="bar" style="width:12%;background:var(--accent);min-width:230px">0,7 Mo</div>
+  </div>
+  <div class="side">
+   <div class="card"><h2>Calculé d'avance</h2><p>le treemap et les pépites sont agrégés par la base, pas par le navigateur</p></div>
+   <div class="card"><h2>Gardé une heure</h2><p>statistiques et promotions en cache, vidé par tout import</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s">
+ <div class="top"><div class="tag"><b>07</b>Performance · Antoine</div><div class="rail"><span>1·Carte</span><span class=on>2·Cache</span><span>3·Imports</span></div></div>
+ <h1>Le cache rend les pages lourdes rapides</h1>
+ <div class="grid g7b" style="top:410px">
+  <div class="card cold">
+   <div><span>1er appel : hype</span><i style="width:100%">26,8 s</i></div>
+   <div><span>1er appel : treemap</span><i style="width:81%">21,6 s</i></div>
+   <div><span>1er appel : accueil</span><i style="width:67%">17,9 s</i></div>
+   <div><span>1er appel : temps de jeu</span><i style="width:60%">16,1 s</i></div>
+   <div><span>1er appel : tags</span><i style="width:48%">12,8 s</i></div>
+   <div class="warm"><span>ensuite</span><i style="width:6%;min-width:250px">0,3 à 1,4 s</i></div>
+  </div>
+  <div class="side">
+   <div class="card"><h2>Un script de chauffe</h2><p>21 routes lourdes appelées avant de passer devant le jury, deux fois chacune</p></div>
+   <div class="card"><h2>Mesuré sur la vraie base</h2><p>542 Mo, relevés route par route</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s">
+ <div class="top"><div class="tag"><b>08</b>Performance · Antoine</div><div class="rail"><span>1·Carte</span><span>2·Cache</span><span class=on>3·Imports</span></div></div>
+ <h1>Toutes les sources passent par le même client</h1>
+ <div class="grid g8" style="top:340px">
+  <div class="flow4">
+   <div class="card"><em>1</em><h2>Cache disque</h2><p>une réponse déjà vue ne repart pas ; la clé d'API n'est jamais écrite sur le disque</p></div><div class="arrow">→</div>
+   <div class="card"><em>2</em><h2>Attente par source</h2><p>4 appels par seconde pour IGDB, un par minute pour tout le catalogue SteamSpy</p></div><div class="arrow">→</div>
+   <div class="card"><em>3</em><h2>Reprises</h2><p>sur 429 et 5xx : le Retry-After si la source le donne, sinon un délai doublé à chaque essai</p></div><div class="arrow">→</div>
+   <div class="card"><em>4</em><h2>Échec tracé</h2><p>l'erreur est notée, les autres imports continuent</p></div>
+  </div>
+  <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+   <div class="card"><div class="big" style="font-size:150px">250</div><p>lignes de code pour toutes les sources</p></div>
+   <div class="card"><div class="big" style="font-size:150px">0</div><p>appel réseau dans les tests</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s">
+ <div class="top"><div class="tag"><b>26</b>Bilan · Antoine</div><div class="rail"><span class="on">1·Bilan</span><span>2·Enjeux</span></div></div>
+ <h1>Ce que nous avons livré</h1>
+ <div class="grid g26b" style="top:340px">
+  <div class="nums">
+   <div class="card"><div class="big">50</div><p>tickets fermés</p></div>
+   <div class="card"><div class="big">25</div><p>pages au menu</p></div>
+   <div class="card"><div class="big">17</div><p>sources de données codées</p></div>
+   <div class="card"><div class="big">377</div><p>tests côté serveur</p></div>
+  </div>
+  <div class="card c3"><h2>La suite</h2><ul><li>lancer les imports restants</li><li>accélérer le premier appel</li><li>ajouter un seuil minimal par pays</li></ul></div>
+ </div>
+</section>
+
+<section class="s">
+ <div class="top"><div class="tag"><b>27</b>Bilan · Antoine</div><div class="rail"><span>1·Bilan</span><span class="on">2·Enjeux</span></div></div>
+ <h1>Aucun pseudo n'est gardé</h1>
+ <div class="grid g27" style="top:410px">
+  <div class="mem">
+   <div class="card"><h2>Avis Steam</h2><p>l'identifiant de l'auteur est lu</p></div><div class="arrow">→</div>
+   <div class="card"><h2>En mémoire</h2><p>on compte les pays déclarés</p></div><div class="arrow">→</div>
+   <div class="card zero"><h2>En base</h2><p>des totaux, aucun SteamID, aucun pseudo</p></div>
+  </div>
+  <div class="enj" style="grid-template-columns:repeat(2,1fr)">
+   <div class="card"><h2>Review bombing</h2><p>les chutes brutales d'avis positifs sont repérées</p></div>
+   <div class="card"><h2>Données publiques</h2><p>des prix, des langues et des studios, pas des personnes</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s">
+ <div class="top"><div class="tag"><b>28</b>Bilan · Antoine</div><div></div></div>
+ <div class="fin"><h1>Merci. Vos questions ?</h1>
+  <ul><li>Chaque source est listée et datée</li><li>Une donnée absente est dite absente</li><li>Vérifier avant d'affirmer</li></ul></div>
+</section>
+</body></html>

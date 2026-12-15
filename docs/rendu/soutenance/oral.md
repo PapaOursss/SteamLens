@@ -9,14 +9,14 @@ Le texte parlé est celui des notes du diaporama (`slides/soutenance/slides.html
 | N° | Partie | Intervenant | Cible | Mots du texte parlé | Temps estimé |
 |---|---|---|---|---|---|
 | 1 | Objectifs | PapaOursss | 1:50 | 258 | 1:51 |
-| 2 | Organisation | Antoine | 1:50 | 270 | 1:56 |
+| 2 | Organisation | Antoine | 1:50 | 292 | 2:05 |
 | 3 | Architecture fonctionnelle | Nathan | 4:30 | 639 | 4:34 |
 | 4 | Démo : accueil et comparateur de prix | Léandre | 1:50 | 261 | 1:52 |
 | 5 | Démo : cartes | Dorian | 1:50 | 249 | 1:47 |
 | 6 | Démo : course des joueurs, pépites, tags | Samuel | 2:15 | 271 | 1:56 |
 | 7 | Démo : jeux similaires, mots des avis | Pashtet | 1:45 | 238 | 1:42 |
 | 8 | Bilan, perspectives, enjeux sociétaux | Antoine | 1:50 | 283 | 2:01 |
-| | **Total** | | **17:40** | **2469** | **17:38** |
+| | **Total** | | **17:40** | **2491** | **17:47** |
 
 Les mots sont comptés sur le texte parlé seul (les lignes « Écran » et « Plan B » ne se disent pas). Les temps d'écran et de transition de la démo sont dans la marge de 2 minutes.
 
@@ -58,7 +58,7 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 
 ## 2. Organisation : Antoine
 
-**Texte : 270 mots, environ 1:56 à 140 mots par minute.**
+**Texte : 292 mots, environ 2:05 à 140 mots par minute.**
 
 **Écran / démo à montrer :** pas de page du site. Le dépôt : `docs/backlog/README.md` (cap, releases), `docs/backlog/done.md` (50 lignes), `GEMINI.md` (règles de code). Éventuellement `/sources` dans le site pour montrer la transparence.
 
@@ -74,7 +74,7 @@ Règles pour tous : dire « données d'exemple » à voix haute pour toute page 
 >
 > L'historique Git compte plus de trois cent soixante commits, du seize octobre au treize décembre.
 >
-> Qui a fait quoi, d'après cet historique. Léandre, le tableau de bord de l'accueil, la recherche globale, le comparateur de prix entre boutiques et le code des notes RAWG, pas encore importées. Dorian, la carte des prix par pays. Samuel, la course des joueurs, le streamgraph des genres et le Sankey. Pashtet, les jeux similaires, les mots des avis, les avis Steam, et le code de Twitch et des studios. Nathan, la base partagée, l'accueil en mur de jeux, les pages du nouveau design et la connexion Steam. Moi, les cartes de genres et de pouvoir d'achat, le comparateur de jeux, la performance, et les documents du rendu. PapaOursss a lancé le socle du back et du front.
+> Qui a fait quoi, d'après cet historique. Léandre, le tableau de bord de l'accueil, la recherche globale, le comparateur de prix entre boutiques et le code des notes RAWG, pas encore importées. Dorian, la carte des prix par pays. Samuel, la course des joueurs, le streamgraph des genres et le Sankey. Pashtet, les jeux similaires, les mots des avis, les avis Steam, et le code de Twitch et des studios. Nathan, la base partagée, l'accueil en mur de jeux, les pages du nouveau design et la connexion Steam. Moi, le socle du back : l'API, le client HTTP partagé des imports, leur planificateur et les tests sans réseau. Sur le site, les cartes de genres et de pouvoir d'achat, le comparateur de jeux et la performance. PapaOursss a lancé le socle du back et du front.
 >
 > La suite de la présentation est faite par Nathan : l'architecture.
 

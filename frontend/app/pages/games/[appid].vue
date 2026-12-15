@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-if="hasError" class="gutter flex flex-wrap items-center gap-4 bg-deep py-8" role="alert">
+    <div v-if="hasError || isMissing" class="gutter flex flex-wrap items-center gap-4 bg-deep py-8" role="alert">
       <p>Ce jeu n'arrive pas : il n'est pas suivi, ou l'API de SteamLens ne répond pas.</p>
       <button type="button" class="button" @click="refresh()">Réessayer</button>
     </div>
@@ -77,7 +77,7 @@ const blockClass = 'mx-4 my-4 rounded-2xl bg-deep/50 ring-1 ring-line md:mx-6'
 const route = useRoute()
 const appid = computed(() => Number(route.params.appid))
 
-const { data: game, hasError, refresh } = useApiResource<GameDetail>(() => `/games/${appid.value}/`)
+const { data: game, hasError, isMissing, refresh } = useApiResource<GameDetail>(() => `/games/${appid.value}/`)
 const {
   prices,
   isLoading: pricesLoading,

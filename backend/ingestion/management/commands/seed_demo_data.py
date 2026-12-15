@@ -5,7 +5,7 @@ from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from catalog.models import Game
+from catalog.models import Game, ReviewWeek
 from geography.country_table import ensure_countries
 from geography.models import ProfileCountryCount, ProfileSample
 from pricing.models import PriceChange
@@ -25,6 +25,12 @@ PROFILE_COUNTRIES = {
     "CN": 3, "UA": 3, "ES": 3, "SE": 2, "AU": 2, "IT": 2, "NL": 2, "MX": 2, "JP": 1, "KR": 1,
     "AR": 1,
 }  # fmt: skip
+# Avis d'exemple : (appid, semaine de la chute). Ratio positif stable, puis une semaine effondrée.
+REVIEW_BOMBINGS = ((553850, 8), (218620, 6), (220, 9))
+REVIEW_WEEKS = 12
+STABLE_SHARE = 0.86
+BOMBED_SHARE = 0.38
+REVIEWS_PER_WEEK = 420
 PROFILES_PER_GAME = 300
 WITHOUT_COUNTRY_SHARE = 0.55
 
@@ -39,7 +45,7 @@ def _sale_dates(year: int) -> list[tuple[datetime, datetime]]:
 
 class Command(BaseCommand):
     help = (
-        "DONNÉES D'EXEMPLE pour la démo : historique de prix et pays des profils inventés, "
+        "DONNÉES D'EXEMPLE pour la démo : prix, pays des profils et review bombings inventés, "
         "afin que /price-history et /profile-map s'affichent. À dire à l'oral : ce ne sont pas "
         "des relevés réels. Rejouable : remplace ses propres lignes."
     )
@@ -65,6 +71,7 @@ class Command(BaseCommand):
             return
         self._seed_prices(rng, games)
         self._seed_profiles(rng, games)
+        self._seed_review_bombings(rng)
         self.stdout.write(
             self.style.WARNING("Données d'exemple écrites : à annoncer comme telles.")
         )
@@ -118,3 +125,30 @@ class Command(BaseCommand):
         ProfileSample.objects.bulk_create(samples)
         ProfileCountryCount.objects.bulk_create(counts)
         self.stdout.write(f"{len(samples)} échantillons de profils, {len(counts)} lignes pays.")
+
+    def _seed_review_bombings(self, rng: random.Random) -> None:
+        """Quelques jeux avec une chute d'avis positifs bien nette, sans toucher aux vrais relevés."""
+        last_monday = date.today() - timedelta(days=date.today().weekday())
+        rows = []
+        for appid, bombed_index in REVIEW_BOMBINGS:
+            game = Game.objects.filter(appid=appid).first()
+            if not game or game.review_weeks.exists():
+                continue
+            for index in range(REVIEW_WEEKS):
+                total = int(REVIEWS_PER_WEEK * rng.uniform(0.8, 1.2))
+                share = (
+                    BOMBED_SHARE
+                    if index == bombed_index
+                    else STABLE_SHARE + rng.uniform(-0.03, 0.03)
+                )
+                start = last_monday - timedelta(weeks=REVIEW_WEEKS - index)
+                rows.append(
+                    ReviewWeek(
+                        game=game,
+                        week_start=start,
+                        positive=int(total * share),
+                        negative=total - int(total * share),
+                    )
+                )
+        ReviewWeek.objects.bulk_create(rows, ignore_conflicts=True)
+        self.stdout.write(f"{len(rows)} semaines d'avis d'exemple (review bombings).")

@@ -39,16 +39,17 @@
 
       <GameFacts :game="game" :france-price="francePrice" />
 
-      <GamePlayersHistory :appid="game.appid" :name="game.name" heading="Joueurs connectés" has-zoom />
+      <GamePlayersHistory :class="blockClass" :appid="game.appid" :name="game.name" heading="Joueurs connectés" has-zoom />
 
-      <GameDna :appid="game.appid" :name="game.name" />
+      <GameDna :class="blockClass" :appid="game.appid" :name="game.name" />
 
-      <SimilarGames :appid="game.appid" />
+      <SimilarGames :class="blockClass" :appid="game.appid" />
 
-      <GamePriceHistory v-if="!game.is_free" :appid="game.appid" :name="game.name" />
+      <GamePriceHistory :class="blockClass" v-if="!game.is_free" :appid="game.appid" :name="game.name" />
 
       <DataBlock
         v-if="!game.is_free"
+        :class="blockClass"
         title="Le prix dans le monde"
         note="Boutique Steam, dernier relevé, converti en euros au taux de la BCE."
         :is-loading="pricesLoading"
@@ -71,6 +72,8 @@
 import type { GameDetail } from '~/types'
 
 const FRANCE_ISO3 = 'FRA'
+/** Chaque bloc de données devient une carte, inset dans les marges de la page. */
+const blockClass = 'mx-4 my-4 rounded-2xl bg-deep/50 ring-1 ring-line md:mx-6'
 
 const route = useRoute()
 const appid = computed(() => Number(route.params.appid))
